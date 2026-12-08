@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approved Reviews | Smart Campus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2a78; --navy-deep:#081c55; --blue:#1d4ed8; --sky:#0ea5e9;
+  --bg:#eef2f9; --card:#fff; --line:#e3e9f4; --text:#14213d; --muted:#64748b;
+  --green:#15803d; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7;
+  --red:#b91c1c; --red-bg:#fee2e2; --star:#f59e0b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+
+/* ---- hero band + floating pill navbar ---- */
+.hero-band{
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 26px),
+    linear-gradient(110deg,var(--navy-deep),var(--navy) 55%,#0b6fd6);
+  padding:18px 4% 96px;color:#fff;
+}
+.navbar{
+  max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;
+  background:rgba(11,42,120,.92);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:10px 12px 10px 26px;
+  box-shadow:0 10px 30px rgba(3,10,40,.35);backdrop-filter:blur(8px);
+  position:relative;
+}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-size:22px;font-weight:800;letter-spacing:.5px;line-height:1}
+.brand span{display:block;font-size:9.5px;font-weight:700;letter-spacing:1px;margin-top:4px;opacity:.9}
+.brand small{display:block;font-size:17px;font-weight:600;line-height:1;margin-bottom:2px}
+.nav-links{display:flex;align-items:center;gap:2px;margin:0 auto;list-style:none;padding:0}.logout-form{margin:0}button.btn-login{border:0;font:700 14px "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer}
+.nav-links a{display:block;padding:10px 13px;border-radius:999px;font-weight:600;font-size:13.5px;white-space:nowrap;color:#fff;transition:background .15s}
+.nav-links a:hover{background:rgba(255,255,255,.12)}
+.nav-links a.active{background:#fff;color:var(--navy)}
+.btn-login{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;padding:12px 22px;border-radius:14px;box-shadow:0 6px 16px rgba(29,78,216,.45);transition:transform .15s,background .15s}
+.btn-login:hover{background:#2563eb;transform:translateY(-1px)}
+.menu-toggle{display:none;margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+
+.band-title{max-width:1180px;margin:46px auto 0;padding:0 8px}
+.band-title h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px}
+.band-title p{margin:0;color:#c7d6f5;max-width:620px}
+
+/* ---- admin sub tabs ---- */
+.subnav{max-width:1180px;margin:-30px auto 0;padding:0 20px;position:relative;z-index:2}
+.subnav-inner{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(15,35,90,.12)}
+.subnav a{flex:1;min-width:130px;text-align:center;padding:11px 14px;border-radius:11px;font-weight:600;font-size:14px;color:var(--muted)}
+.subnav a:hover{background:#f1f5fd;color:var(--navy)}
+.subnav a.active{background:var(--navy);color:#fff}
+
+/* ---- page layout ---- */
+.wrap{max-width:1180px;margin:28px auto 40px;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.stat .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.stat .num{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.i-blue{background:#e0eaff;color:var(--blue)} .i-amber{background:var(--amber-bg);color:var(--amber)}
+.i-green{background:var(--green-bg);color:var(--green)} .i-red{background:var(--red-bg);color:var(--red)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:24px;box-shadow:0 6px 22px rgba(15,35,90,.05)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{margin:0;font-size:19px}
+.panel-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pill{background:#eaf1ff;color:var(--blue);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+
+.alert{padding:13px 18px;border-radius:12px;margin-bottom:18px;font-weight:600;font-size:14px}
+.alert.ok{background:var(--green-bg);color:#166534}.alert.err{background:var(--red-bg);color:#991b1b}
+
+/* ---- tables ---- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th{background:#f6f8fd;color:#475569;font-size:12.5px;text-align:left;padding:13px 16px;font-weight:700}
+td{padding:16px;border-top:1px solid var(--line);vertical-align:top;font-size:14px}
+tbody tr:hover{background:#fafcff}
+.student{display:flex;align-items:center;gap:10px;font-weight:600}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.f-title{font-weight:700;margin-bottom:4px}
+.f-comment{color:#475569;max-width:320px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#eaf1ff;color:#1d4ed8;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.stars{color:var(--star);letter-spacing:1px;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.badge.pending{background:var(--amber-bg);color:#92400e}.badge.approved{background:var(--green-bg);color:#166534}.badge.rejected{background:var(--red-bg);color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions form{margin:0}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:700 13px 'Plus Jakarta Sans',Arial,sans-serif;color:#fff;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.approve{background:var(--green)}.btn.reject{background:#dc2626}
+.btn.delete{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}.btn.delete:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn.primary{background:var(--blue);display:inline-block}.btn.dark{background:var(--navy-deep);display:inline-block}
+.empty{text-align:center;color:var(--muted);padding:34px 16px}
+.empty h3{margin:0 0 6px;color:var(--text)}
+
+footer.site-footer{text-align:center;padding:26px;color:var(--muted);font-size:13px}
+
+@media (max-width:980px){
+  .menu-toggle{display:block}
+  .navbar{border-radius:28px;flex-wrap:wrap;padding:10px 12px 10px 20px}
+  .nav-links,.btn-login{display:none;width:100%}
+  .navbar.open .nav-links{display:flex;flex-direction:column;align-items:stretch;margin:6px 0}
+  .navbar.open .btn-login{display:flex;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* ---- dotted blue hero + white page (navbar untouched) ---- */
+body{background:#fff}
+.hero-band{position:relative;overflow:hidden}
+.hero-band::before{
+  content:"";position:absolute;left:0;right:0;top:96px;bottom:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.24) 1.3px,transparent 1.6px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);
+          mask-image:linear-gradient(180deg,transparent,#000 35%);
+}
+.hero-band::after{
+  content:"";position:absolute;right:-60px;bottom:-90px;width:340px;height:340px;
+  border-radius:50%;border:2px dashed rgba(255,255,255,.22);pointer-events:none;
+}
+.hero-band .navbar{z-index:3}
+.hero-band .band-title{position:relative;z-index:1}
+.panel{position:relative;overflow:hidden;border-top:4px solid var(--blue)}
+.panel::before{
+  content:"";position:absolute;top:0;right:0;width:130px;height:90px;pointer-events:none;
+  background-image:radial-gradient(rgba(29,78,216,.16) 1.3px,transparent 1.6px);
+  background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,transparent 75%);
+          mask-image:linear-gradient(225deg,#000 0%,transparent 75%);
+}
+.panel > *{position:relative}
+</style>
+
+    <style>
+        .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 6px 22px rgba(15,35,90,.05)}
+        .toolbar input,.toolbar select{padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#f8faff;font:500 14px 'Plus Jakarta Sans',Arial,sans-serif;color:var(--text)}
+        .toolbar input{flex:1;min-width:220px}
+        .review-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+        .review-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(15,35,90,.05);overflow-wrap:anywhere;transition:box-shadow .2s,transform .2s}
+        .review-card:hover{box-shadow:0 14px 32px rgba(15,35,90,.12);transform:translateY(-2px)}
+        .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+        .who .name{font-weight:700;line-height:1.2}
+        .who .date{font-size:12.5px;color:var(--muted)}
+        .review-card h3{margin:14px 0 8px;font-size:17px}
+        .comment{margin:0;color:#475569;line-height:1.7;white-space:pre-wrap;flex:1}
+        .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+        .stars{font-size:18px}
+        .card-foot form{margin:0}.verified{margin-left:auto;margin-right:12px;font-size:12px;font-weight:700;color:var(--green)}
+        .panel.empty-box{text-align:center;padding:50px 20px}
+    </style>
+<style>
+/* ---- Smart Campus Maintenance logo ---- */
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex-shrink:0}
+.brand .logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;box-shadow:0 8px 20px rgba(14,165,233,.30);color:#fff}
+.brand .logo i{font-size:29px;line-height:1}
+.brand b{display:block;color:#fff;font-size:22px;font-weight:800;letter-spacing:.5px;line-height:1}
+.brand small{display:block;color:#fff;font-size:17px;font-weight:600;line-height:1;margin-bottom:2px}
+.brand span:not(.logo){display:block;color:#c7d6f5;font-size:9.5px;font-weight:700;letter-spacing:1px;margin-top:4px;opacity:.9}
+</style>
+</head>
+<body>
+
+<header class="hero-band">
+      <nav class="navbar" id="mainNav" aria-label="Main navigation">
+    <a class="brand" th:href="@{/admin/dashboard}" aria-label="Smart Campus home">
+        <div class="logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+        <div>
+            <small>Smart</small>
+            <b>CAMPUS</b>
+            <span>Service &amp; Maintenance</span>
+        </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a th:href="@{/admin/dashboard}">Dashboard</a></li>
+      <li><a th:href="@{/admin/complaints}">Complaints</a></li>
+      <li><a th:href="@{/admin/technician-activity}">Technicians</a></li>
+      <li><a th:href="@{/admin/student-activity}">Students</a></li>
+      <li><a th:href="@{/admin/analytics}">Analytics</a></li>
+      <li><a th:href="@{/admin/building-maintenance}">Buildings</a></li>
+      <li><a class="active" th:href="@{/admin/feedback}">Feedback &amp; Reviews</a></li>
+      <li><a th:href="@{/admin/announcements}">Announcements</a></li>
+    </ul>
+
+    <form class="logout-form" th:action="@{/logout}" method="post">
+      <button class="btn-login" type="submit">&#10140; Logout</button>
+    </form>
+    <button class="menu-toggle" type="button" aria-label="Toggle menu"
+            onclick="document.getElementById('mainNav').classList.toggle('open')">&#9776;</button>
+  </nav>
+    <div class="band-title">
+        <h1>Approved student reviews</h1>
+        <p>Reviews you have approved are shown here exactly as students see them on the Common Board.</p>
+    </div>
+</header>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a th:href="@{/admin/dashboard}">&#8962; Dashboard</a>
+    <a th:href="@{/admin/feedback}" th:classappend="${'reviews' == 'manage'} ? 'active'">Manage feedback</a>
+    <a th:href="@{/admin/feedback/reviews}" th:classappend="${'reviews' == 'reviews'} ? 'active'">All reviews</a>
+    <a th:href="@{/admin/feedback/analytics}" th:classappend="${'reviews' == 'analytics'} ? 'active'">Analytics</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+    <div th:if="${successMessage}" class="alert ok" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert err" th:text="${errorMessage}"></div>
+
+    <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search by title, student or comment" aria-label="Search reviews">
+        <select id="ratingFilter" aria-label="Filter by rating">
+            <option value="all">All ratings</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="CAMPUS_EXPERIENCE">Campus Experience</option>
+            <option value="MAINTENANCE_SERVICE">Maintenance Service</option>
+            <option value="WEBSITE_USEFULNESS">Website Usefulness</option>
+        </select>
+        <span class="pill" style="align-self:center">
+            <span id="shownCount" th:text="${#lists.size(reviews)}">0</span> of
+            <span th:text="${#lists.size(reviews)}">0</span> reviews
+        </span>
+    </div>
+
+    <section class="review-list" id="reviewList" th:if="${!#lists.isEmpty(reviews)}">
+        <article class="review-card" th:each="review : ${reviews}"
+                 th:attr="data-rating=${review.rating},data-category=${review.feedbackType}">
+
+            <div class="who">
+                <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(review.student.fullName,0,1))}">S</span>
+                <div>
+                    <div class="name" th:text="${review.student.fullName}">Student</div>
+                    <div class="date" th:text="${#temporals.format(review.createdAt, 'dd MMM yyyy')}">Date</div>
+                </div>
+            </div>
+
+            <div>
+                <span class="tag" th:switch="${review.feedbackType}">
+                    <span th:case="'CAMPUS_EXPERIENCE'">Campus Experience</span>
+                    <span th:case="'MAINTENANCE_SERVICE'">Maintenance Service</span>
+                    <span th:case="'WEBSITE_USEFULNESS'">Website Usefulness</span>
+                    <span th:case="*" th:text="${review.feedbackType}">Category</span>
+                </span>
+            </div>
+
+            <h3 th:text="${review.title}">Review title</h3>
+            <p class="comment" th:text="${review.comment}">Student feedback appears here.</p>
+
+            <div class="card-foot">
+                <div class="stars" th:attr="aria-label=${review.rating + ' out of 5 stars'}"
+                     th:text="${'★'.repeat(review.rating) + '☆'.repeat(5 - review.rating)}">★★★★★</div>
+                <span class="verified">&#10003; Approved</span>
+                <form th:action="@{/admin/feedback/{id}/delete(id=${review.id})}" method="post" onsubmit="return confirm('Delete this review permanently? This cannot be undone.')">
+                    <button class="btn delete" type="submit">&#128465; Delete</button>
+                </form>
+            </div>
+        </article>
+    </section>
+
+    <div class="panel empty-box" th:if="${#lists.isEmpty(reviews)}">
+        <h3>No approved reviews yet</h3>
+        <p class="muted" style="color:var(--muted)">Approve feedback from Manage feedback and it will appear here.</p>
+        <a class="btn primary" th:href="@{/admin/feedback}">Go to Manage feedback</a>
+    </div>
+
+    <div class="panel empty-box" id="noResults" style="display:none">
+        <h3>No matching reviews</h3>
+        <p style="color:var(--muted)">Try a different search or clear the filters.</p>
+    </div>
+</main>
+
+<footer class="site-footer">Smart Campus Service &amp; Maintenance Management System</footer>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const ratingFilter = document.getElementById('ratingFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const shownCount = document.getElementById('shownCount');
+    const noResults = document.getElementById('noResults');
+    const cards = Array.from(document.querySelectorAll('.review-card'));
+
+    function filterReviews() {
+        const search = searchInput.value.toLowerCase().trim();
+        let visible = 0;
+        cards.forEach(card => {
+            const show =
+                (ratingFilter.value === 'all' || card.dataset.rating === ratingFilter.value) &&
+                (categoryFilter.value === 'all' || card.dataset.category === categoryFilter.value) &&
+                card.innerText.toLowerCase().includes(search);
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+        shownCount.textContent = visible;
+        noResults.style.display = cards.length > 0 && visible === 0 ? 'block' : 'none';
+    }
+    searchInput.addEventListener('input', filterReviews);
+    ratingFilter.addEventListener('change', filterReviews);
+    categoryFilter.addEventListener('change', filterReviews);
+</script>
+</body>
+</html>

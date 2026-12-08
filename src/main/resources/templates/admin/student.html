@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login Activity | Smart Campus</title>
+<style>
+:root{--navy:#0b2a7a;--navy2:#0a1f5c;--blue:#1d4ed8;--acc:#1d4ed8;--acc2:#0ea5e9;--bg:#eef3fb;--ink:#14203d;--muted:#64748b;--line:#d6e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.shell{max-width:1400px;margin:0 auto;padding:18px 26px 26px}
+
+/* NAVBAR */
+.nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;border-radius:60px;padding:10px 14px 10px 24px;box-shadow:0 10px 30px #0b2a7a40;border:1px solid #ffffff22}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;box-shadow:0 8px 20px #0ea5e94d;color:#fff}.logo i{font-size:29px;line-height:1}
+.brand b{display:block;font-size:18px;line-height:1.1}
+.brand small{font-size:9px;letter-spacing:1px;color:#bfd0ff}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{padding:10px 18px;border-radius:30px;font-size:14px;font-weight:600;color:#e6edff;transition:background .2s}
+.links a:hover{background:#ffffff1f}
+.links a.active{background:#fff;color:var(--navy)}
+.cta{background:var(--blue);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cta:hover{background:#2563eb}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;margin:22px 0;border-radius:26px;padding:30px 34px;color:#fff;background:linear-gradient(120deg,var(--navy2),var(--acc) 60%,var(--acc2));display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 14px 34px #1d4ed82e}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-60px;bottom:-130px;border:38px solid #ffffff14;border-radius:50%}
+.hero h1{font-size:28px;margin-bottom:8px}
+.hero p{font-size:14px;color:#e6edff;line-height:1.6}
+.role-badge{position:relative;z-index:1;padding:10px 16px;background:#ffffff24;border:1.5px solid #ffffff55;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
+
+/* STATS + DONUT */
+.top-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 55%,color-mix(in srgb,var(--c) 12%,#fff));border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-top:6px solid var(--c);border-radius:20px;padding:20px 22px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 28%,transparent)}
+.stat:after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.12}
+.stat .label{font-size:13px;color:var(--muted);font-weight:700}
+.stat strong{display:block;font-size:34px;margin:8px 0 4px;color:var(--c)}
+.stat small{font-size:12px;color:var(--muted)}
+
+/* PANEL */
+.panel{background:#fff;border:2px solid var(--line);border-top:5px solid var(--acc);border-radius:22px;padding:22px;box-shadow:0 10px 28px #1d4ed814}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px dashed #e1e9f8;margin-bottom:16px}
+.panel-head h3{font-size:18px}
+.panel-head p{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{background:#e8f0ff;color:var(--blue);border:1.5px solid #bfd3fb;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.donut-wrap{position:relative;height:210px;padding:8px;border:1px solid #e6edf9;border-radius:14px;background:#fbfdff}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-center strong{font-size:30px}.donut-center span{font-size:11px;color:var(--muted)}
+
+/* TOOLS */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search,.filter{height:44px;border:1.5px solid var(--line);border-radius:12px;background:#f8fbff;padding:0 14px;font-size:13px;color:#334155;outline:none}
+.search{flex:1;min-width:220px}
+.filter{min-width:160px;cursor:pointer}
+.search:focus,.filter:focus{background:#fff;border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb14}
+
+/* TABLE (scrollable) */
+.table-wrap{overflow:auto;max-height:420px;border:1px solid #e1e9f8;border-radius:14px;scrollbar-width:thin;scrollbar-color:#93b4f5 #eef3fb}
+.table-wrap::-webkit-scrollbar{width:8px;height:8px}
+.table-wrap::-webkit-scrollbar-track{background:#eef3fb;border-radius:10px}
+.table-wrap::-webkit-scrollbar-thumb{background:#93b4f5;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th,td{text-align:left;padding:14px 14px;border-bottom:1px solid #edf1f6;font-size:13px}
+th{position:sticky;top:0;z-index:2;background:#f1f6ff;color:#64748b;font-size:11px;white-space:nowrap;box-shadow:0 1px 0 #e1e9f8}
+td{color:#334155}
+tbody tr{transition:.15s}tbody tr:hover{background:#f6f9ff}
+tbody tr:last-child td{border-bottom:0}
+.name{font-weight:800;color:var(--ink)}
+.email{color:var(--muted)}
+.status{display:inline-block;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:800;border:1.5px solid transparent}
+.online{background:#d1fae5;color:#047857;border-color:#a7f3d0}
+.offline{background:#e2e8f0;color:#64748b;border-color:#cbd5e1}
+.empty{text-align:center;padding:35px!important;color:#94a3b8}
+.table-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}
+.hidden-row{display:none}
+.footer{text-align:center;color:#94a3b8;font-size:12px;margin:24px 0 8px}
+
+@media(max-width:1000px){.top-grid{grid-template-columns:1fr}.links{display:none}.nav{border-radius:24px}}
+@media(max-width:800px){.shell{padding:12px}.hero{flex-direction:column;align-items:flex-start;padding:24px}.hero h1{font-size:22px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}.stat strong{font-size:26px}.panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<nav class="nav">
+    <div class="brand">
+        <div class="logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+        <div><b>Smart Campus</b><small>Admin Control Panel</small></div>
+    </div>
+    <div class="links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/complaints}">Complaints</a>
+        <a class="active" th:href="@{/admin/student-activity}">Student Activity</a>
+        <a class="" th:href="@{/admin/technician-activity}">Technician Activity</a>
+        <a th:href="@{/admin/analytics}">Analytics</a>
+    </div>
+    <a class="cta" th:href="@{/admin/dashboard}">&larr; Back to Dashboard</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Student Login Activity</h1>
+        <p>
+            Monitor student online status, login counts and recent activity.<br>
+            Search student accounts and filter by online/offline status.
+        </p>
+    </div>
+    <span class="role-badge">STUDENT MONITOR</span>
+</section>
+
+<section class="top-grid">
+    <div class="stats">
+        <div class="stat" style="--c:#2563eb">
+            <span class="label">Registered Students</span>
+            <strong th:text="${registeredCount}">0</strong>
+            <small>Total registered student accounts</small>
+        </div>
+        <div class="stat" style="--c:#059669">
+            <span class="label">Currently Online</span>
+            <strong th:text="${onlineCount}">0</strong>
+            <small>Active within the last 2 minutes</small>
+        </div>
+        <div class="stat" style="--c:#64748b">
+            <span class="label">Currently Offline</span>
+            <strong th:text="${offlineCount}">0</strong>
+            <small>No recent activity</small>
+        </div>
+        <div class="stat" style="--c:#7c3aed">
+            <span class="label">Total Recorded Logins</span>
+            <strong th:text="${totalLogins}">0</strong>
+            <small>Since monitoring was installed</small>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head" style="margin-bottom:12px">
+            <div><h3>Online vs Offline</h3><p>Current account status.</p></div>
+        </div>
+        <div class="donut-wrap">
+            <canvas id="statusChart"></canvas>
+            <div class="donut-center"><strong th:text="${registeredCount}">0</strong><span>Accounts</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+
+    <div class="panel-head">
+        <div>
+            <h3>Student Login History</h3>
+            <p>Login statistics for registered student accounts.</p>
+        </div>
+        <span class="pill"><b th:text="${registeredCount}">0</b> accounts</span>
+    </div>
+
+    <div class="tools">
+        <input class="search" id="userSearch" type="search" placeholder="Search by student name or email...">
+        <select class="filter" id="statusFilter">
+            <option value="ALL">All statuses</option>
+            <option value="ONLINE">Online only</option>
+            <option value="OFFLINE">Offline only</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email Address</th>
+                    <th>Total Logins</th>
+                    <th>Last Login</th>
+                    <th>Last Activity</th>
+                    <th>Current Status</th>
+                </tr>
+            </thead>
+            <tbody id="loginRows">
+
+                <tr class="user-row"
+                    th:each="u : ${loginHistory}"
+                    th:attr="data-status=${u.online ? 'ONLINE' : 'OFFLINE'},
+                             data-search=${#strings.toLowerCase(u.fullName + ' ' + u.email)}">
+
+                    <td class="name" th:text="${u.fullName}">Student Name</td>
+                    <td class="email" th:text="${u.email}">student@example.com</td>
+                    <td th:text="${u.totalLogins}">0</td>
+
+                    <td>
+                        <span th:if="${u.lastLoginAt != null}"
+                              th:text="${#temporals.format(u.lastLoginAt, 'dd MMM yyyy, hh:mm a')}"></span>
+                        <span th:if="${u.lastLoginAt == null}">Never logged in</span>
+                    </td>
+
+                    <td>
+                        <span th:if="${u.lastSeenAt != null}"
+                              th:text="${#temporals.format(u.lastSeenAt, 'dd MMM yyyy, hh:mm a')}"></span>
+                        <span th:if="${u.lastSeenAt == null}">—</span>
+                    </td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${u.online ? ' online' : ' offline'}"
+                              th:text="${u.online ? 'Online' : 'Offline'}">Offline</span>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(loginHistory)}">
+                    <td colspan="6" class="empty">No student accounts found.</td>
+                </tr>
+
+                <tr id="noSearchResults" class="hidden-row">
+                    <td colspan="6" class="empty">No accounts match your search or filter.</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-foot">
+        <span>Showing <b id="visibleCount" th:text="${registeredCount}">0</b> accounts</span>
+        <span>Online status is based on recent activity.</span>
+    </div>
+
+</section>
+
+<footer class="footer">© 2026 Smart Campus · Student Login Monitoring</footer>
+
+</div>
+
+<script>
+(function () {
+    const search = document.getElementById('userSearch');
+    const filter = document.getElementById('statusFilter');
+    const rows = Array.from(document.querySelectorAll('.user-row'));
+    const count = document.getElementById('visibleCount');
+    const none = document.getElementById('noSearchResults');
+
+    function applyFilters() {
+        const query = (search.value || '').trim().toLowerCase();
+        const selectedStatus = filter.value;
+        let visible = 0;
+
+        rows.forEach(function (row) {
+            const text = (row.dataset.search || '').toLowerCase();
+            const status = row.dataset.status || 'OFFLINE';
+            const show = (!query || text.includes(query)) &&
+                         (selectedStatus === 'ALL' || selectedStatus === status);
+            row.classList.toggle('hidden-row', !show);
+            if (show) visible++;
+        });
+
+        count.textContent = visible;
+        if (none) none.classList.toggle('hidden-row', visible !== 0 || rows.length === 0);
+    }
+
+    search.addEventListener('input', applyFilters);
+    filter.addEventListener('change', applyFilters);
+    applyFilters();
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script th:inline="javascript">
+/*<![CDATA[*/
+const online  = /*[[${onlineCount}]]*/ 0;
+const offline = /*[[${offlineCount}]]*/ 0;
+/*]]>*/
+if (window.Chart) {
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {labels: ['Online', 'Offline'],
+               datasets: [{data: [online, offline], backgroundColor: ['#10b981', '#cbd5e1'], borderWidth: 3, borderColor: '#fff'}]},
+        options: {responsive: true, maintainAspectRatio: false, cutout: '68%',
+                  plugins: {legend: {position: 'right', labels: {usePointStyle: true}}}}
+    });
+}
+</script>
+
+<script th:inline="javascript">
+(function () {
+    const heartbeatUrl = /*[[@{/activity/heartbeat}]]*/ '/activity/heartbeat';
+
+    function sendHeartbeat() {
+        if (document.visibilityState === 'visible') {
+            fetch(heartbeatUrl, {
+                method: 'GET',
+                credentials: 'same-origin',
+                cache: 'no-store'
+            }).catch(function () {});
+        }
+    }
+
+    sendHeartbeat();
+    setInterval(sendHeartbeat, 30000);
+    document.addEventListener('visibilitychange', sendHeartbeat);
+})();
+</script>
+
+</body>
+</html>

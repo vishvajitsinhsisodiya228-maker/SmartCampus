@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Smart Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Manrope:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card" id="authCard" data-mode="signup">
+
+        <!-- SIGNUP FORM -->
+        <section class="panel panel-signup">
+
+            <h2>Create account</h2>
+            <p class="sub">Create your Smart Campus account</p>
+
+            <div class="message error" th:if="${error}" th:text="${error}"></div>
+
+            <form th:action="@{/register}" method="post">
+
+                <div class="field">
+                    <label for="fullName">Full name</label>
+                    <div class="input-box">
+                        <input type="text" id="fullName" name="fullName"
+                               autocomplete="name" required placeholder="Enter your full name">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <div class="input-box">
+                        <input type="email" id="email" name="email"
+                               placeholder="Use your active email address" autocomplete="email" required>
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="role">Account type</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-user-tag"></i>
+                        <select id="role" name="role" required>
+                            <option value="">Select account type</option>
+                            <option value="STUDENT">Student</option>
+                            <option value="TECHNICIAN">Technician</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="field" id="languageBox" hidden>
+                    <label for="language">Preferred language</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-language"></i>
+                        <select id="language" name="language">
+                            <option value="">Select language</option>
+                            <option value="ENGLISH">English</option>
+                            <option value="GUJARATI">ગુજરાતી</option>
+                            <option value="HINDI">हिन्दी</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" name="password"
+                               placeholder="Create a strong password"
+                               autocomplete="new-password" required minlength="8"
+                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^\w\s]).{8,}"
+                               title="Minimum 8 characters with uppercase, lowercase, number and special character.">
+                        <button type="button" class="password-toggle"
+                                data-toggle="password" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <small>8+ characters with uppercase, lowercase, number and symbol.</small>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                               placeholder="Confirm your password"
+                               autocomplete="new-password" required>
+                        <button type="button" class="password-toggle"
+                                data-toggle="confirmPassword" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" required>
+                    <span>I agree to the Smart Campus terms and conditions.</span>
+                </label>
+
+                <button type="submit" class="auth-btn">Create account</button>
+            </form>
+
+            <p class="switch-line">
+                Already have an account?
+                <a class="link-btn" th:href="@{/login}" data-go="login">Sign in</a>
+            </p>
+        </section>
+
+        <!-- BLADE -->
+        <div class="blade-wrap">
+            <div class="blade">
+
+                <div class="blade-copy for-login">
+                    <div class="brand"><i class="fa-solid fa-building-columns"></i> Smart Campus</div>
+                    <h3>Welcome <em>back.</em></h3>
+                    <p>Your service requests and their progress are exactly where you left them.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-bolt"></i> Report an issue in seconds</li>
+                        <li><i class="fa-solid fa-bars-progress"></i> Track every request live</li>
+                        <li><i class="fa-solid fa-screwdriver-wrench"></i> Technicians assigned fast</li>
+                    </ul>
+                </div>
+
+                <div class="blade-copy for-signup">
+                    <div class="brand"><i class="fa-solid fa-building-columns"></i> Smart Campus</div>
+                    <h3>Raise your <em>first request.</em></h3>
+                    <p>One account for students and technicians across the campus.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-user-graduate"></i> Students report campus issues</li>
+                        <li><i class="fa-solid fa-clipboard-check"></i> Staff review and approve</li>
+                        <li><i class="fa-solid fa-screwdriver-wrench"></i> Technicians resolve and update</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    const card = document.getElementById("authCard");
+    const small = window.matchMedia("(max-width: 800px)").matches;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll("[data-go]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            if (small || still || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            card.dataset.mode = link.dataset.go;
+            setTimeout(function () { window.location.href = link.href; }, 950);
+        });
+    });
+
+    document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const input = document.getElementById(btn.dataset.toggle);
+            const icon = btn.querySelector("i");
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            icon.classList.toggle("fa-eye", !show);
+            icon.classList.toggle("fa-eye-slash", show);
+            btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+    });
+
+    // staff -> language
+    const role = document.getElementById("role");
+    const langBox = document.getElementById("languageBox");
+    const lang = document.getElementById("language");
+    role.addEventListener("change", function () {
+        const staff = role.value === "STAFF";
+        langBox.hidden = !staff;
+        lang.required = staff;
+        if (!staff) lang.value = "";
+    });
+
+    // confirm password must match
+    const pw = document.getElementById("password");
+    const cpw = document.getElementById("confirmPassword");
+    function checkMatch() {
+        cpw.setCustomValidity(cpw.value && cpw.value !== pw.value ? "Passwords do not match" : "");
+    }
+    pw.addEventListener("input", checkMatch);
+    cpw.addEventListener("input", checkMatch);
+})();
+</script>
+
+</body>
+</html>

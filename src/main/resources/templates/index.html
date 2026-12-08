@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Cpath d='M40 14a10 10 0 0 0-9 13L14 44v6h6l17-17a10 10 0 0 0 13-9l-6 6-5-1-1-5z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Smart Campus | Service & Maintenance Management System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<style id="smart-ui-upgrade">
+/* inline svg icons */
+.hi{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* =========================================================
+   HERO – LIVE SERVICE DESK SCENE
+   ========================================================= */
+.hx-scene{position:relative;height:490px;width:100%;max-width:650px;margin-left:auto}
+.hx-glow{position:absolute;border-radius:50%;filter:blur(50px)}
+.hx-glow.a{width:320px;height:320px;background:#38bdf8;left:20%;top:14%;opacity:.5}
+.hx-glow.b{width:240px;height:240px;background:#6366f1;right:0;bottom:0;opacity:.32}
+.hx-ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(255,255,255,.34)}
+.hx-ring.r1{width:480px;height:480px;left:calc(50% - 240px);top:calc(50% - 240px);animation:hxspin 50s linear infinite}
+.hx-ring.r2{width:350px;height:350px;left:calc(50% - 175px);top:calc(50% - 175px);border-style:dotted;animation:hxspin 34s linear infinite reverse}
+.hx-ring i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 16px 4px rgba(255,255,255,.75)}
+.hx-links{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.hx-path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:3 7;stroke-linecap:round;animation:hxflow 1.6s linear infinite}
+.hx-pkt{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
+.hx-glass{background:rgba(255,255,255,.98);color:var(--ink);border-radius:18px;border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px rgba(0,20,90,.36),0 2px 0 rgba(255,255,255,.6) inset}
+
+.hx-ghost{position:absolute;z-index:2;left:7%;top:82px;width:60%;height:320px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(6px);transform:rotate(-3deg);animation:drift 8s ease-in-out infinite}
+
+/* main window */
+.hx-panel{position:absolute;left:2%;top:48px;width:61%;padding:14px 16px 8px;z-index:3;animation:drift 7s ease-in-out infinite}
+.hx-top{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.hx-logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;background:linear-gradient(135deg,#1a56db,#0ea5e9)}
+.hx-top b{font-size:13.5px;color:var(--pd)}
+.hx-search{flex:1;height:22px;border-radius:99px;background:#eef3fc;margin:0 4px;display:flex;align-items:center;gap:6px;padding:0 9px;color:#9aa8c2;font-size:11px}
+.hx-search .hi{font-size:11px}
+.hx-me{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 10px system-ui;font-style:normal;color:#fff;background:linear-gradient(135deg,#6366f1,#2563eb)}
+.hx-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.hx-kpis div{background:#f6f9ff;border-radius:10px;padding:8px 10px;border-top:3px solid #2563eb}
+.hx-kpis div:nth-child(2){border-color:#f59e0b}.hx-kpis div:nth-child(3){border-color:#16a34a}
+.hx-kpis small{display:block;font-size:10.5px;color:var(--mut)}
+.hx-kpis strong{font-size:21px;line-height:1.15;color:var(--pd)}
+.hx-sec{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.hx-sec em{display:flex;align-items:center;gap:6px;font-style:normal;font-weight:600;font-size:10.5px;color:#15803d}
+.hx-live{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:hxping 1.8s infinite}
+.hx-tk{position:relative;display:flex;align-items:center;gap:11px;padding:9px 10px 11px;border-radius:12px;background:#f6f9ff;margin-bottom:8px;overflow:hidden}
+.hx-ti{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px;flex-shrink:0}
+.hx-ti.e{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.hx-ti.w{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.hx-ti.n{background:linear-gradient(135deg,#34d399,#059669)}
+.hx-tk b{display:block;font-size:12.5px;color:var(--ink);line-height:1.25}
+.hx-tk small{font-size:10.5px;color:var(--mut)}
+.hx-chip{margin-left:auto;font-size:10px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap;transition:background .4s,color .4s}
+.hx-chip.s0{background:#e0ecff;color:#1d4ed8}
+.hx-chip.s1{background:#fef3c7;color:#b45309}
+.hx-chip.s2{background:#ede9fe;color:#6d28d9}
+.hx-chip.s3{background:#dcfce7;color:#15803d}
+.hx-bar{position:absolute;left:0;bottom:0;height:3px;width:25%;background:linear-gradient(90deg,#1d4ed8,#22c55e);transition:width .7s ease}
+
+/* floating cards */
+.hx-fc{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 14px;animation:drift 6s ease-in-out infinite}
+.hx-fc b{display:block;font-size:12.5px;color:var(--ink);line-height:1.25}
+.hx-fc small{font-size:10.5px;color:var(--mut)}
+.hx-assign{right:0;top:140px;animation-delay:-2s}
+.hx-av{position:relative;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#2563eb);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.hx-ck{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:2px solid #fff;color:#fff;font-size:8px;display:grid;place-items:center}
+.hx-ck .hi{stroke-width:3.5}
+.hx-rate{right:2%;top:222px;animation-delay:-4s;padding:10px 14px;gap:10px}
+.hx-rate strong{font-size:24px;line-height:1;color:var(--pd)}
+.hx-stars{color:#f5b50a;font-size:11px;display:flex;gap:2px;margin-bottom:2px}
+.hx-stars .hi{fill:currentColor;stroke:none}
+.hx-chart{right:3%;bottom:34px;width:196px;flex-direction:column;align-items:stretch;gap:8px;animation-delay:-3s}
+.hx-chart header{display:flex;justify-content:space-between;align-items:center}
+.hx-chart header b{font-size:12px}
+.hx-chart header em{font-style:normal;font-size:10px;font-weight:700;color:#15803d;background:#dcfce7;border-radius:99px;padding:2px 8px}
+.hx-bars{display:flex;align-items:flex-end;gap:6px;height:58px;background:repeating-linear-gradient(to top,#eef2fb 0 1px,transparent 1px 25%)}
+.hx-bars u{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#60a5fa,#1d4ed8);height:30%;animation:hxbar 4.5s ease-in-out infinite}
+.hx-bars u:nth-child(2){animation-delay:.15s}.hx-bars u:nth-child(3){animation-delay:.3s}.hx-bars u:nth-child(4){animation-delay:.45s}
+.hx-bars u:nth-child(5){animation-delay:.6s}.hx-bars u:nth-child(6){animation-delay:.75s}.hx-bars u:nth-child(7){animation-delay:.9s}
+.hx-resolved{left:0;bottom:8px;animation-delay:-1s}
+.hx-ringtxt{position:relative;width:58px;height:58px;flex-shrink:0}
+.hx-ringtxt svg{width:58px;height:58px;transform:rotate(-90deg)}
+.hx-ringtxt circle{fill:none;stroke-width:7}
+.hx-ringtxt .tr{stroke:#e2e8f5}
+.hx-ringtxt .pg{stroke:#16a34a;stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;animation:hxring 5s ease-in-out infinite}
+.hx-ringtxt span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--pd)}
+.hx-toast{position:absolute;left:0;top:6px;z-index:5;display:flex;align-items:center;gap:9px;background:#0b2a6f;color:#fff;font-size:12px;font-weight:600;padding:9px 15px;border-radius:99px;box-shadow:0 12px 26px rgba(0,10,60,.4);animation:hxtoast 7s ease-in-out infinite}
+.hx-toast .hi{color:#fbbf24;font-size:14px}
+.hx-orb{position:absolute;z-index:2;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:17px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);animation:bob 5s ease-in-out infinite}
+.hx-orb.o1{left:-30px;top:178px}
+.hx-orb.o2{left:47%;top:-10px;animation-delay:-1.5s}
+.hx-orb.o3{left:46%;bottom:-8px;animation-delay:-2.2s}
+.hx-scene .medal{right:-12px;top:-48px}
+@keyframes hxspin{to{transform:rotate(360deg)}}
+@keyframes hxflow{to{stroke-dashoffset:-20}}
+@keyframes hxping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+@keyframes hxbar{0%,100%{height:28%}50%{height:var(--h)}}
+@keyframes hxring{0%{stroke-dashoffset:163.4}45%,85%{stroke-dashoffset:40.8}100%{stroke-dashoffset:163.4}}
+@keyframes hxtoast{0%{opacity:0;transform:translateX(-24px)}8%,42%{opacity:1;transform:none}52%,100%{opacity:0;transform:translateX(-24px)}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+@media(max-width:960px){.hx-scene{width:630px;zoom:.78;margin:0 auto}}
+@media(max-width:560px){.hx-scene{zoom:.5}}
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+.hw{position:relative;overflow:hidden;padding-bottom:90px;background:linear-gradient(180deg,#fff 0%,#eef4ff 100%)}
+.hw-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(26,86,219,.10) 1.4px,transparent 1.6px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 70%,transparent)}
+.hw::before,.hw::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hw::before{width:380px;height:380px;left:-120px;top:20px;background:rgba(56,189,248,.22)}
+.hw::after{width:420px;height:420px;right:-140px;bottom:-80px;background:rgba(99,102,241,.16)}
+.hw .heading{position:relative;z-index:2;margin-bottom:60px}
+.hw .heading span{display:inline-block;padding:6px 16px;border-radius:99px;background:#e6efff;border:1px solid #cfdffb;font-size:12px}
+.hw-sub{margin:12px auto 0;max-width:520px;color:var(--mut);font-size:16px}
+.hw-wrap{position:relative;max-width:1200px;margin:0 auto}
+.hw-line{position:absolute;left:calc((100% - 64px)/6);right:calc((100% - 64px)/6);top:34px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#c9daf8 0 10px,transparent 10px 18px);z-index:1}
+.hw-line i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#1a56db,#0ea5e9,#22c55e);transition:width 2.6s cubic-bezier(.45,0,.2,1)}
+.hw-dot{position:absolute;left:0;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid #1a56db;box-shadow:0 0 0 6px rgba(26,86,219,.18);opacity:0}
+.hw-wrap.go .hw-line i{width:100%}
+.hw-wrap.go .hw-dot{animation:hwdot 2.6s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes hwdot{0%{left:0;opacity:1}92%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+.hw-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+
+.hw-step{position:relative;margin-top:36px;padding:48px 28px 30px;border-radius:26px;text-align:left;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#dbe6fb,#f1f5fd 50%,#cfe0fb) border-box;border:1.5px solid transparent;box-shadow:0 18px 40px rgba(20,60,140,.09);transition:transform .35s,box-shadow .35s}
+.hw-step:hover{transform:translateY(-12px);box-shadow:0 34px 60px rgba(20,60,140,.18);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#1a56db,#0ea5e9 55%,#22c55e) border-box}
+.hw-ghost{position:absolute;right:22px;top:6px;font:800 76px/1 system-ui,sans-serif;color:rgba(26,86,219,.06);pointer-events:none;user-select:none}
+.hw-num{position:absolute;top:-30px;left:50%;width:60px;height:60px;margin-left:-30px;border-radius:50%;display:grid;place-items:center;font:800 23px/1 system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#1a56db,#0ea5e9);box-shadow:0 0 0 9px #e9f1ff,0 14px 26px rgba(26,86,219,.38);transform:scale(.4);opacity:0}
+.hw-wrap.go .hw-num{animation:hwpop .6s cubic-bezier(.2,1.5,.4,1) forwards}
+.hw-wrap.go .hw-step:nth-child(1) .hw-num{animation-delay:.1s}
+.hw-wrap.go .hw-step:nth-child(2) .hw-num{animation-delay:1.3s}
+.hw-wrap.go .hw-step:nth-child(3) .hw-num{animation-delay:2.5s}
+@keyframes hwpop{to{transform:scale(1);opacity:1}}
+.hw-eyebrow{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:var(--p);margin-bottom:8px}
+.hw-step h3{font-size:21px;color:var(--ink);margin-bottom:8px;line-height:1.25}
+.hw-step p{color:var(--mut);font-size:15px;line-height:1.7;margin-bottom:18px}
+.hw-vis{position:relative;height:150px;margin:0 0 20px;border-radius:18px;background:linear-gradient(135deg,#eef4ff,#fafcff);border:1px solid #dfe9fb;display:grid;place-items:center;overflow:hidden}
+.hw-vis::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(26,86,219,.10) 1px,transparent 1.2px) 0 0/14px 14px}
+.hw-vis>*{position:relative}
+.hw-pts{list-style:none;display:grid;gap:9px;padding-top:16px;border-top:1px dashed #d6e2f7}
+.hw-pts li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#33415c}
+.hw-pts .hi{width:20px;height:20px;padding:4px;border-radius:50%;background:#dcfce7;color:#15803d;stroke-width:3.2}
+
+/* visual 1 – onboarding form */
+.hw-form{width:80%;background:#fff;border-radius:12px;padding:11px 13px;box-shadow:0 12px 26px rgba(20,60,140,.15)}
+.hw-fh{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.hw-fh .av{position:relative;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:16px;background:linear-gradient(135deg,#1a56db,#0ea5e9)}
+.hw-fh .av .hw-ok{position:absolute;right:-7px;top:-7px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff;font-size:9px;border:2px solid #fff;transform:scale(0)}
+.hw-fh .av .hw-ok .hi{stroke-width:3.5}
+.hw-fh b{font-size:12px;color:var(--pd)}
+.hw-lns{display:grid;gap:6px;margin-bottom:9px}
+.hw-lns s{display:block;height:8px;border-radius:5px;background:#d5e2fa;transform-origin:left;transform:scaleX(.1)}
+.hw-lns s:nth-child(2){width:68%}
+.hw-prog{height:6px;border-radius:99px;background:#e6edfb;overflow:hidden}
+.hw-prog i{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,#1a56db,#22c55e)}
+.hw-wrap.go .hw-lns s{animation:hwtype 4s ease-in-out infinite}
+.hw-wrap.go .hw-lns s:nth-child(2){animation-delay:.5s}
+.hw-wrap.go .hw-prog i{animation:hwprog 4s ease-in-out infinite}
+.hw-wrap.go .hw-ok{animation:hwok 4s ease-in-out infinite}
+@keyframes hwtype{0%{transform:scaleX(.1)}45%,88%{transform:scaleX(1)}100%{transform:scaleX(.1)}}
+@keyframes hwprog{0%{width:8%}55%,88%{width:100%}100%{width:8%}}
+@keyframes hwok{0%,52%{transform:scale(0)}64%{transform:scale(1.3)}74%,88%{transform:scale(1)}100%{transform:scale(0)}}
+
+/* visual 2 – module tiles */
+.hw-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:80%}
+.hw-tile{position:relative;display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:11px;background:#fff;border:1.5px solid #e1e9f8;font-size:12px;font-weight:700;color:#4a5878;box-shadow:0 6px 14px rgba(20,60,140,.08)}
+.hw-tile .hi{font-size:15px;color:#94a3c4}
+.hw-tile em{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff;font-size:9px;border:2px solid #fff;transform:scale(0)}
+.hw-tile em .hi{color:#fff;stroke-width:3.5}
+.hw-wrap.go .hw-tile{animation:hwtile 7s ease-in-out infinite}
+.hw-wrap.go .hw-tile .hi:first-child{animation:hwtico 7s ease-in-out infinite}
+.hw-wrap.go .hw-tile em{animation:hwtck 7s ease-in-out infinite}
+.hw-tile:nth-child(2),.hw-tile:nth-child(2) .hi:first-child,.hw-tile:nth-child(2) em{animation-delay:1s!important}
+.hw-tile:nth-child(3),.hw-tile:nth-child(3) .hi:first-child,.hw-tile:nth-child(3) em{animation-delay:2s!important}
+.hw-tile:nth-child(4),.hw-tile:nth-child(4) .hi:first-child,.hw-tile:nth-child(4) em{animation-delay:3s!important}
+@keyframes hwtile{0%,6%{border-color:#e1e9f8;background:#fff;color:#4a5878}14%,80%{border-color:#1a56db;background:#eef4ff;color:#1a3f9e}92%,100%{border-color:#e1e9f8;background:#fff;color:#4a5878}}
+@keyframes hwtico{0%,6%{color:#94a3c4}14%,80%{color:#1a56db}92%,100%{color:#94a3c4}}
+@keyframes hwtck{0%,8%{transform:scale(0)}18%{transform:scale(1.25)}24%,80%{transform:scale(1)}92%,100%{transform:scale(0)}}
+
+/* visual 3 – live dashboard */
+.hw-dash{position:relative;display:flex;align-items:flex-end;gap:14px;width:80%;height:104px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 12px 26px rgba(20,60,140,.15)}
+.hw-dash .hw-rk{position:absolute;left:-10px;top:-20px;width:34px;height:34px;padding:7px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#1a56db,#0ea5e9);box-shadow:0 8px 16px rgba(26,86,219,.4)}
+.hw-wrap.go .hw-rk{animation:hwrocket 2.8s ease-in-out infinite}
+.hw-kp{display:grid;gap:2px;align-self:center}
+.hw-kp small{font-size:10.5px;color:var(--mut)}
+.hw-kp strong{font-size:22px;color:var(--pd);line-height:1}
+.hw-mb{flex:1;display:flex;align-items:flex-end;gap:6px;height:100%}
+.hw-mb u{flex:1;display:block;height:25%;border-radius:3px 3px 0 0;background:linear-gradient(#60a5fa,#1d4ed8)}
+.hw-wrap.go .hw-mb u{animation:hwrise 3.2s ease-in-out infinite}
+.hw-mb u:nth-child(2){animation-delay:.2s!important}.hw-mb u:nth-child(3){animation-delay:.4s!important}
+.hw-mb u:nth-child(4){animation-delay:.6s!important}.hw-mb u:nth-child(5){animation-delay:.8s!important}
+.hw-badge{position:absolute;top:10px;right:12px;z-index:2;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#15803d;background:#dcfce7;padding:3px 10px;border-radius:99px}
+.hw-badge b{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:hxping 1.6s infinite}
+@keyframes hwrocket{0%,100%{transform:translate(0,2px)}50%{transform:translate(6px,-10px)}}
+@keyframes hwrise{0%,100%{height:25%}50%{height:var(--h)}}
+
+/* CTA strip */
+.hw-cta{position:relative;z-index:2;max-width:1200px;margin:64px auto 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 36px;border-radius:24px;color:#fff;background:linear-gradient(115deg,#0a2a9a,#0d62c4 60%,#0ea5e9);box-shadow:0 24px 50px rgba(13,70,170,.35);overflow:hidden}
+.hw-cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 14px)}
+.hw-cta>*{position:relative}
+.hw-cta h4{font-size:22px;margin-bottom:4px}
+.hw-cta p{opacity:.88;font-size:15px}
+.hw-cta .btn{display:inline-flex;align-items:center;gap:10px}
+.hw-cta .btn .hi{font-size:16px}
+
+@media(max-width:960px){
+  .hw-grid{grid-template-columns:1fr;gap:26px;max-width:480px;margin:0 auto}
+  .hw-line{display:none}
+  .hw-num{opacity:1;transform:scale(1)}
+  .hw-cta{padding:24px;text-align:center;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .hx-scene *,.hw-wrap *{animation:none!important}
+  .hw-line i{width:100%}.hw-num{opacity:1;transform:none}.hw-lns s{transform:none}
+}
+
+/* ===== UPGRADE v2 : centered steps + pro hero ===== */
+.hw-step{text-align:center}
+.hw-ghost{display:none}
+.hw-num{left:0;right:0;margin:0 auto}
+.hw-pts{justify-content:center}
+.hw-pts li{text-align:left}
+.hw-dash .hw-rk{left:-12px;top:-14px}
+@keyframes hwrocket{0%,100%{transform:translate(0,2px)}50%{transform:translate(4px,-5px)}}
+
+.hx-scene{height:490px}
+.hx-ghost{display:none}
+.hx-ring.r1{border:1.5px solid rgba(255,255,255,.22)}
+.hx-ring.r2 i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 16px 4px rgba(255,255,255,.75)}
+.hx-node{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;transform:rotate(var(--a)) translateY(-240px) rotate(calc(var(--a) * -1))}
+.hx-nin{position:absolute;inset:0;display:block;animation:hxspin 50s linear infinite reverse}
+.hx-nin b{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 22px rgba(0,20,90,.35)}
+.hx-nin b.c1{background:linear-gradient(135deg,#fb923c,#ea580c)}
+.hx-nin b.c2{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.hx-nin b.c3{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.hx-nin b.c4{background:linear-gradient(135deg,#34d399,#059669)}
+.hx-nin em{position:absolute;left:50%;top:52px;transform:translateX(-50%);white-space:nowrap;font:700 10.5px/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(8,30,90,.55);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px;letter-spacing:.3px}
+
+.hx-panel{left:3%;top:58px;width:57%}
+.hx-assign{right:-4px;top:112px;animation-delay:0s}
+.hx-rate{right:6px;top:206px}
+.hx-chart{right:0;bottom:30px}
+.hx-resolved{left:6px;bottom:6px}
+.hx-scene .medal{right:-12px;top:-48px}
+.hx-av .hi{font-size:17px;width:18px;height:18px}
+.hx-tk{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background .45s}
+.hx-tk.hot{transform:translateX(6px);background:#eef4ff;box-shadow:0 0 0 1.5px rgba(37,99,235,.35),0 10px 22px rgba(37,99,235,.16)}
+.hx-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:hxshine 2.4s ease-in-out infinite}
+.hx-kpis strong{display:inline-block;transition:transform .3s}
+.hx-kpis strong.bump{transform:scale(1.25)}
+@keyframes hxshine{to{transform:translateX(100%)}}
+
+/* entrance choreography, then gentle float */
+.hx-scene .hx-panel,.hx-scene .hx-fc,.hx-scene .hx-orb{opacity:0}
+.hx-scene.in .hx-panel{animation:hxin .9s cubic-bezier(.2,.8,.2,1) .05s both,drift 8s ease-in-out 1.2s infinite}
+.hx-scene.in .hx-assign{--fx:34px;--fy:0px;animation:hxin .8s cubic-bezier(.2,.8,.2,1) .55s both,drift 6s ease-in-out 1.6s infinite}
+.hx-scene.in .hx-rate{--fx:34px;--fy:0px;animation:hxin .8s cubic-bezier(.2,.8,.2,1) .75s both,drift 6.5s ease-in-out -2s infinite}
+.hx-scene.in .hx-chart{--fx:30px;--fy:20px;animation:hxin .8s cubic-bezier(.2,.8,.2,1) .95s both,drift 7s ease-in-out -3s infinite}
+.hx-scene.in .hx-resolved{--fx:-30px;--fy:20px;animation:hxin .8s cubic-bezier(.2,.8,.2,1) 1.15s both,drift 6s ease-in-out -1s infinite}
+@keyframes hxin{from{opacity:0;transform:translate(var(--fx,0),var(--fy,26px)) scale(.94)}to{opacity:1;transform:none}}
+
+.hx-toast{opacity:0;animation:none;left:3%;top:8px}
+.hx-toast.show{animation:hxtoast2 2.2s ease both}
+@keyframes hxtoast2{0%{opacity:0;transform:translateY(10px) scale(.96)}12%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.hx-scene .hx-panel,.hx-scene .hx-fc,.hx-toast{opacity:1!important}}
+
+/* ===== HOW IT WORKS v3 (icon steps + curved arrows) ===== */
+.hp{position:relative;overflow:hidden;padding:90px 6% 80px;background:#f4f6ff}
+.hp .heading{margin-bottom:70px}
+.hp .heading h2{font-size:42px;font-weight:600;letter-spacing:-.4px;color:#0b1330;margin:0}
+.hp-wrap{max-width:1180px;margin:0 auto}
+.hp-grid{display:grid;grid-template-columns:1fr 130px 1fr 130px 1fr;align-items:start}
+.hp-step{text-align:center;padding:0 8px;opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.hp-ic{position:relative;width:88px;height:88px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#1a4fb0,#1fa7e6);}
+.hp-ic .hi{width:44px;height:44px;stroke-width:1.7}
+.hp-step h3{font-size:23px;font-weight:600;color:#0b1330;margin-bottom:14px;line-height:1.3}
+.hp-step p{max-width:390px;margin:0 auto;font-size:16.5px;line-height:1.75;color:#59627a}
+.hp-arrow{width:130px;height:60px;margin-top:30px;overflow:visible}
+.hp-arrow path{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hp-arrow .ln{stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1s ease}
+.hp-arrow .hd{opacity:0;transition:opacity .3s ease 1.1s}
+.hp-wrap.go .hp-step{opacity:1;transform:none}
+.hp-wrap.go .hp-step:nth-child(1){transition-delay:.05s}
+.hp-wrap.go .hp-arrow:nth-child(2) .ln{stroke-dashoffset:0;transition-delay:.55s}
+.hp-wrap.go .hp-step:nth-child(3){transition-delay:.9s}
+.hp-wrap.go .hp-arrow:nth-child(4) .ln{stroke-dashoffset:0;transition-delay:1.4s}
+.hp-wrap.go .hp-step:nth-child(5){transition-delay:1.75s}
+.hp-wrap.go .hp-arrow:nth-child(2) .hd{opacity:1;transition-delay:1.5s}
+.hp-wrap.go .hp-arrow:nth-child(4) .hd{opacity:1;transition-delay:2.3s}
+.hp-wrap.go .hp-step:nth-child(1) .hp-wrap.go .hp-step:nth-child(3) .hp-wrap.go .hp-step:nth-child(5) @media(max-width:900px){
+  .hp{padding:70px 6% 60px}.hp .heading h2{font-size:32px}
+  .hp-grid{grid-template-columns:1fr;gap:6px}
+  .hp-arrow{margin:10px auto;transform:rotate(90deg);width:100px;height:46px}
+  .hp-step,.hp-arrow .ln,.hp-arrow .hd,.hp-arrow .dot{opacity:1;transform:none;stroke-dashoffset:0}
+  .hp-arrow{transform:rotate(90deg)}
+}
+@media(prefers-reduced-motion:reduce){.hp-step,.hp-arrow .hd,.hp-arrow .dot{opacity:1;transform:none;transition:none}.hp-arrow .ln{stroke-dashoffset:0;transition:none}.hp-ic::after{display:none}}
+
+/* hero cards: cleaner spacing, no overlap */
+.hx-assign{top:100px}
+.hx-rate{top:200px}
+.hx-chart{bottom:22px}
+.hx-resolved{left:6px;bottom:-42px}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="h-droplet" viewBox="0 0 24 24"><path d="M12 2.7s7 6.6 7 11.3a7 7 0 0 1-14 0c0-4.7 7-11.3 7-11.3z"/></symbol><symbol id="h-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a14 14 0 0 1 20 0"/><path d="M12 20h.01"/></symbol><symbol id="h-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.5-.5-2.5z"/></symbol><symbol id="h-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol><symbol id="h-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol><symbol id="h-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="h-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></symbol><symbol id="h-chart" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol><symbol id="h-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol><symbol id="h-cap" viewBox="0 0 24 24"><path d="m22 9-10-5L2 9l10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></symbol><symbol id="h-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="h-fan" viewBox="0 0 24 24"><path d="M10.8 16.4a6.1 6.1 0 0 1-8.6-7l5.4 1.4a6.1 6.1 0 0 1 7-8.6l-1.4 5.4a6.1 6.1 0 0 1 8.6 7l-5.4-1.4a6.1 6.1 0 0 1-7 8.6z"/><path d="M12 12v.01"/></symbol><symbol id="h-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol><symbol id="h-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol><symbol id="h-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/></symbol><symbol id="h-usercircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.9a6.5 6.5 0 0 1 11.6 0"/></symbol><symbol id="h-store" viewBox="0 0 24 24"><path d="M3 9.5 4.6 4a1 1 0 0 1 1-.7h12.8a1 1 0 0 1 1 .7L21 9.5"/><path d="M3 9.5a3 3 0 0 0 4.5 2.6 3 3 0 0 0 4.5 0 3 3 0 0 0 4.5 0A3 3 0 0 0 21 9.5z"/><path d="M5 12.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.4M5 17h14"/></symbol><symbol id="h-modgrid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="m14.5 8.5 4.8-4.8 2 2-4.8 4.8-2.6.6z"/></symbol><symbol id="h-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>
+
+<header class="navbar">
+  <a class="logo" href="#home"><i class="fa-solid fa-screwdriver-wrench"></i><span>Smart<b>CAMPUS</b><small>Service &amp; Maintenance</small></span></a>
+  <nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#modules">Modules</a>
+    <a href="#reports">Reports</a>
+    <a href="/feedback">Feedback &amp; Reviews</a>
+    <a href="#platform">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="/login" class="btn btn-navy"><i class="fa-solid fa-location-arrow"></i> Login</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="badge"><i class="fa-solid fa-circle-nodes"></i> Preferred by Leading Educational Institutions</span>
+    <h1>Empower Your Campus<br>with Smart Campus</h1>
+    <h4>The Smart Service &amp; Maintenance Management System</h4>
+    <a href="#contact" class="btn btn-navy"><i class="fa-solid fa-location-arrow"></i> Request a Demo</a>
+  </div>
+  <div class="hx-scene" aria-hidden="true">
+    <div class="hx-glow a"></div><div class="hx-glow b"></div>
+    <div class="hx-ring r1">
+      <span class="hx-node" style="--a:0deg"><span class="hx-nin"><b class="c1"><svg class="hi"><use href="#h-wrench"/></svg></b><em>Maintenance</em></span></span>
+      <span class="hx-node" style="--a:90deg"><span class="hx-nin"><b class="c2"><svg class="hi"><use href="#h-bolt"/></svg></b><em>Electrical</em></span></span>
+      <span class="hx-node" style="--a:180deg"><span class="hx-nin"><b class="c3"><svg class="hi"><use href="#h-droplet"/></svg></b><em>Plumbing</em></span></span>
+      <span class="hx-node" style="--a:270deg"><span class="hx-nin"><b class="c4"><svg class="hi"><use href="#h-wifi"/></svg></b><em>Network</em></span></span>
+    </div>
+    <div class="hx-ring r2"><i></i></div>
+
+    <svg class="hx-links" viewBox="0 0 650 490">
+      <path id="hxp1" class="hx-path" d="M390 180 C 420 180, 430 152, 454 150"/>
+      <path id="hxp2" class="hx-path" d="M390 240 C 430 240, 450 244, 474 244"/>
+      <path id="hxp3" class="hx-path" d="M390 330 C 420 345, 430 372, 454 384"/>
+      <path id="hxp4" class="hx-path" d="M110 372 C 106 386, 106 396, 110 408"/>
+      <circle class="hx-pkt" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#hxp1"/></animateMotion></circle>
+      <circle class="hx-pkt" r="3.5"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite"><mpath href="#hxp2"/></animateMotion></circle>
+      <circle class="hx-pkt" r="3.5"><animateMotion dur="3.4s" begin="-2s" repeatCount="indefinite"><mpath href="#hxp3"/></animateMotion></circle>
+      <circle class="hx-pkt" r="3.5"><animateMotion dur="2.4s" begin="-.5s" repeatCount="indefinite"><mpath href="#hxp4"/></animateMotion></circle>
+    </svg>
+
+
+    <div class="hx-toast show" id="hxToast"><svg class="hi"><use id="hxToastIc" href="#h-bell"/></svg><span id="hxToastTx">New complaint received</span></div>
+
+    <div class="hx-glass hx-panel">
+      <div class="hx-top">
+        <span class="hx-logo"><svg class="hi"><use href="#h-wrench"/></svg></span><b>Service Desk</b>
+        <span class="hx-search"><svg class="hi"><use href="#h-search"/></svg> Search requests</span>
+        <i class="hx-me">AK</i>
+      </div>
+      <div class="hx-kpis">
+        <div><small>Open</small><strong id="hxOpen">32</strong></div>
+        <div><small>In progress</small><strong id="hxProg">18</strong></div>
+        <div><small>Resolved</small><strong id="hxCount">96</strong></div>
+      </div>
+      <div class="hx-sec">Live requests <em><span class="hx-live"></span>Updating</em></div>
+      <div class="hx-tk" data-s="0"><span class="hx-ti e"><svg class="hi"><use href="#h-fan"/></svg></span><div><b>Ceiling fan not working</b><small>Electrical &middot; Block B &middot; Room 204</small></div><span class="hx-chip s0">Submitted</span><i class="hx-bar"></i></div>
+      <div class="hx-tk" data-s="1"><span class="hx-ti w"><svg class="hi"><use href="#h-droplet"/></svg></span><div><b>Tap leakage in washroom</b><small>Plumbing &middot; Hostel A &middot; Floor 2</small></div><span class="hx-chip s1">Assigned</span><i class="hx-bar"></i></div>
+      <div class="hx-tk" data-s="2"><span class="hx-ti n"><svg class="hi"><use href="#h-wifi"/></svg></span><div><b>Wi-Fi signal weak</b><small>Network &middot; Library &middot; Reading hall</small></div><span class="hx-chip s2">In Progress</span><i class="hx-bar"></i></div>
+    </div>
+
+    <div class="hx-glass hx-fc hx-assign"><span class="hx-av"><svg class="hi"><use href="#h-hat"/></svg><i class="hx-ck"><svg class="hi"><use href="#h-check"/></svg></i></span><div><b>Technician assigned</b><small>Rahul M. &middot; Electrical</small></div></div>
+
+    <div class="hx-glass hx-fc hx-rate"><div><div class="hx-stars"><svg class="hi"><use href="#h-star"/></svg><svg class="hi"><use href="#h-star"/></svg><svg class="hi"><use href="#h-star"/></svg><svg class="hi"><use href="#h-star"/></svg><svg class="hi"><use href="#h-star"/></svg></div><small>Student rating</small></div><strong>4.8</strong></div>
+
+    <div class="hx-glass hx-fc hx-chart">
+      <header><b>Monthly requests</b><em>+12%</em></header>
+      <div class="hx-bars"><u style="--h:45%"></u><u style="--h:70%"></u><u style="--h:55%"></u><u style="--h:90%"></u><u style="--h:62%"></u><u style="--h:78%"></u><u style="--h:100%"></u></div>
+    </div>
+
+    <div class="hx-glass hx-fc hx-resolved">
+      <div class="hx-ringtxt"><svg viewBox="0 0 58 58"><circle class="tr" cx="29" cy="29" r="24"/><circle class="pg" cx="29" cy="29" r="24"/></svg><span>75%</span></div>
+      <div><b>Resolved</b><small>Resolution rate</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <h2 class="stats-title">Trusted by Leading Educational Institutions</h2>
+  <div class="stat-row">
+    <div class="stat pink"><div class="pill"><span class="num">25</span></div><p>Years Of Experience</p></div>
+    <div class="stat peach"><div class="pill"><span class="num">15+</span></div><p>Institutions</p></div>
+    <div class="stat green"><div class="pill"><span class="num">30000+</span></div><p>Students</p></div>
+    <div class="stat blue"><div class="pill"><span class="num">100+</span></div><p>5 Star Reviews</p></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="why-us">
+  <div class="heading"><span>WHY SMART CAMPUS?</span><h2>Why Institutions Choose <strong>Smart Campus</strong></h2></div>
+  <div class="grid g3">
+    <div class="card"><i class="fa-solid fa-bolt"></i><h3>Faster Issue Resolution</h3><p>Report problems instantly and assign them to the right technician.</p></div>
+    <div class="card"><i class="fa-solid fa-eye"></i><h3>Complete Visibility</h3><p>Track every request from registration to final resolution.</p></div>
+    <div class="card"><i class="fa-solid fa-users"></i><h3>Better Coordination</h3><p>Connect students, staff, admins and maintenance teams.</p></div>
+    <div class="card"><i class="fa-solid fa-chart-line"></i><h3>Real-Time Analytics</h3><p>Live dashboards and insights to drive informed decisions.</p></div>
+    <div class="card"><i class="fa-solid fa-cloud"></i><h3>Cloud-Based Access</h3><p>Secure 24/7 access to your data, anytime and anywhere.</p></div>
+    <div class="card"><i class="fa-solid fa-headset"></i><h3>Dedicated Support</h3><p>Reliable help from our experienced support team.</p></div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section dark" id="modules">
+  <div class="heading light"><span>MODULES</span><h2>Modules of <strong>Smart Campus</strong></h2></div>
+  <div class="grid g4">
+    <a href="#" class="mod" data-auth="Service Requests"><i class="fa-solid fa-ticket"></i><h3>Service Requests</h3></a>
+    <a href="#" class="mod" data-auth="Complaint Management"><i class="fa-solid fa-clipboard-list"></i><h3>Complaint Management</h3></a>
+    <a href="#" class="mod" data-auth="Maintenance"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Maintenance</h3></a>
+    <a th:href="@{/student/facilities}" href="facilities.html" class="mod"><i class="fa-solid fa-building"></i><h3>Facility Management</h3></a>
+    <a href="#" class="mod" data-auth="Asset Management"><i class="fa-solid fa-boxes-stacked"></i><h3>Asset Management</h3></a>
+    <a href="#" class="mod" data-auth="Staff &amp; Technician"><i class="fa-solid fa-user-gear"></i><h3>Staff &amp; Technician</h3></a>
+    <a href="/feedback" class="mod"><i class="fa-solid fa-star"></i><h3>Feedback &amp; Reviews</h3></a>
+    <a href="#reports" class="mod"><i class="fa-solid fa-chart-column"></i><h3>Reports &amp; Analytics</h3></a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="hp" id="process">
+  <div class="heading"><h2>Simple Process to Start</h2></div>
+  <div class="hp-wrap" id="hwWrap">
+    <div class="hp-grid">
+      <article class="hp-step">
+        <span class="hp-ic"><svg class="hi"><use href="#h-usercircle"/></svg></span>
+        <h3>Register Your Institution</h3>
+        <p>Sign up and create your institution profile in just a few minutes. Our onboarding team ensures a smooth setup of your Smart Campus account.</p>
+      </article>
+      <svg class="hp-arrow" viewBox="0 0 130 60" aria-hidden="true"><defs><linearGradient id="hpg1" x1="0" x2="1"><stop offset="0" stop-color="#1a56db"/><stop offset="1" stop-color="#22b8e8"/></linearGradient></defs><path id="hpg1p" class="ln" d="M6 12 C 34 48, 84 50, 118 38" stroke="url(#hpg1)"/><path class="hd" d="M107 31 L119 37 L110 47" stroke="#22b8e8"/></svg>
+      <article class="hp-step">
+        <span class="hp-ic"><svg class="hi"><use href="#h-store"/></svg></span>
+        <h3>Configure Your Modules</h3>
+        <p>Select and activate the modules you need &mdash; service requests, complaints, maintenance, assets and facilities &mdash; all under one platform.</p>
+      </article>
+      <svg class="hp-arrow" viewBox="0 0 130 60" aria-hidden="true"><defs><linearGradient id="hpg2" x1="0" x2="1"><stop offset="0" stop-color="#1a56db"/><stop offset="1" stop-color="#22b8e8"/></linearGradient></defs><path id="hpg2p" class="ln" d="M6 48 C 30 12, 84 6, 118 21" stroke="url(#hpg2)"/><path class="hd" d="M106 14 L119 21 L109 30" stroke="#22b8e8"/></svg>
+      <article class="hp-step">
+        <span class="hp-ic"><svg class="hi"><use href="#h-modgrid"/></svg></span>
+        <h3>Launch &amp; Go Live</h3>
+        <p>Start managing campus services digitally with real-time insights, secure data, and dedicated support every step of the way.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS & LIVE COMPLAINT ANALYTICS -->
+<section class="section tint" id="reports">
+  <div class="heading"><span>REPORTS &amp; ANALYTICS</span><h2>Smart Reports <strong>&amp; Live Insights</strong></h2><p class="analytics-intro">A transparent overview of campus service requests, powered by current complaint records.</p></div>
+  <div class="public-analytics">
+    <div class="analytics-grid">
+      <article class="analytics-panel analytics-panel-wide"><div class="analytics-panel-head"><span class="panel-ic"><i class="fa-solid fa-chart-line"></i></span><div class="ph-t"><span class="panel-eyebrow">TREND OVER TIME</span><h3>Monthly Complaint Overview</h3></div><span class="chart-chip" th:text="${analyticsYear}">2026</span></div><p class="panel-description">Complaints registered and resolved in each month.</p><div class="chart-wrap"><canvas id="publicMonthlyChart" aria-label="Monthly complaints and resolutions chart"></canvas></div><p class="analytics-empty" th:if="${analyticsTotal == 0}">No complaint records are available yet. This chart will populate when complaints are registered.</p></article>
+      <article class="analytics-panel"><div class="analytics-panel-head"><span class="panel-ic"><i class="fa-solid fa-gauge-high"></i></span><div class="ph-t"><span class="panel-eyebrow">PERFORMANCE</span><h3>Resolution Rate</h3></div></div><p class="panel-description">Share of all complaints that have been resolved.</p><div class="chart-wrap chart-wrap-gauge"><canvas id="publicRateChart" aria-label="Resolution rate gauge chart"></canvas><div class="gauge-center"><b id="rateVal">0%</b><small id="rateTxt">resolved</small></div></div></article>
+      <article class="analytics-panel"><div class="analytics-panel-head"><span class="panel-ic"><i class="fa-solid fa-chart-pie"></i></span><div class="ph-t"><span class="panel-eyebrow">CURRENT WORKLOAD</span><h3>Complaint Status</h3></div></div><p class="panel-description">Distribution of pending, in-progress and resolved complaints.</p><div class="chart-wrap chart-wrap-donut"><canvas id="publicStatusChart" aria-label="Complaint status doughnut chart"></canvas></div><div class="chart-legend"><span><i class="legend-dot dot-amber"></i>Pending</span><span><i class="legend-dot dot-violet"></i>In Progress</span><span><i class="legend-dot dot-green"></i>Resolved</span></div></article>
+      <article class="analytics-panel"><div class="analytics-panel-head"><span class="panel-ic"><i class="fa-solid fa-layer-group"></i></span><div class="ph-t"><span class="panel-eyebrow">ISSUE BREAKDOWN</span><h3>Category-wise Complaints</h3></div></div><p class="panel-description">See which campus services need the most attention.</p><div class="chart-wrap"><canvas id="publicCategoryChart" aria-label="Complaints by category bar chart"></canvas></div></article>
+      <article class="analytics-panel"><div class="analytics-panel-head"><span class="panel-ic"><i class="fa-solid fa-triangle-exclamation"></i></span><div class="ph-t"><span class="panel-eyebrow">URGENCY OVERVIEW</span><h3>Priority Distribution</h3></div></div><p class="panel-description">Complaint counts grouped by reported priority.</p><div class="chart-wrap"><canvas id="publicPriorityChart" aria-label="Complaints by priority chart"></canvas></div></article>
+      </div>
+    <p class="analytics-footnote"><i class="fa-solid fa-shield-halved"></i> Public overview only. Personal information and individual complaint details are not displayed.</p>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+/*<![CDATA[*/
+document.addEventListener('DOMContentLoaded', function () {
+ if (typeof Chart === 'undefined') return;
+ const monthLabels = /*[[${analyticsMonthLabels}]]*/ [];
+ const monthlyCreated = /*[[${analyticsMonthlyCreated}]]*/ [];
+ const monthlyResolved = /*[[${analyticsMonthlyResolved}]]*/ [];
+ const statusLabels = /*[[${analyticsStatusLabels}]]*/ [];
+ const statusValues = /*[[${analyticsStatusValues}]]*/ [];
+ const categoryLabels = /*[[${analyticsCategoryLabels}]]*/ [];
+ const categoryValues = /*[[${analyticsCategoryValues}]]*/ [];
+ const priorityLabels = /*[[${analyticsPriorityLabels}]]*/ [];
+ const priorityValues = /*[[${analyticsPriorityValues}]]*/ [];
+ const gridColor='rgba(148,163,184,.18)';
+ function grad(x,rgb){var a=x.chart.chartArea;if(!a)return 'rgba('+rgb+',.12)';var g=x.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba('+rgb+',.38)');g.addColorStop(1,'rgba('+rgb+',0)');return g;}
+ Chart.defaults.font.family='Inter, Segoe UI, sans-serif'; Chart.defaults.color='#64748b';
+ const now=new Date().getMonth(), n=monthLabels.length;
+ const from=n===12?Math.max(0,now-3):Math.max(0,n-4), to=n===12?now+1:n;
+ const mL=monthLabels.slice(from,to), mC=monthlyCreated.slice(from,to), mR=monthlyResolved.slice(from,to);
+ const m=document.getElementById('publicMonthlyChart'); if(m) new Chart(m,{type:'line',data:{labels:mL,datasets:[{label:'Registered',data:mC,borderColor:'#2563eb',backgroundColor:function(x){return grad(x,'37,99,235')},fill:true,tension:.38,borderWidth:3,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#fff',pointBorderWidth:3},{label:'Resolved',data:mR,borderColor:'#10b981',backgroundColor:function(x){return grad(x,'16,185,129')},fill:true,tension:.38,borderWidth:3,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#fff',pointBorderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,padding:18}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{precision:0},grid:{color:gridColor}}}}});
+ const rt=statusValues.reduce(function(x,y){return x+y},0), rr=statusValues[2]||0, rp=rt?Math.round(rr*100/rt):0;
+ document.getElementById('rateVal').textContent=rp+'%'; document.getElementById('rateTxt').textContent=rr+' of '+rt+' resolved';
+ const g=document.getElementById('publicRateChart'); if(g) new Chart(g,{type:'doughnut',data:{labels:['Resolved','Remaining'],datasets:[{data:[rr,Math.max(rt-rr,rt?0:1)],backgroundColor:['#10b981','#e2e8f0'],borderWidth:0,borderRadius:14}]},options:{responsive:true,maintainAspectRatio:false,rotation:-90,circumference:180,cutout:'74%',plugins:{legend:{display:false}}}});
+ const s=document.getElementById('publicStatusChart'); if(s) new Chart(s,{type:'doughnut',data:{labels:statusLabels,datasets:[{data:statusValues,backgroundColor:['#f59e0b','#8b5cf6','#10b981'],borderWidth:3,borderColor:'#fff',borderRadius:6,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}});
+ const c=document.getElementById('publicCategoryChart'); if(c) new Chart(c,{type:'bar',data:{labels:categoryLabels,datasets:[{label:'Complaints',data:categoryValues,backgroundColor:['#3b82f6','#06b6d4','#8b5cf6','#f59e0b','#10b981','#f97316','#64748b'],borderRadius:6,maxBarThickness:34}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0},grid:{color:gridColor}},y:{grid:{display:false}}}}});
+ const p=document.getElementById('publicPriorityChart'); if(p) new Chart(p,{type:'polarArea',data:{labels:priorityLabels,datasets:[{data:priorityValues,backgroundColor:['rgba(239,68,68,.82)','rgba(249,115,22,.82)','rgba(245,158,11,.82)','rgba(59,130,246,.82)'],borderColor:'#fff',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,padding:14}}},scales:{r:{beginAtZero:true,ticks:{precision:0,backdropColor:'transparent'},grid:{color:gridColor}}}}});
+});
+/*]]>*/
+</script>
+
+<section class="section platform" id="platform">
+  <div class="fis"><span class="fi" data-d="70" style="left:3%;top:9%"><i class="fa-solid fa-helmet-safety"></i></span><span class="fi" data-d="-60" style="left:95%;top:10%"><i class="fa-solid fa-wrench"></i></span><span class="fi" data-d="-50" style="left:3%;top:52%"><i class="fa-solid fa-gear"></i></span><span class="fi" data-d="60" style="left:96%;top:54%"><i class="fa-solid fa-book-open"></i></span><span class="fi" data-d="40" style="left:6%;top:93%"><i class="fa-solid fa-building"></i></span><span class="fi" data-d="-40" style="left:93%;top:92%"><i class="fa-solid fa-bell"></i></span><span class="fi" data-d="45" style="left:19%;top:56%"><i class="fa-solid fa-screwdriver-wrench"></i></span><span class="fi" data-d="-45" style="left:81%;top:56%"><i class="fa-solid fa-clipboard-list"></i></span></div>
+  <div class="heading"><span>FOR EVERYONE</span><h2>Our All-In-One <strong>Campus Platform</strong></h2></div>
+  <div class="orbit">
+    <svg class="lines" viewBox="0 0 1250 560" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#c3d3dc">
+      <polyline points="270,95 330,95 379,148"/><polyline points="270,405 330,405 364,373"/>
+      <polyline points="980,95 920,95 871,148"/><polyline points="980,405 920,405 886,373"/>
+    </svg>
+    <div class="ring"><div class="core"><i class="fa-solid fa-screwdriver-wrench"></i><div>Smart<b>CAMPUS</b><small>SERVICE &amp; MAINTENANCE</small></div></div>
+      <span class="d" style="left:6%;top:26.5%"></span><span class="d" style="left:94%;top:26.5%"></span><span class="d" style="left:3.4%;top:66.7%"></span><span class="d" style="left:96.6%;top:66.7%"></span>
+    </div>
+    <div class="oc o1"><i class="tab fa-solid fa-chalkboard-user"></i><h3>Staff</h3><p>Handle assigned requests and track workload at a glance.</p></div>
+    <div class="oc o2"><i class="tab fa-solid fa-wrench"></i><h3>Technician</h3><p>Receive tasks, update progress and close jobs quickly.</p></div>
+    <div class="oc o3"><i class="tab fa-solid fa-user-graduate"></i><h3>Student</h3><p>Raise requests and follow their status in one place.</p></div>
+    <div class="oc o4"><i class="tab fa-solid fa-gear"></i><h3>Management</h3><p>Central control with analytics and less paperwork.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section tint">
+  <div class="heading"><span>TESTIMONIALS</span><h2>Trusted by <strong>Institutions Across India</strong></h2></div>
+  <div class="grid g3 t3">
+    <div class="quote"><i class="fa-solid fa-quote-left"></i><p>Our complaint resolution time dropped sharply and every request is now tracked end to end.</p><div><b>Principal</b><small>XYZ College</small></div></div>
+    <div class="quote"><i class="fa-solid fa-quote-left"></i><p>We moved from paper registers to full automation within three months.</p><div><b>Administrator</b><small>ABC School</small></div></div>
+    <div class="quote"><i class="fa-solid fa-quote-left"></i><p>Technician workload and asset history are finally visible in one dashboard.</p><div><b>Facility Head</b><small>PQR Institute</small></div></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section partners">
+  <div class="heading"><span>OUR PARTNERS</span><h2>Trusted by Leading <strong>Universities</strong></h2></div>
+  <div class="marquee"><div class="track">
+    <span><i class="fa-solid fa-graduation-cap"></i> LJ University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Parul University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> GLS University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Nirma University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Ganpat University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Navrachana University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Indus University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Silver Oak University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> LJ University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Parul University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> GLS University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Nirma University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Ganpat University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Navrachana University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Indus University</span>
+    <span><i class="fa-solid fa-graduation-cap"></i> Silver Oak University</span>
+  </div></div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div><span>READY TO MAKE YOUR CAMPUS SMARTER?</span><h2>Start Managing Campus Services the Smarter Way.</h2></div>
+  <a href="/login" class="btn btn-light">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="heading"><span>CONTACT US</span><h2>Let's Make Your Campus <strong>Smarter</strong></h2></div>
+  <div class="grid g3">
+    <div class="card center"><i class="fa-solid fa-envelope"></i><h3>Email Us</h3><p>support@smartcampus.com</p></div>
+    <div class="card center"><i class="fa-solid fa-phone"></i><h3>Call Us</h3><p>+91 98765 43210</p></div>
+    <div class="card center"><i class="fa-solid fa-location-dot"></i><h3>Location</h3><p>Ahmedabad, Gujarat, India</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="fb">
+      <h3><i class="fa-solid fa-screwdriver-wrench"></i><span>Smart<b>CAMPUS</b></span></h3>
+      <h5>Transform Your Institution Into A Smart Institution</h5>
+      <p>A centralized platform to manage campus services, complaints, maintenance and facilities efficiently.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/smartcampusindia/" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#why-us">Why Us</a><a href="#modules">Modules</a><a href="#reports">Reports</a><a href="/feedback">Feedback &amp; Reviews</a><a href="#platform">Features</a><a href="#contact">Contact</a></div>
+    <div><h4>Our Services</h4><a href="#modules">Service Requests</a><a href="#modules">Complaint Management</a><a href="#modules">Maintenance</a><a href="#modules">Asset Management</a><a href="#modules">Facility Management</a><a href="#reports">Reports &amp; Analytics</a></div>
+    <div><h4>Contact Us</h4>
+      <span><i class="fa-solid fa-location-dot"></i>Ahmedabad, Gujarat, India</span>
+      <span><i class="fa-solid fa-envelope"></i>support@smartcampus.com</span>
+      <span><i class="fa-solid fa-phone"></i>+91 98765 43210</span>
+      <span><i class="fa-solid fa-clock"></i>Mon - Sat: 9:00 AM - 6:00 PM</span>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Smart Campus. All Rights Reserved.</span><span>Service &amp; Maintenance Management System</span></div>
+</footer>
+
+<!-- LOGIN / CREATE ACCOUNT POPUP (modules) -->
+<div class="auth-modal" id="authModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-box">
+    <button class="auth-close" type="button" aria-label="Close">&times;</button>
+    <span class="auth-ic"><i class="fa-solid fa-lock"></i></span>
+    <h3 id="authTitle">Login to continue</h3>
+    <p>Please login or create an account to use <b id="authModule">this module</b>.</p>
+    <div class="auth-actions">
+      <a th:href="@{/login}" href="/login" class="btn btn-navy"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      <a th:href="@{/signup}" href="/signup" class="btn btn-light"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var modal=document.getElementById('authModal'),name=document.getElementById('authModule'),last=null;
+  function open(t,from){name.textContent=t;last=from;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';modal.querySelector('.btn').focus();}
+  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('.mod[data-auth]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-auth'),a);});
+  });
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('.auth-close'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+})();
+</script>
+
+<a href="#" class="wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<script>
+(function(){
+  var sel='.stats-title,.stat,.hx-scene,.oc,.heading,.card,.mod,.hw-step,.quote,.track span:first-child,.cta>*,.foot>div';
+  var els=document.querySelectorAll(sel);
+  els.forEach(function(el){
+    el.classList.add('reveal');
+    var sib=Array.prototype.filter.call(el.parentNode.children,function(c){return c.classList.contains('reveal')||c===el});
+    el.style.transitionDelay=(Math.max(0,sib.indexOf(el))*0.15)+'s';
+  });
+  function count(el){
+    var t=el.textContent,n=parseInt(t,10),suf=t.replace(/[0-9]/g,''),d=1400,st=null;
+    function f(ts){st=st||ts;var k=Math.min((ts-st)/d,1);el.textContent=Math.floor(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f);else el.textContent=t;}
+    requestAnimationFrame(f);
+  }
+  
+  var links=document.querySelectorAll('nav a'),ids=['home','why-us','modules','process','reports','platform','contact'];
+  function spy(){
+    document.querySelector('.navbar').classList.toggle('scrolled',scrollY>60);
+    var cur='home';
+    ids.forEach(function(id){var x=document.getElementById(id);if(x&&x.getBoundingClientRect().top<=140)cur=id;});
+    if(cur==='platform'&&document.getElementById('platform').getBoundingClientRect().bottom<=140)cur=null;
+    var key=cur==='process'?'modules':cur;
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+key);});
+  }
+  window.addEventListener('scroll',spy);spy();
+  var plat=document.getElementById('platform'),fis=plat.querySelectorAll('.fi');
+  plat.addEventListener('mousemove',function(e){
+    var r=plat.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    fis.forEach(function(f){var d=+f.dataset.d;f.style.transform='translate('+(x*d)+'px,'+(y*d)+'px)';});
+  });
+  plat.addEventListener('mouseleave',function(){fis.forEach(function(f){f.style.transform='';});});
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');var t=e.target;setTimeout(function(){t.style.transitionDelay='0s'},1400);
+      var n=e.target.querySelector('.num');if(n)count(n);
+      io.unobserve(e.target);
+    });
+  },{threshold:.15});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* How it works: start animations when the section scrolls into view */
+  var wrap=document.getElementById('hwWrap');
+  if(wrap){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){wrap.classList.add('go');io.disconnect();}});},{threshold:.3});
+      io.observe(wrap);
+    }else{wrap.classList.add('go');}
+  }
+
+  /* Hero: tickets move Submitted > Assigned > In Progress > Resolved */
+  var names=['Submitted','Assigned','In Progress','Resolved'];
+  var msgIcons=['h-bell','h-hat','h-wrench','h-check'];
+  var msgText=['New complaint received','Technician assigned','Work in progress','Issue resolved'];
+  var tks=document.querySelectorAll('.hx-tk');
+  var kOpen=document.getElementById('hxOpen'),kProg=document.getElementById('hxProg'),kRes=document.getElementById('hxCount');
+  var toast=document.getElementById('hxToast'),tIc=document.getElementById('hxToastIc'),tTx=document.getElementById('hxToastTx');
+  var c={open:32,prog:18,res:96};
+  function paint(t){
+    var s=+t.dataset.s,chip=t.querySelector('.hx-chip');
+    chip.className='hx-chip s'+s;chip.textContent=names[s];
+    t.querySelector('.hx-bar').style.width=((s+1)*25)+'%';
+  }
+  function bump(el,v){if(!el)return;el.textContent=v;el.classList.add('bump');setTimeout(function(){el.classList.remove('bump')},300);}
+  function say(s){
+    if(!toast)return;
+    tIc.setAttribute('href','#'+msgIcons[s]);tTx.textContent=msgText[s];
+    toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
+  }
+  tks.forEach(paint);
+  if(!reduce&&tks.length){
+    var i=0;
+    setInterval(function(){
+      var t=tks[i%tks.length];i++;
+      var s=(+t.dataset.s+1)%4;t.dataset.s=s;paint(t);
+      tks.forEach(function(x){x.classList.remove('hot')});t.classList.add('hot');
+      setTimeout(function(){t.classList.remove('hot')},1100);
+      if(s===0){c.open++;bump(kOpen,c.open);}
+      if(s===2){c.prog++;c.open--;bump(kProg,c.prog);bump(kOpen,c.open);}
+      if(s===3){c.prog--;c.res++;bump(kRes,c.res);bump(kProg,c.prog);}
+      say(s);
+    },2600);
+  }
+})();
+</script>
+</body>
+</html>

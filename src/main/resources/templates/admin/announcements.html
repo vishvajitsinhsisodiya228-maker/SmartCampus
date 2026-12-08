@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements | Smart Campus</title>
+<style>
+:root{--navy:#0b2a7a;--navy2:#0a1f5c;--blue:#1d4ed8;--sky:#0ea5e9;--bg:#eef3fb;--ink:#14203d;--muted:#64748b;--line:#d6e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.page{max-width:1450px;margin:0 auto;padding:18px 26px 30px}
+
+/* NAVBAR */
+.nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;border-radius:60px;padding:10px 14px 10px 24px;box-shadow:0 10px 30px #0b2a7a40;border:1px solid #ffffff22}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;font-weight:900}
+.logo i{font-size:23px;line-height:1;color:#fff}
+.brand b{display:block;font-size:18px;line-height:1.1}
+.brand small{font-size:9px;letter-spacing:1px;color:#bfd0ff}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{padding:10px 16px;border-radius:30px;font-size:14px;font-weight:600;color:#e6edff;transition:background .2s}
+.links a:hover{background:#ffffff1f}
+.links a.active{background:#fff;color:var(--navy)}
+.cta{background:var(--blue);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cta:hover{background:#2563eb}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;margin:22px 0;border-radius:26px;padding:28px 34px;color:#fff;background:linear-gradient(120deg,var(--navy2),var(--blue) 60%,var(--sky));box-shadow:0 14px 34px #1d4ed82e}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-60px;bottom:-130px;border:38px solid #ffffff14;border-radius:50%}
+.hero h1{font-size:28px;margin-bottom:6px}
+.hero p{font-size:14px;color:#e6edff}
+
+/* ALERTS */
+.alert{padding:14px 18px;border-radius:14px;margin-bottom:18px;font-size:14px;font-weight:600;border:2px solid}
+.success{background:#dcfce7;color:#166534;border-color:#86efac}
+.error{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 55%,color-mix(in srgb,var(--c) 12%,#fff));border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-top:6px solid var(--c);border-radius:20px;padding:18px 22px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .2s}
+.stat:hover{transform:translateY(-4px)}
+.stat:after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.12}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.stat strong{display:block;font-size:32px;margin-top:4px;color:var(--c)}
+
+/* FILTERS */
+.tools{display:grid;grid-template-columns:minmax(220px,1fr) 170px 170px auto;gap:10px;margin-bottom:18px}
+.search-box{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.search-box:focus-within{border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb14}
+.search-box span{color:var(--muted);font-size:18px}
+.search-box input{width:100%;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink)}
+.filter-select{height:46px;padding:0 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:#475569;font-size:13px;cursor:pointer}
+.reset-filter{height:46px;padding:0 18px;border:2px solid #bfd3fb;border-radius:14px;background:#fff;color:var(--blue);font-size:13px;font-weight:800;cursor:pointer}
+.reset-filter:hover{background:var(--blue);color:#fff}
+
+/* CARDS */
+.announcement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px}
+.announcement-card{--pc:#64748b;position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-top:6px solid var(--pc);border-radius:22px;padding:22px;box-shadow:0 10px 28px #1d4ed814;transition:transform .2s,box-shadow .2s,border-color .2s}
+.announcement-card[data-priority="IMPORTANT"]{--pc:#f59e0b}
+.announcement-card[data-priority="URGENT"]{--pc:#ef4444}
+.announcement-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1d4ed82a;border-color:#a9c3f7}
+.announcement-card.hidden{display:none}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.type{display:inline-block;padding:5px 12px;border-radius:20px;background:#eef2ff;color:#4338ca;border:1.5px solid #c7d2fe;font-size:12px;font-weight:700}
+.priority{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800;border:1.5px solid transparent}
+.priority-normal{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.priority-important{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.priority-urgent{background:#fee2e2;color:#dc2626;border-color:#fecaca}
+.title{font-size:20px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+.reason{font-size:13px;color:var(--muted);margin-bottom:12px;padding:8px 12px;background:#f6f9ff;border-left:4px solid var(--pc);border-radius:8px}
+.description{font-size:14px;line-height:1.65;color:#475569;margin-bottom:16px;overflow-wrap:anywhere}
+.details{margin-top:auto;border:1.5px solid #e1e9f8;border-radius:14px;background:#fbfdff;padding:6px 14px}
+.detail{display:flex;justify-content:space-between;gap:15px;padding:8px 0;font-size:13px;border-bottom:1px dashed #e1e9f8}
+.detail:last-child{border-bottom:0}
+.detail-label{color:#94a3b8}
+.detail-value{color:#334155;font-weight:700;text-align:right}
+.status-row{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;border:1.5px solid transparent}
+.published{background:#d1fae5;color:#047857;border-color:#a7f3d0}
+.unpublished{background:#e2e8f0;color:#64748b;border-color:#cbd5e1}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.action-btn{border:1.5px solid transparent;cursor:pointer;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:700;transition:.2s}
+.edit-btn{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.edit-btn:hover{background:#2563eb;color:#fff}
+.toggle-btn{background:#f5f3ff;color:#7c3aed;border-color:#ddd6fe}
+.toggle-btn:hover{background:#7c3aed;color:#fff}
+.delete-btn{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.delete-btn:hover{background:#dc2626;color:#fff}
+
+/* EMPTY */
+.empty{background:#fbfdff;border:2px dashed var(--line);border-radius:22px;padding:60px 20px;text-align:center;color:var(--muted)}
+.empty-icon{font-size:46px;margin-bottom:14px}
+.empty h3{color:var(--ink);margin-bottom:7px;font-size:20px}
+#noMatch{display:none;margin-top:18px}
+
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.links{display:none}.nav{border-radius:24px}.tools{grid-template-columns:1fr 1fr}.search-box{grid-column:1/-1}}
+@media(max-width:700px){.page{padding:12px}.announcement-grid{grid-template-columns:1fr}.hero h1{font-size:22px}.hero{padding:22px}.cta{padding:10px 14px;font-size:13px}}
+@media(max-width:480px){.stats,.tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+<div class="page">
+
+<nav class="nav">
+  <div class="brand">
+    <div class="logo" aria-label="Smart Campus tools logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+    <div><b>Smart Campus</b><small>Admin Control Panel</small></div>
+  </div>
+  <div class="links">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/complaints}">Complaints</a>
+    <a class="active" th:href="@{/admin/announcements}">Announcements</a>
+    <a th:href="@{/admin/technician-activity}">Technician Activity</a>
+    <a th:href="@{/admin/student-activity}">Student Activity</a>
+    <a th:href="@{/admin/analytics}">Analytics</a>
+  </div>
+  <a class="cta" th:href="@{/admin/announcements/new}">＋ New Announcement</a>
+</nav>
+
+<section class="hero">
+  <h1>📢 Announcements</h1>
+  <p>Create and manage important campus announcements.</p>
+</section>
+
+<div th:if="${success}" class="alert success" th:text="${success}">Announcement published successfully!</div>
+<div th:if="${error}" class="alert error" th:text="${error}">Unable to process announcement.</div>
+
+<div th:if="${announcements != null and !announcements.isEmpty()}">
+
+  <section class="stats">
+    <div class="stat" style="--c:#2563eb"><span>Total</span><strong id="statTotal">0</strong></div>
+    <div class="stat" style="--c:#059669"><span>Published</span><strong id="statPub">0</strong></div>
+    <div class="stat" style="--c:#64748b"><span>Unpublished</span><strong id="statUnpub">0</strong></div>
+    <div class="stat" style="--c:#ef4444"><span>Urgent</span><strong id="statUrgent">0</strong></div>
+  </section>
+
+  <section class="tools">
+    <div class="search-box"><span>⌕</span><input id="annSearch" type="search" placeholder="Search title, type, department or description..." autocomplete="off"></div>
+    <select id="annStatus" class="filter-select"><option value="ALL">All Status</option><option value="PUBLISHED">Published</option><option value="UNPUBLISHED">Unpublished</option></select>
+    <select id="annPriority" class="filter-select"><option value="ALL">All Priority</option><option value="URGENT">Urgent</option><option value="IMPORTANT">Important</option><option value="NORMAL">Normal</option></select>
+    <button class="reset-filter" type="button" onclick="resetAnn()">Reset</button>
+  </section>
+
+  <div class="announcement-grid">
+
+    <div class="announcement-card" th:each="announcement : ${announcements}"
+         th:attr="data-priority=${announcement.priority},data-status=${announcement.published ? 'PUBLISHED' : 'UNPUBLISHED'},data-search=${#strings.toLowerCase(announcement.title + ' ' + announcement.type + ' ' + announcement.description + ' ' + announcement.department)}">
+
+      <div class="top-row">
+        <span class="type" th:text="${announcement.type}">Maintenance</span>
+        <span class="priority"
+              th:classappend="${announcement.priority == 'URGENT'} ? ' priority-urgent' : (${announcement.priority == 'IMPORTANT'} ? ' priority-important' : ' priority-normal')"
+              th:text="${announcement.priority}">NORMAL</span>
+      </div>
+
+      <div class="title" th:text="${announcement.title}">Computer Lab Unavailable</div>
+
+      <div class="reason"><strong>Reason:</strong> <span th:text="${announcement.reason}">Maintenance Work</span></div>
+
+      <div class="description" th:text="${announcement.description}">Computer Lab 2 will not be available today due to maintenance work.</div>
+
+      <div class="details">
+        <div class="detail">
+          <span class="detail-label">Department</span>
+          <span class="detail-value" th:text="${announcement.department != null and !announcement.department.isEmpty() ? announcement.department : 'All Departments'}">BCA</span>
+        </div>
+        <div class="detail">
+          <span class="detail-label">Class / Division</span>
+          <span class="detail-value" th:text="${announcement.classDivision != null and !announcement.classDivision.isEmpty() ? announcement.classDivision : 'All Classes'}">Semester 4 - A</span>
+        </div>
+        <div class="detail">
+          <span class="detail-label">Publish Date</span>
+          <span class="detail-value" th:text="${announcement.publishDate}">2026-10-01</span>
+        </div>
+        <div class="detail" th:if="${announcement.expiryDate != null}">
+          <span class="detail-label">Expiry Date</span>
+          <span class="detail-value" th:text="${announcement.expiryDate}">2026-10-02</span>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span class="status published" th:if="${announcement.published}">● Published</span>
+        <span class="status unpublished" th:unless="${announcement.published}">● Unpublished</span>
+
+        <div class="actions">
+          <a th:href="@{/admin/announcements/edit/{id}(id=${announcement.id})}" class="action-btn edit-btn">Edit</a>
+
+          <form th:action="@{/admin/announcements/{id}/toggle(id=${announcement.id})}" method="post">
+            <button type="submit" class="action-btn toggle-btn">
+              <span th:if="${announcement.published}">Unpublish</span>
+              <span th:unless="${announcement.published}">Publish</span>
+            </button>
+          </form>
+
+          <form th:action="@{/admin/announcements/delete/{id}(id=${announcement.id})}" method="post"
+                onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+            <button type="submit" class="action-btn delete-btn">Delete</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="empty" id="noMatch">
+    <div class="empty-icon">🔎</div>
+    <h3>No matching announcements</h3>
+    <p>Try changing the search text or filters.</p>
+  </div>
+
+</div>
+
+<div th:if="${announcements == null or announcements.isEmpty()}" class="empty">
+  <div class="empty-icon">📢</div>
+  <h3>No Announcements Yet</h3>
+  <p>Create your first campus announcement to inform students and staff.</p>
+</div>
+
+</div>
+
+<script>
+(function(){
+  const cards=[...document.querySelectorAll('.announcement-card')];
+  if(!cards.length) return;
+  const s=document.getElementById('annSearch'),st=document.getElementById('annStatus'),p=document.getElementById('annPriority'),none=document.getElementById('noMatch');
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set('statTotal',cards.length);
+  set('statPub',cards.filter(c=>c.dataset.status==='PUBLISHED').length);
+  set('statUnpub',cards.filter(c=>c.dataset.status==='UNPUBLISHED').length);
+  set('statUrgent',cards.filter(c=>c.dataset.priority==='URGENT').length);
+  function filter(){
+    const q=(s.value||'').toLowerCase().trim(),a=st.value,b=p.value;let n=0;
+    cards.forEach(c=>{
+      const ok=(!q||(c.dataset.search||'').includes(q))&&(a==='ALL'||c.dataset.status===a)&&(b==='ALL'||c.dataset.priority===b);
+      c.classList.toggle('hidden',!ok);if(ok)n++;
+    });
+    none.style.display=n===0?'block':'none';
+  }
+  window.resetAnn=function(){s.value='';st.value='ALL';p.value='ALL';filter()};
+  s.addEventListener('input',filter);st.addEventListener('change',filter);p.addEventListener('change',filter);
+})();
+</script>
+</body>
+</html>

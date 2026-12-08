@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Staff Dashboard | Smart Campus</title>
+
+</head>
+
+<body>
+
+    <h1>Staff Dashboard</h1>
+
+    <p>Welcome to Smart Campus Staff Panel.</p>
+
+    <p>
+        Language:
+        English / ગુજરાતી / हिन्दी
+    </p>
+
+    <form th:action="@{/logout}"
+          method="post">
+
+        <button type="submit">
+            Logout
+        </button>
+
+    </form>
+
+</body>
+
+</html>

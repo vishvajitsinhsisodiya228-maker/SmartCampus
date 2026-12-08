@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Maintenance | Smart Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2a8a; --blue:#1d4ed8; --sky:#0ea5e9; --ink:#14213d; --muted:#64748b;
+  --line:#e6ecf5; --bg:#f3f6fc; --card:#ffffff;
+  --green:#16a34a; --green-bg:#dcfce7; --amber:#d97706; --amber-bg:#fef3c7;
+  --red:#dc2626; --red-bg:#fee2e2; --blue-bg:#e0ecff; --violet-bg:#ede9fe; --violet:#6d28d9;
+  font-family:"Plus Jakarta Sans",Inter,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--bg);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+
+/* ---------- Hero + navbar ---------- */
+.hero{
+  position:relative;color:#fff;padding:18px 28px 120px;overflow:hidden;
+  background-color:#1636a3;
+  background-image:
+    radial-gradient(rgba(255,255,255,.22) 1.4px,transparent 1.6px),
+    radial-gradient(700px 420px at 6% 20%,rgba(120,130,170,.35),transparent 65%),
+    radial-gradient(700px 480px at 96% 100%,rgba(20,200,220,.55),transparent 65%),
+    linear-gradient(115deg,#142f9a 0%,#1a4db8 38%,#1e86d4 70%,#17b3d1 100%);
+  background-size:26px 26px,auto,auto,auto;
+}
+.nav-wrap{max-width:1250px;margin:0 auto}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:10px 14px 10px 22px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(6,24,90,.25);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex-shrink:0}
+.brand svg{width:52px;height:52px;flex-shrink:0;filter:drop-shadow(0 6px 12px rgba(6,24,90,.35))}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:22px;font-weight:800;letter-spacing:0}
+.brand-text small{font-size:12.5px;font-weight:500;letter-spacing:.06em;margin-top:4px;color:#cfe0ff}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:12px 20px;border-radius:999px;text-decoration:none;color:#fff;
+  font-weight:600;font-size:16px;transition:background .2s,color .2s;white-space:nowrap;
+}
+.nav-links a:hover{background:rgba(255,255,255,.2)}
+.nav-links a.active{background:#fff;color:var(--navy)}
+.login-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:16px;
+  background:#142a78;color:#fff;font-weight:700;font-size:16px;text-decoration:none;
+  box-shadow:0 8px 20px rgba(8,20,70,.35);transition:transform .2s,background .2s;flex-shrink:0;
+}
+.login-btn:hover{background:#0f2060;transform:translateY(-1px)}
+.login-btn svg{width:18px;height:18px}
+.menu-btn{display:none;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;
+  width:44px;height:44px;border-radius:50%;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+
+.hero-body{max-width:1250px;margin:46px auto 0;padding-bottom:6px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-body h1{margin:0;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em}
+.hero-body p{margin:10px 0 0;color:#dbe8ff;font-size:16px;max-width:640px;line-height:1.6}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600}
+.chip b{font-weight:800}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;
+  font-weight:700;font-size:14px;font-family:inherit;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .2s}
+.btn:hover{background:#08226e;transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--navy);box-shadow:0 8px 22px rgba(6,24,90,.25)}
+.btn-light:hover{background:#eef4ff}
+
+/* ---------- Content ---------- */
+.wrap{max-width:1250px;margin:-72px auto 0;padding:0 28px 48px;position:relative}
+.notice{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;margin:0 0 16px;font-weight:600;font-size:15px}
+.notice svg{width:20px;height:20px;flex-shrink:0}
+.success{background:var(--green-bg);color:#166534}
+.error{background:var(--red-bg);color:#991b1b}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;align-items:center;gap:16px;
+  box-shadow:0 14px 34px rgba(20,40,110,.14)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex-shrink:0}
+.ico svg{width:26px;height:26px}
+.ico.blue{background:var(--blue-bg);color:var(--blue)}
+.ico.amber{background:var(--amber-bg);color:var(--amber)}
+.ico.red{background:var(--red-bg);color:var(--red)}
+.ico.green{background:var(--green-bg);color:var(--green)}
+.metric small{color:var(--muted);font-weight:600;font-size:13px}
+.metric strong{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:24px;
+  box-shadow:0 10px 28px rgba(20,40,110,.08);overflow:hidden}
+.panel-head{padding:22px 24px 6px;display:flex;align-items:flex-start;gap:14px}
+.panel-head .ico{width:44px;height:44px;border-radius:14px}
+.panel-head .ico svg{width:22px;height:22px}
+.panel-head h2{margin:0;font-size:20px;font-weight:800}
+.panel-head p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.6;max-width:780px}
+.scroll{overflow-x:auto;padding:10px 12px 14px}
+
+.table{width:100%;border-collapse:separate;border-spacing:0;min-width:860px}
+.table th{padding:12px 14px;text-align:left;font-size:13px;font-weight:700;color:#475569;background:#f6f8fc;white-space:nowrap}
+.table th:first-child{border-radius:12px 0 0 12px}.table th:last-child{border-radius:0 12px 12px 0}
+.table td{padding:16px 14px;border-bottom:1px solid #eef2f8;vertical-align:middle;font-size:14px}
+.table tbody tr{transition:background .15s}
+.table tbody tr:hover{background:#f9fbff}
+.table tbody tr:last-child td{border-bottom:0}
+tr.alert{background:#fff8ec}
+tr.alert:hover{background:#fff3df}
+
+.bname{display:flex;align-items:center;gap:12px}
+.bname .ico{width:40px;height:40px;border-radius:12px}
+.bname .ico svg{width:20px;height:20px}
+.bname strong{font-size:15px;font-weight:700}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--blue-bg);color:var(--blue);white-space:nowrap}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.green{background:var(--green-bg);color:#15803d}
+.pill.amber{background:var(--amber-bg);color:#b45309}
+.pill.grey{background:#eef2f7;color:#475569}
+.pill.violet{background:var(--violet-bg);color:var(--violet)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+.count{min-width:150px}
+.count-top{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.count-top strong{font-size:22px;font-weight:800}
+.count-top span{color:var(--muted);font-size:12px;font-weight:600}
+.track{height:8px;border-radius:99px;background:#e8eef7;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2563eb);max-width:100%}
+.fill.hot{background:linear-gradient(90deg,#fbbf24,#ef4444)}
+
+.cats{display:flex;flex-wrap:wrap;gap:6px;max-width:300px}
+.cat{padding:4px 10px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:600}
+
+.period{white-space:nowrap;color:#334155;font-weight:600}
+.period i{font-style:normal;color:#94a3b8;margin:0 4px}
+
+.tech{display:flex;align-items:center;gap:10px;min-width:160px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);
+  color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
+.tech span{font-weight:600}
+.tech.none span{color:#94a3b8;font-weight:500}
+.tech.none .avatar{background:#e2e8f0;color:#94a3b8}
+
+.formrow{display:flex;gap:8px;align-items:center;min-width:300px}
+select{padding:11px 12px;border:1px solid #cbd5e1;border-radius:11px;max-width:230px;width:100%;font-family:inherit;font-size:13px;
+  background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+select:focus{outline:0;border-color:#60a5fa;box-shadow:0 0 0 4px #dbeafe}
+
+.empty{text-align:center;padding:42px 18px !important;color:var(--muted)}
+.empty svg{width:42px;height:42px;color:#a5b4cf;display:block;margin:0 auto 10px}
+
+
+.tasks{min-width:0}
+.tasks th,.tasks td{padding:14px 10px}
+.tasks .bcell{width:24%;max-width:260px}
+.clamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;margin-top:3px}
+.tasks .period{font-size:13px}
+.tasks .formrow{min-width:0}
+.tasks select{min-width:150px;max-width:210px}
+.tasks .btn{padding:11px 14px}
+.tasks td:first-child .muted{font-size:12px}
+@media(max-width:1000px){.tasks{min-width:980px}}
+.foot{text-align:center;color:#94a3b8;font-size:13px;padding:6px 0 30px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1100px){
+  .menu-btn{display:inline-flex}
+  .nav{flex-wrap:wrap;border-radius:28px}
+  .nav-links{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;padding:8px 0 6px}
+  .nav.open .nav-links{display:flex}
+  .nav-links a{text-align:center}
+  .login-btn{margin-left:auto}
+}
+@media(max-width:600px){
+  .hero{padding:12px 14px 105px}
+  .wrap{padding:0 14px 36px}
+  .brand-text strong{font-size:18px}
+  .login-btn{padding:11px 16px;font-size:14px}
+  .hero-body{margin-top:32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a class="brand" th:href="@{/}" aria-label="Smart Campus home">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2670ee"/><stop offset="1" stop-color="#38b4f8"/>
+            </linearGradient>
+            <g id="logoDriver">
+              <rect x="-4.8" y="-1" width="9.6" height="12" rx="2.4"/>
+              <rect x="-3.6" y="6" width="7.2" height="34"/>
+              <rect x="-8" y="36" width="16" height="32" rx="5.5"/>
+            </g>
+            <mask id="logoWrenchMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+              <rect width="100" height="100" fill="#fff"/>
+              <use href="#logoDriver" transform="translate(26 27) rotate(-45)" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+              <g transform="translate(62 38.5) rotate(45)" fill="#000">
+                <rect x="-6" y="-26" width="12" height="22" rx="6" transform="rotate(28)"/>
+                <circle cx="0" cy="44" r="1.9"/>
+              </g>
+            </mask>
+          </defs>
+          <rect width="100" height="100" rx="28" fill="url(#logoGrad)"/>
+          <g mask="url(#logoWrenchMask)">
+            <g transform="translate(62 38.5) rotate(45)" fill="#fff">
+              <circle r="16"/>
+              <rect x="-5.2" y="0" width="10.4" height="51" rx="5.2"/>
+            </g>
+          </g>
+          <use href="#logoDriver" transform="translate(26 27) rotate(-45)" fill="#fff"/>
+        </svg>
+        <span class="brand-text"><strong>Smart Campus</strong><small>Service &amp; Maintenance</small></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a th:href="@{/}">Home</a></li>
+        <a class="active" th:href="@{/admin/complaints}">Complaints<span class="badge-count" th:text="${pendingCount}">0</span></a>
+    <a th:href="@{/admin/technician-activity}">Technician Activity</a>
+    <a th:href="@{/admin/student-activity}">Student Activity</a>
+    <a th:href="@{/admin/analytics}">Analytics</a>
+      </ul>
+
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <a class="login-btn" th:href="@{/login}">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l6.5 2.5L12 20l2.5-6.5z"/></svg>
+        Login
+      </a>
+    </nav>
+
+    <div class="hero-body">
+      <div>
+        <h1>Building Maintenance</h1>
+        <p>Live complaint analysis for every building and area. When unresolved complaints reach the alert threshold, a maintenance task is created automatically and waits here for a technician.</p>
+        <div class="chips">
+          <span class="chip">Last <b th:text="${lookbackDays}">15</b> days</span>
+          <span class="chip">Alert at <b th:text="${alertThreshold}">20</b> unresolved complaints</span>
+        </div>
+      </div>
+      <a class="btn btn-light" th:href="@{/admin/dashboard}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        Admin Dashboard
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div th:if="${successMessage}" class="notice success" role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+    <span th:text="${successMessage}"></span>
+  </div>
+  <div th:if="${errorMessage}" class="notice error" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>
+    <span th:text="${errorMessage}"></span>
+  </div>
+
+  <!-- Summary -->
+  <section class="metrics" aria-label="Summary">
+    <div class="metric">
+      <div class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></div>
+      <div><small>Buildings / areas reviewed</small><strong th:text="${#lists.size(buildingAlerts)}">0</strong></div>
+    </div>
+    <div class="metric">
+      <div class="ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3zM12 10v5m0 3h.01"/></svg></div>
+      <div><small>Reached threshold</small><strong th:text="${#lists.size(buildingAlerts.?[alert])}">0</strong></div>
+    </div>
+    <div class="metric">
+      <div class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9m6 11V4m6 16v-7"/></svg></div>
+      <div><small>Alert threshold</small><strong th:text="${alertThreshold} + '+'">20+</strong></div>
+    </div>
+    <div class="metric">
+      <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></div>
+      <div><small>Automatic maintenance tasks</small><strong th:text="${#lists.size(maintenanceTasks)}">0</strong></div>
+    </div>
+  </section>
+
+  <!-- Building alerts -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3zM12 10v5m0 3h.01"/></svg></div>
+      <div>
+        <h2>Building / area alerts</h2>
+        <p>Unresolved complaints from the last 15 calendar days are analysed automatically. When a building reaches 20 complaints, a maintenance task is created and appears below for technician assignment.</p>
+      </div>
+    </div>
+    <div class="scroll">
+      <table class="table">
+        <thead>
+          <tr><th>Building / area</th><th>Open complaints</th><th>Category breakdown</th><th>Period</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="alert : ${buildingAlerts}" th:classappend="${alert.alert} ? 'alert' : ''">
+            <td>
+              <div class="bname">
+                <div class="ico" th:classappend="${alert.alert} ? 'red' : 'blue'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></div>
+                <div>
+                  <strong th:text="${alert.building}">Building A</strong>
+                  <div th:if="${alert.alert}"><span class="pill red"><span class="dot"></span>Threshold reached</span></div>
+                  <div th:if="${alert.taskExists}" class="muted">Automatic task created / already active</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="count">
+                <div class="count-top"><strong th:text="${alert.openComplaintCount}">0</strong><span th:text="'of ' + ${alertThreshold}">of 20</span></div>
+                <div class="track"><div class="fill" th:classappend="${alert.alert} ? 'hot' : ''" th:style="'width:' + (${alert.openComplaintCount} * 100 / ${alertThreshold}) + '%'"></div></div>
+              </div>
+            </td>
+            <td>
+              <div class="cats" th:if="${alert.categorySummary != null}">
+                <span class="cat" th:each="c : ${#strings.listSplit(alert.categorySummary, ',')}" th:text="${#strings.trim(c)}">ELECTRICAL: 10</span>
+              </div>
+            </td>
+            <td class="period"><span th:text="${alert.periodStart}">Start</span><i>–</i><span th:text="${alert.periodEnd}">End</span></td>
+            <td>
+              <span th:if="${alert.alert and alert.taskExists}" class="pill green"><span class="dot"></span>Task created automatically</span>
+              <span th:if="${!alert.alert}" class="pill grey">Below threshold</span>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(buildingAlerts)}">
+            <td colspan="5" class="empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+              No unresolved complaints with a building / area and date in the last 15 days.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tasks -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></div>
+      <div>
+        <h2>Automatic maintenance tasks &amp; technician assignment</h2>
+        <p>Choose a technician for each task. You can reassign a task at any time.</p>
+      </div>
+    </div>
+    <div class="scroll">
+      <table class="table tasks">
+        <thead>
+          <tr><th>Task</th><th>Building / area</th><th>Complaints</th><th>Period</th><th>Status</th><th>Assigned technician</th><th>Assign / reassign</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="task : ${maintenanceTasks}">
+            <td><strong>#M<span th:text="${task.id}">1</span></strong><div class="muted" th:text="${task.approvedBy}">Admin</div></td>
+            <td class="bcell"><strong th:text="${task.building}">Building A</strong><div class="muted clamp" th:text="${task.description}" th:title="${task.description}">Details</div></td>
+            <td><span class="pill amber" th:text="${task.complaintCount}">20</span></td>
+            <td class="period"><span th:text="${task.periodStart}">Start</span><i>–</i><span th:text="${task.periodEnd}">End</span></td>
+            <td><span class="pill violet"><span class="dot"></span><span th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(task.status,'_',' ')))}">Pending assignment</span></span></td>
+            <td>
+              <div class="tech" th:if="${task.technician != null}">
+                <div class="avatar" th:text="${#strings.toUpperCase(#strings.substring(task.technician.fullName, 0, 1))}">T</div>
+                <span th:text="${task.technician.fullName}">Technician</span>
+              </div>
+              <div class="tech none" th:unless="${task.technician != null}">
+                <div class="avatar">?</div>
+                <span>Not assigned</span>
+              </div>
+            </td>
+            <td>
+              <form class="formrow" th:action="@{/admin/building-maintenance/assign}" method="post">
+                <input type="hidden" name="taskId" th:value="${task.id}">
+                <select name="technicianId" required aria-label="Select technician">
+                  <option value="">Select technician</option>
+                  <option th:each="tech : ${technicians}" th:value="${tech.id}" th:text="${tech.fullName + ' (' + tech.email + ')'}" th:selected="${task.technician != null and task.technician.id == tech.id}"></option>
+                </select>
+                <button class="btn" type="submit">Assign</button>
+              </form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(maintenanceTasks)}">
+            <td colspan="7" class="empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg>
+              No automatic maintenance tasks yet. A task will be created when a building reaches 20 unresolved complaints in the last 15 days.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="foot">© Smart Campus · Service &amp; Maintenance Management System</div>
+
+<script>
+  (function(){
+    var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+    if(!btn||!nav)return;
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  })();
+</script>
+</body>
+</html>

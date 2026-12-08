@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Management | Smart Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2a78; --navy-deep:#081c55; --blue:#1d4ed8; --sky:#0ea5e9;
+  --bg:#eef2f9; --card:#fff; --line:#e3e9f4; --text:#14213d; --muted:#64748b;
+  --green:#15803d; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7;
+  --red:#b91c1c; --red-bg:#fee2e2; --star:#f59e0b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+
+/* ---- hero band + floating pill navbar ---- */
+.hero-band{
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 26px),
+    linear-gradient(110deg,var(--navy-deep),var(--navy) 55%,#0b6fd6);
+  padding:18px 4% 96px;color:#fff;
+}
+.navbar{
+  max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;
+  background:rgba(11,42,120,.92);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:10px 12px 10px 26px;
+  box-shadow:0 10px 30px rgba(3,10,40,.35);backdrop-filter:blur(8px);
+  position:relative;
+}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand .logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;box-shadow:0 8px 20px #0ea5e94d;color:#fff}.brand .logo i{font-size:29px;line-height:1}
+.brand b{display:block;font-size:22px;font-weight:800;letter-spacing:.5px;line-height:1}
+.brand span{display:block;font-size:9.5px;font-weight:700;letter-spacing:1px;margin-top:4px;opacity:.9}
+.brand small{display:block;font-size:17px;font-weight:600;line-height:1;margin-bottom:2px}
+.nav-links{display:flex;align-items:center;gap:2px;margin:0 auto;list-style:none;padding:0}.logout-form{margin:0}button.btn-login{border:0;font:700 14px "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer}
+.nav-links a{display:block;padding:10px 13px;border-radius:999px;font-weight:600;font-size:13.5px;white-space:nowrap;color:#fff;transition:background .15s}
+.nav-links a:hover{background:rgba(255,255,255,.12)}
+.nav-links a.active{background:#fff;color:var(--navy)}
+.btn-login{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;padding:12px 22px;border-radius:14px;box-shadow:0 6px 16px rgba(29,78,216,.45);transition:transform .15s,background .15s}
+.btn-login:hover{background:#2563eb;transform:translateY(-1px)}
+.menu-toggle{display:none;margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+
+.band-title{max-width:1180px;margin:46px auto 0;padding:0 8px}
+.band-title h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px}
+.band-title p{margin:0;color:#c7d6f5;max-width:620px}
+
+/* ---- admin sub tabs ---- */
+.subnav{max-width:1180px;margin:-30px auto 0;padding:0 20px;position:relative;z-index:2}
+.subnav-inner{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(15,35,90,.12)}
+.subnav a{flex:1;min-width:130px;text-align:center;padding:11px 14px;border-radius:11px;font-weight:600;font-size:14px;color:var(--muted)}
+.subnav a:hover{background:#f1f5fd;color:var(--navy)}
+.subnav a.active{background:var(--navy);color:#fff}
+
+/* ---- page layout ---- */
+.wrap{max-width:1180px;margin:28px auto 40px;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.stat .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.stat .num{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.i-blue{background:#e0eaff;color:var(--blue)} .i-amber{background:var(--amber-bg);color:var(--amber)}
+.i-green{background:var(--green-bg);color:var(--green)} .i-red{background:var(--red-bg);color:var(--red)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:24px;box-shadow:0 6px 22px rgba(15,35,90,.05)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{margin:0;font-size:19px}
+.panel-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pill{background:#eaf1ff;color:var(--blue);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+
+.alert{padding:13px 18px;border-radius:12px;margin-bottom:18px;font-weight:600;font-size:14px}
+.alert.ok{background:var(--green-bg);color:#166534}.alert.err{background:var(--red-bg);color:#991b1b}
+
+/* ---- tables ---- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th{background:#f6f8fd;color:#475569;font-size:12.5px;text-align:left;padding:13px 16px;font-weight:700}
+td{padding:16px;border-top:1px solid var(--line);vertical-align:top;font-size:14px}
+tbody tr:hover{background:#fafcff}
+.student{display:flex;align-items:center;gap:10px;font-weight:600}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.f-title{font-weight:700;margin-bottom:4px}
+.f-comment{color:#475569;max-width:320px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#eaf1ff;color:#1d4ed8;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.stars{color:var(--star);letter-spacing:1px;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.badge.pending{background:var(--amber-bg);color:#92400e}.badge.approved{background:var(--green-bg);color:#166534}.badge.rejected{background:var(--red-bg);color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions form{margin:0}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:700 13px 'Plus Jakarta Sans',Arial,sans-serif;color:#fff;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.approve{background:var(--green)}.btn.reject{background:#dc2626}
+.btn.delete{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}.btn.delete:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn.primary{background:var(--blue);display:inline-block}.btn.dark{background:var(--navy-deep);display:inline-block}
+.empty{text-align:center;color:var(--muted);padding:34px 16px}
+.empty h3{margin:0 0 6px;color:var(--text)}
+
+footer.site-footer{text-align:center;padding:26px;color:var(--muted);font-size:13px}
+
+@media (max-width:980px){
+  .menu-toggle{display:block}
+  .navbar{border-radius:28px;flex-wrap:wrap;padding:10px 12px 10px 20px}
+  .nav-links,.btn-login{display:none;width:100%}
+  .navbar.open .nav-links{display:flex;flex-direction:column;align-items:stretch;margin:6px 0}
+  .navbar.open .btn-login{display:flex;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* ---- dotted blue hero + white page (navbar untouched) ---- */
+body{background:#fff}
+.hero-band{position:relative;overflow:hidden}
+.hero-band::before{
+  content:"";position:absolute;left:0;right:0;top:96px;bottom:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.24) 1.3px,transparent 1.6px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);
+          mask-image:linear-gradient(180deg,transparent,#000 35%);
+}
+.hero-band::after{
+  content:"";position:absolute;right:-60px;bottom:-90px;width:340px;height:340px;
+  border-radius:50%;border:2px dashed rgba(255,255,255,.22);pointer-events:none;
+}
+.hero-band .navbar{z-index:3}
+.hero-band .band-title{position:relative;z-index:1}
+.panel{position:relative;overflow:hidden;border-top:4px solid var(--blue)}
+.panel::before{
+  content:"";position:absolute;top:0;right:0;width:130px;height:90px;pointer-events:none;
+  background-image:radial-gradient(rgba(29,78,216,.16) 1.3px,transparent 1.6px);
+  background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,transparent 75%);
+          mask-image:linear-gradient(225deg,#000 0%,transparent 75%);
+}
+.panel > *{position:relative}
+</style>
+
+
+</head>
+<body>
+
+<header class="hero-band">
+      <nav class="navbar" id="mainNav" aria-label="Main navigation">
+    <a class="brand" th:href="@{/admin/dashboard}" aria-label="Smart Campus home">
+      <div class="logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+      <div>
+        <small>Smart</small>
+        <b>CAMPUS</b>
+        <span>Service &amp; Maintenance</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a th:href="@{/admin/dashboard}">Dashboard</a></li>
+      <li><a th:href="@{/admin/complaints}">Complaints</a></li>
+      <li><a th:href="@{/admin/technician-activity}">Technicians</a></li>
+      <li><a th:href="@{/admin/student-activity}">Students</a></li>
+      <li><a th:href="@{/admin/analytics}">Analytics</a></li>
+      <li><a th:href="@{/admin/building-maintenance}">Buildings</a></li>
+      <li><a class="active" th:href="@{/admin/feedback}">Feedback &amp; Reviews</a></li>
+      <li><a th:href="@{/admin/announcements}">Announcements</a></li>
+    </ul>
+
+    <form class="logout-form" th:action="@{/logout}" method="post">
+      <button class="btn-login" type="submit">&#10140; Logout</button>
+    </form>
+    <button class="menu-toggle" type="button" aria-label="Toggle menu"
+            onclick="document.getElementById('mainNav').classList.toggle('open')">&#9776;</button>
+  </nav>
+    <div class="band-title">
+        <h1>Feedback management</h1>
+        <p>Review student feedback and choose which submissions appear on the Common Board.</p>
+    </div>
+</header>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a th:href="@{/admin/dashboard}">&#8962; Dashboard</a>
+    <a th:href="@{/admin/feedback}" th:classappend="${'manage' == 'manage'} ? 'active'">Manage feedback</a>
+    <a th:href="@{/admin/feedback/reviews}" th:classappend="${'manage' == 'reviews'} ? 'active'">All reviews</a>
+    <a th:href="@{/admin/feedback/analytics}" th:classappend="${'manage' == 'analytics'} ? 'active'">Analytics</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+    <div th:if="${successMessage}" class="alert ok" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert err" th:text="${errorMessage}"></div>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="ico i-amber">&#9203;</div>
+            <div><span class="lbl">Pending feedback</span><span class="num" th:text="${pendingCount}">0</span></div>
+        </div>
+        <div class="stat">
+            <div class="ico i-blue">&#128172;</div>
+            <div><span class="lbl">Total submissions</span><span class="num" th:text="${#lists.size(allFeedback)}">0</span></div>
+        </div>
+    </section>
+
+    <!-- PENDING -->
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Needs your review</h2>
+                <p>Approved feedback is published on the Common Board.</p>
+            </div>
+            <span class="pill" th:text="${#lists.size(pendingFeedback)} + ' pending'">0 pending</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>Student</th><th>Category</th><th>Feedback</th><th>Rating</th><th>Submitted</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="feedback : ${pendingFeedback}">
+                    <td>
+                        <div class="student">
+                            <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(feedback.student.fullName,0,1))}">S</span>
+                            <span th:text="${feedback.student.fullName}">Student Name</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="tag" th:switch="${feedback.feedbackType}">
+                            <span th:case="'CAMPUS_EXPERIENCE'">Campus Experience</span>
+                            <span th:case="'MAINTENANCE_SERVICE'">Maintenance Service</span>
+                            <span th:case="'WEBSITE_USEFULNESS'">Website Usefulness</span>
+                            <span th:case="*" th:text="${feedback.feedbackType}">Other</span>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="f-title" th:text="${feedback.title}">Title</div>
+                        <div class="f-comment" th:text="${feedback.comment}">Comment</div>
+                    </td>
+                    <td>
+                        <div class="stars" th:text="${'★'.repeat(feedback.rating) + '☆'.repeat(5 - feedback.rating)}">★★★★★</div>
+                        <small th:text="${feedback.rating} + '/5'">5/5</small>
+                    </td>
+                    <td th:text="${#temporals.format(feedback.createdAt, 'dd MMM yyyy, hh:mm a')}">16 Oct 2026</td>
+                    <td>
+                        <div class="actions">
+                            <form th:action="@{/admin/feedback/{id}/approve(id=${feedback.id})}" method="post">
+                                <button class="btn approve" type="submit" onclick="return confirm('Approve this feedback?')">&#10003; Approve</button>
+                            </form>
+                            <form th:action="@{/admin/feedback/{id}/reject(id=${feedback.id})}" method="post">
+                                <button class="btn reject" type="submit" onclick="return confirm('Reject this feedback?')">&#10005; Reject</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pendingFeedback)}">
+                    <td colspan="6" class="empty"><h3>All caught up</h3>New feedback will show up here for approval.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Feedback history</h2>
+                <p>Every submission with its current status.</p>
+            </div>
+            <select id="statusFilter" aria-label="Filter by status"
+                    style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:600 13px 'Plus Jakarta Sans',Arial,sans-serif">
+                <option value="all">All statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>Student</th><th>Category</th><th>Title &amp; comment</th><th>Rating</th><th>Status</th><th>Submitted</th><th>Action</th></tr>
+                </thead>
+                <tbody id="historyBody">
+                <tr th:each="feedback : ${allFeedback}" th:attr="data-status=${feedback.status}">
+                    <td>
+                        <div class="student">
+                            <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(feedback.student.fullName,0,1))}">S</span>
+                            <span th:text="${feedback.student.fullName}">Student Name</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="tag" th:switch="${feedback.feedbackType}">
+                            <span th:case="'CAMPUS_EXPERIENCE'">Campus Experience</span>
+                            <span th:case="'MAINTENANCE_SERVICE'">Maintenance Service</span>
+                            <span th:case="'WEBSITE_USEFULNESS'">Website Usefulness</span>
+                            <span th:case="*" th:text="${feedback.feedbackType}">Other</span>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="f-title" th:text="${feedback.title}">Title</div>
+                        <div class="f-comment" th:text="${feedback.comment}">Comment</div>
+                    </td>
+                    <td>
+                        <div class="stars" th:text="${'★'.repeat(feedback.rating) + '☆'.repeat(5 - feedback.rating)}">★★★★★</div>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${feedback.status == 'APPROVED'} ? 'approved' : (${feedback.status == 'REJECTED'} ? 'rejected' : 'pending')"
+                              th:text="${feedback.status}">PENDING</span>
+                    </td>
+                    <td th:text="${#temporals.format(feedback.createdAt, 'dd MMM yyyy, hh:mm a')}">16 Oct 2026</td>
+                    <td><form th:action="@{/admin/feedback/{id}/delete(id=${feedback.id})}" method="post" onsubmit="return confirm('Delete this review permanently? This cannot be undone.')">
+                    <button class="btn delete" type="submit">&#128465; Delete</button>
+                </form></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(allFeedback)}">
+                    <td colspan="7" class="empty"><h3>No feedback yet</h3>Submissions from students will appear here.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">Smart Campus Service &amp; Maintenance Management System</footer>
+
+<script>
+    document.getElementById('statusFilter').addEventListener('change', function () {
+        document.querySelectorAll('#historyBody tr[data-status]').forEach(function (row) {
+            row.style.display = (this.value === 'all' || row.dataset.status === this.value) ? '' : 'none';
+        }, this);
+    });
+</script>
+</body>
+</html>

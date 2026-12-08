@@ -1,0 +1,452 @@
+/* =====================================================
+   STUDENT PROFILE CSS
+   File:
+   src/main/resources/static/css/student-profile.css
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+.profile-page {
+    min-height: 100vh;
+}
+
+
+/* ================= HEADER ================= */
+
+.profile-header {
+    background: #ffffff;
+
+    padding: 28px 6%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-header h1 {
+    font-size: 28px;
+
+    margin-bottom: 6px;
+}
+
+.profile-header p {
+    color: #6b7280;
+}
+
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn {
+    text-decoration: none;
+
+    background: #eef2ff;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    color: #374151;
+}
+
+
+/* ================= CONTAINERS ================= */
+
+.profile-container,
+.edit-container {
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 35px auto;
+}
+
+
+/* ================= PROFILE CARD ================= */
+
+.profile-card {
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    padding: 35px;
+
+    display: grid;
+
+    grid-template-columns: 280px 1fr;
+
+    gap: 45px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ================= PHOTO ================= */
+
+.photo-section {
+    text-align: center;
+
+    border-right: 1px solid #e5e7eb;
+
+    padding-right: 35px;
+}
+
+.profile-photo {
+    width: 150px;
+
+    height: 150px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: #e8eefc;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.profile-photo img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    font-size: 58px;
+
+    font-weight: bold;
+
+    color: #3157c7;
+}
+
+.photo-section h2 {
+    margin-bottom: 6px;
+}
+
+.role-text {
+    color: #6b7280;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+}
+
+
+/* ================= UPLOAD BUTTON ================= */
+
+.upload-btn {
+    display: inline-block;
+
+    cursor: pointer;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    background: #3157c7;
+
+    color: #ffffff;
+
+    font-size: 14px;
+}
+
+
+/* ================= INFO ================= */
+
+.info-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.info-heading h2 {
+    margin-bottom: 6px;
+}
+
+.info-heading p {
+    color: #6b7280;
+}
+
+.info-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.info-item {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    padding: 16px;
+}
+
+.info-item label {
+    display: block;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+}
+
+.info-item p {
+    font-weight: 600;
+}
+
+
+/* ================= STATUS ================= */
+
+.status-badge {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+}
+
+.verified {
+    background: #dcfce7;
+
+    color: #166534;
+}
+
+.unverified {
+    background: #fee2e2;
+
+    color: #991b1b;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+
+    text-decoration: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.primary-btn {
+    background: #3157c7;
+
+    color: #ffffff;
+}
+
+.secondary-btn {
+    background: #e5e7eb;
+
+    color: #374151;
+}
+
+
+/* ================= MESSAGES ================= */
+
+.message {
+    padding: 13px 16px;
+
+    border-radius: 8px;
+
+    margin-bottom: 18px;
+}
+
+.success {
+    background: #dcfce7;
+
+    color: #166534;
+}
+
+.error {
+    background: #fee2e2;
+
+    color: #991b1b;
+}
+
+
+/* ================= EDIT CARD ================= */
+
+.edit-card {
+    background: #ffffff;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 35px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.edit-title {
+    margin-bottom: 28px;
+}
+
+.edit-title h2 {
+    margin-bottom: 6px;
+}
+
+.edit-title p {
+    color: #6b7280;
+}
+
+
+/* ================= FORM ================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3157c7;
+}
+
+.form-group input[readonly] {
+    background: #f3f4f6;
+}
+
+.form-group small {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #6b7280;
+}
+
+
+/* ================= EDIT BUTTONS ================= */
+
+.edit-actions {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    text-align: center;
+
+    color: #6b7280;
+
+    padding: 25px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 800px) {
+
+    .profile-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .profile-card {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-section {
+        border-right: none;
+
+        border-bottom: 1px solid #e5e7eb;
+
+        padding-right: 0;
+
+        padding-bottom: 30px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-heading {
+        flex-direction: column;
+    }
+}
+
+/* ================= PROFILE IMAGE FIX ================= */
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 18px;
+}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Analytics | Smart Campus</title>
+<style>
+:root{--navy:#0b2a7a;--navy2:#0a1f5c;--blue:#1d4ed8;--sky:#0ea5e9;--bg:#eef3fb;--ink:#14203d;--muted:#64748b;--line:#e2e8f3;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+.page{max-width:1400px;margin:auto;padding:18px 25px 25px}
+
+/* NAVBAR (pill style) */
+.nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;border-radius:60px;padding:10px 14px 10px 24px;box-shadow:0 10px 30px #0b2a7a40;border:1px solid #ffffff22}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;box-shadow:0 8px 20px #0ea5e94d;color:#fff}.logo i{font-size:29px;line-height:1}
+.brand b{display:block;font-size:18px;letter-spacing:.5px;line-height:1.1}
+.brand small{font-size:9px;letter-spacing:1px;color:#bfd0ff}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{padding:10px 18px;border-radius:30px;font-size:14px;font-weight:600;color:#e6edff;transition:background .2s}
+.links a:hover{background:#ffffff1f}
+.links a.active{background:#fff;color:var(--navy)}
+.cta{background:var(--blue);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cta:hover{background:#2563eb}
+
+/* HERO */
+.hero{margin:22px 0;background:linear-gradient(120deg,var(--navy2),var(--blue) 60%,var(--sky));color:#fff;border-radius:24px;padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:28px}
+.hero p{color:#dbe6ff;font-size:13px;margin-top:6px;max-width:460px;line-height:1.6}
+.filter{display:flex;gap:8px;align-items:center;background:#ffffff1f;padding:8px;border-radius:14px;flex-wrap:wrap}
+.filter label{font-size:12px;padding-left:8px}
+select,button{padding:11px 14px;border:0;border-radius:10px;font-size:13px}
+button{background:#fff;color:var(--blue);font-weight:800;cursor:pointer}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 55%,color-mix(in srgb,var(--c) 12%,#fff));border-radius:20px;padding:22px 24px;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-top:6px solid var(--c);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 28%,transparent)}
+.kpi::after{content:"";position:absolute;right:-28px;bottom:-28px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.12}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi strong{display:block;font-size:32px;margin-top:6px;color:var(--c)}
+
+/* PANELS */
+.panel{background:var(--card);border:2px solid #d6e2fb;border-top:5px solid var(--blue);border-radius:22px;padding:24px;box-shadow:0 10px 28px #1d4ed814;transition:box-shadow .2s,border-color .2s}
+.panel:hover{border-color:#a9c3f7;border-top-color:var(--blue);box-shadow:0 14px 34px #1d4ed824}
+.head{padding-bottom:12px;border-bottom:2px dashed #e1e9f8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.grid-main{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}
+h3{font-size:17px}
+p.sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.pill{background:#e8f0ff;color:var(--blue);border:1.5px solid #bfd3fb;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.cbox{position:relative;height:300px;padding:10px;border:1px solid #e6edf9;border-radius:14px;background:#fbfdff}
+.cbox.tall{height:340px}
+.cbox.small{height:190px;max-width:620px;margin:0 auto}
+.toggle{background:#e8f0ff;color:var(--blue);border:1.5px solid #bfd3fb;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer}
+.donut-wrap{position:relative;height:280px;padding:10px;border:1px solid #e6edf9;border-radius:14px;background:#fbfdff}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-center strong{font-size:32px}
+.donut-center span{font-size:11px;color:var(--muted)}
+.empty{text-align:center;padding:28px;color:#94a3b8;font-size:13px}
+.note{font-size:11px;color:#94a3b8;margin-top:12px;line-height:1.6}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin-top:16px;border:1px solid #e1e9f8;border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #edf1f6;font-size:13px}
+th{font-size:11px;color:#94a3b8;font-weight:700}
+tbody tr:hover{background:#f6f9ff}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.completion{height:8px;width:90px;background:#eef2f7;border-radius:10px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:7px}
+.completion span{display:block;height:100%;background:#22c55e}
+.footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
+.mb{margin-bottom:20px}
+
+@media(max-width:950px){.grid2,.grid-main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.links{display:none}.nav{border-radius:24px}}
+@media(max-width:520px){.hero h1{font-size:22px}.kpi strong{font-size:24px}.page{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<nav class="nav">
+  <div class="brand">
+    <div class="logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+    <div><b>Smart Campus</b><small>Service &amp; Maintenance</small></div>
+  </div>
+  <div class="links">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a class="active" th:href="@{/admin/analytics}">Analytics</a>
+    <a href="#trends">Trends</a>
+    <a href="#breakdown">Breakdown</a>
+    <a href="#locations">Locations</a>
+    <a href="#technicians">Technicians</a>
+  </div>
+  <a class="cta" th:href="@{/admin/dashboard}">&larr; Back to Dashboard</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Complaint Analytics &amp; Reports</h1>
+    <p>Monitor complaints, priorities, campus locations and technician performance.</p>
+  </div>
+  <form class="filter" method="get" th:action="@{/admin/analytics}">
+    <label for="year">Report year</label>
+    <select id="year" name="year">
+      <option th:each="yr : ${reportYears}" th:value="${yr}" th:text="${yr}" th:selected="${yr == selectedReportYear}">2026</option>
+    </select>
+    <button type="submit">Apply filter</button>
+  </form>
+</section>
+
+<section class="kpis">
+  <div class="kpi" style="--c:#2563eb"><span>Total complaints</span><strong th:text="${selectedYearTotal}">0</strong></div>
+  <div class="kpi" style="--c:#16a34a"><span>Resolved</span><strong th:text="${selectedYearResolved}">0</strong></div>
+  <div class="kpi" style="--c:#d97706"><span>Pending</span><strong th:text="${selectedYearPending}">0</strong></div>
+  <div class="kpi" style="--c:#7c3aed"><span>In progress</span><strong th:text="${selectedYearInProgress}">0</strong></div>
+</section>
+
+<section class="grid-main" id="trends">
+  <div class="panel">
+    <div class="head">
+      <div><h3>Monthly complaint trends</h3><p class="sub">Total, resolved and pending complaints for each month.</p></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="toggle" id="monthToggle">Show all months</button>
+        <span class="pill" th:text="${selectedReportYear}">2026</span>
+      </div>
+    </div>
+    <div class="cbox" th:if="${selectedYearTotal > 0}"><canvas id="monthlyChart"></canvas></div>
+    <div class="empty" th:if="${selectedYearTotal == 0}">No complaints were recorded for this year.</div>
+  </div>
+
+  <div class="panel">
+    <div class="head"><div><h3>Complaint overview</h3><p class="sub">Current status of complaints created in the selected year.</p></div></div>
+    <div class="donut-wrap">
+      <canvas id="statusChart"></canvas>
+      <div class="donut-center"><strong th:text="${selectedYearTotal}">0</strong><span>Total complaints</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="grid2" id="breakdown">
+  <div class="panel">
+    <div class="head">
+      <div><h3>Category-wise complaints</h3><p class="sub">Which types of campus issues are reported most often?</p></div>
+      <span class="pill" th:text="${#lists.size(categoryReports)} + ' categories'">0 categories</span>
+    </div>
+    <div class="cbox" th:if="${!#lists.isEmpty(categoryReports)}"><canvas id="categoryChart"></canvas></div>
+    <div class="empty" th:if="${#lists.isEmpty(categoryReports)}">No category data for this year.</div>
+  </div>
+
+  <div class="panel">
+    <div class="head"><div><h3>Priority distribution</h3><p class="sub">Understand the urgency of reported issues.</p></div></div>
+    <div class="cbox" th:if="${!#lists.isEmpty(priorityReports)}"><canvas id="priorityChart"></canvas></div>
+    <div class="empty" th:if="${#lists.isEmpty(priorityReports)}">No priority data for this year.</div>
+  </div>
+</section>
+
+<section class="panel mb" id="locations">
+  <div class="head"><div><h3>Building / location-wise complaints</h3><p class="sub">Locations with the highest complaint volume in the selected year.</p></div></div>
+  <div class="cbox tall" th:if="${!#lists.isEmpty(locationReports)}"><canvas id="locationChart"></canvas></div>
+  <div class="empty" th:if="${#lists.isEmpty(locationReports)}">No location data for this year.</div>
+  <p class="note">This report uses the location text saved with each complaint. Consistent building names make the report more useful.</p>
+</section>
+
+<section class="panel mb" id="technicians">
+  <div class="head">
+    <div><h3>Technician performance</h3><p class="sub">Assigned workload and resolution progress for the selected year.</p></div>
+    <span class="pill" th:text="${assignedYearCount} + ' assigned complaints'">0 assigned complaints</span>
+  </div>
+  <div class="cbox small" th:if="${!#lists.isEmpty(technicianPerformance)}"><canvas id="techChart"></canvas></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Technician</th><th class="num">Assigned</th><th class="num">Resolved</th>
+        <th class="num">In progress</th><th class="num">Pending</th><th>Completion</th>
+      </tr></thead>
+      <tbody>
+        <tr th:each="tech : ${technicianPerformance}">
+          <td><strong th:text="${tech.name}">Technician</strong></td>
+          <td class="num" th:text="${tech.assigned}">0</td>
+          <td class="num" th:text="${tech.resolved}">0</td>
+          <td class="num" th:text="${tech.inProgress}">0</td>
+          <td class="num" th:text="${tech.pending}">0</td>
+          <td><span class="completion"><span th:style="'width:' + ${tech.completionPercent} + '%'"></span></span>
+              <strong th:text="${tech.completionPercent} + '%'">0%</strong></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(technicianPerformance)}">
+          <td colspan="6" class="empty">No assigned technician complaints for this year.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Completion percentage = resolved complaints divided by complaints assigned to the technician. It does not represent average repair time.</p>
+  <p class="note">Unassigned complaints: <strong th:text="${unassignedYearCount}">0</strong></p>
+</section>
+
+<footer class="footer">Smart Campus · Admin Report Analytics</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script th:inline="javascript">
+/*<![CDATA[*/
+const monthly  = /*[[${monthlyReports}]]*/ [];
+const cats     = /*[[${categoryReports}]]*/ [];
+const prios    = /*[[${priorityReports}]]*/ [];
+const locs     = /*[[${locationReports}]]*/ [];
+const techs    = /*[[${technicianPerformance}]]*/ [];
+const kpi = {
+  pending:    /*[[${selectedYearPending}]]*/ 0,
+  inProgress: /*[[${selectedYearInProgress}]]*/ 0,
+  resolved:   /*[[${selectedYearResolved}]]*/ 0
+};
+/*]]>*/
+
+Chart.defaults.font.family = '"Segoe UI",Arial,sans-serif';
+Chart.defaults.color = '#64748b';
+const palette = ['#2563eb','#0ea5e9','#8b5cf6','#f59e0b','#22c55e','#ec4899','#14b8a6','#ef4444'];
+const grid = {color:'#edf1f7'};
+const locPalette = ['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#6366f1','#a855f7','#ec4899','#64748b'];
+const opts = (extra) => Object.assign({responsive:true,maintainAspectRatio:false}, extra || {});
+const el = id => document.getElementById(id);
+
+if (el('monthlyChart')) {
+  // default view: the latest 4 months that have complaints
+  let last = -1;
+  monthly.forEach((m,i)=>{ if (m.total > 0) last = i; });
+  const end = last < 0 ? Math.min(4, monthly.length) : last + 1;
+  const recent = monthly.slice(Math.max(0, end - 4), end);
+  const build = list => ({labels:list.map(m=>m.monthLabel),datasets:[
+    {label:'Total',data:list.map(m=>m.total),borderColor:'#3b82f6',backgroundColor:'#3b82f633'},
+    {label:'Resolved',data:list.map(m=>m.resolved),borderColor:'#22c55e',backgroundColor:'#22c55e22'},
+    {label:'Pending',data:list.map(m=>m.pending),borderColor:'#f59e0b',backgroundColor:'#f59e0b22'}
+  ].map(d=>Object.assign(d,{fill:true,tension:.4,borderWidth:3,pointRadius:6,pointHoverRadius:8,pointBackgroundColor:'#fff',pointBorderColor:d.borderColor,pointBorderWidth:3}))});
+  const monthlyChart = new Chart(el('monthlyChart'), {
+    type:'line',
+    data:build(recent),
+    options:opts({interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{usePointStyle:true}}},
+      scales:{y:{beginAtZero:true,ticks:{precision:0},grid},x:{grid:{display:false}}}})
+  });
+  let showAll = false;
+  const btn = el('monthToggle');
+  if (btn) btn.addEventListener('click', () => {
+    showAll = !showAll;
+    monthlyChart.data = build(showAll ? monthly : recent);
+    monthlyChart.update();
+    btn.textContent = showAll ? 'Show last 4 months' : 'Show all months';
+  });
+}
+
+new Chart(el('statusChart'), {
+  type:'doughnut',
+  data:{labels:['Pending','In progress','Resolved'],datasets:[{data:[kpi.pending,kpi.inProgress,kpi.resolved],backgroundColor:['#f59e0b','#8b5cf6','#22c55e'],borderWidth:3,borderColor:'#fff'}]},
+  options:opts({cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true}}}})
+});
+
+if (el('categoryChart')) new Chart(el('categoryChart'), {
+  type:'bar',
+  data:{labels:cats.map(c=>c.label),datasets:[{label:'Complaints',data:cats.map(c=>c.count),backgroundColor:cats.map((_,i)=>palette[i%palette.length]),borderRadius:8}]},
+  options:opts({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0},grid},y:{grid:{display:false}}}})
+});
+
+if (el('priorityChart')) new Chart(el('priorityChart'), {
+  type:'doughnut',
+  data:{labels:prios.map(p=>p.label),datasets:[{data:prios.map(p=>p.count),backgroundColor:['#ef4444','#f59e0b','#22c55e','#3b82f6'],borderWidth:3,borderColor:'#fff'}]},
+  options:opts({cutout:'55%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true}}}})
+});
+
+if (el('locationChart')) new Chart(el('locationChart'), {
+  type:'bar',
+  data:{labels:locs.map(l=>l.label),datasets:[{label:'Complaints',data:locs.map(l=>l.count),backgroundColor:locs.map((_,i)=>locPalette[i%locPalette.length]),borderRadius:8,maxBarThickness:34}]},
+  options:opts({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0},grid},y:{grid:{display:false}}}})
+});
+
+if (el('techChart')) new Chart(el('techChart'), {
+  type:'bar',
+  data:{labels:techs.map(t=>t.name),datasets:[
+    {label:'Resolved',data:techs.map(t=>t.resolved),backgroundColor:'#22c55e',maxBarThickness:26},
+    {label:'In progress',data:techs.map(t=>t.inProgress),backgroundColor:'#8b5cf6',maxBarThickness:26},
+    {label:'Pending',data:techs.map(t=>t.pending),backgroundColor:'#f59e0b',maxBarThickness:26}
+  ]},
+  options:opts({plugins:{legend:{position:'right',labels:{usePointStyle:true,boxWidth:8}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{precision:0},grid}}})
+});
+</script>
+</body>
+</html>

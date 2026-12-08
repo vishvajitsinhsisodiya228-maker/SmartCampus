@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Analytics | Smart Campus</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2a78; --navy-deep:#081c55; --blue:#1d4ed8; --sky:#0ea5e9;
+  --bg:#eef2f9; --card:#fff; --line:#e3e9f4; --text:#14213d; --muted:#64748b;
+  --green:#15803d; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7;
+  --red:#b91c1c; --red-bg:#fee2e2; --star:#f59e0b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+
+/* ---- hero band + floating pill navbar ---- */
+.hero-band{
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 26px),
+    linear-gradient(110deg,var(--navy-deep),var(--navy) 55%,#0b6fd6);
+  padding:18px 4% 96px;color:#fff;
+}
+.navbar{
+  max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;
+  background:rgba(11,42,120,.92);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:10px 12px 10px 26px;
+  box-shadow:0 10px 30px rgba(3,10,40,.35);backdrop-filter:blur(8px);
+  position:relative;
+}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand .logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #0ea5e94d}.brand .logo i{font-size:27px;line-height:1}
+.brand b{display:block;font-size:22px;font-weight:800;letter-spacing:.5px;line-height:1}
+.brand span{display:block;font-size:9.5px;font-weight:700;letter-spacing:1px;margin-top:4px;opacity:.9}
+.brand small{display:block;font-size:17px;font-weight:600;line-height:1;margin-bottom:2px}
+.nav-links{display:flex;align-items:center;gap:2px;margin:0 auto;list-style:none;padding:0}.logout-form{margin:0}button.btn-login{border:0;font:700 14px "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer}
+.nav-links a{display:block;padding:10px 13px;border-radius:999px;font-weight:600;font-size:13.5px;white-space:nowrap;color:#fff;transition:background .15s}
+.nav-links a:hover{background:rgba(255,255,255,.12)}
+.nav-links a.active{background:#fff;color:var(--navy)}
+.btn-login{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;padding:12px 22px;border-radius:14px;box-shadow:0 6px 16px rgba(29,78,216,.45);transition:transform .15s,background .15s}
+.btn-login:hover{background:#2563eb;transform:translateY(-1px)}
+.menu-toggle{display:none;margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+
+.band-title{max-width:1180px;margin:46px auto 0;padding:0 8px}
+.band-title h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px}
+.band-title p{margin:0;color:#c7d6f5;max-width:620px}
+
+/* ---- admin sub tabs ---- */
+.subnav{max-width:1180px;margin:-30px auto 0;padding:0 20px;position:relative;z-index:2}
+.subnav-inner{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(15,35,90,.12)}
+.subnav a{flex:1;min-width:130px;text-align:center;padding:11px 14px;border-radius:11px;font-weight:600;font-size:14px;color:var(--muted)}
+.subnav a:hover{background:#f1f5fd;color:var(--navy)}
+.subnav a.active{background:var(--navy);color:#fff}
+
+/* ---- page layout ---- */
+.wrap{max-width:1180px;margin:28px auto 40px;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.stat .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.stat .num{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.i-blue{background:#e0eaff;color:var(--blue)} .i-amber{background:var(--amber-bg);color:var(--amber)}
+.i-green{background:var(--green-bg);color:var(--green)} .i-red{background:var(--red-bg);color:var(--red)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:24px;box-shadow:0 6px 22px rgba(15,35,90,.05)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{margin:0;font-size:19px}
+.panel-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pill{background:#eaf1ff;color:var(--blue);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+
+.alert{padding:13px 18px;border-radius:12px;margin-bottom:18px;font-weight:600;font-size:14px}
+.alert.ok{background:var(--green-bg);color:#166534}.alert.err{background:var(--red-bg);color:#991b1b}
+
+/* ---- tables ---- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th{background:#f6f8fd;color:#475569;font-size:12.5px;text-align:left;padding:13px 16px;font-weight:700}
+td{padding:16px;border-top:1px solid var(--line);vertical-align:top;font-size:14px}
+tbody tr:hover{background:#fafcff}
+.student{display:flex;align-items:center;gap:10px;font-weight:600}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.f-title{font-weight:700;margin-bottom:4px}
+.f-comment{color:#475569;max-width:320px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#eaf1ff;color:#1d4ed8;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.stars{color:var(--star);letter-spacing:1px;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.badge.pending{background:var(--amber-bg);color:#92400e}.badge.approved{background:var(--green-bg);color:#166534}.badge.rejected{background:var(--red-bg);color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions form{margin:0}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:700 13px 'Plus Jakarta Sans',Arial,sans-serif;color:#fff;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.approve{background:var(--green)}.btn.reject{background:#dc2626}
+.btn.delete{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}.btn.delete:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn.primary{background:var(--blue);display:inline-block}.btn.dark{background:var(--navy-deep);display:inline-block}
+.empty{text-align:center;color:var(--muted);padding:34px 16px}
+.empty h3{margin:0 0 6px;color:var(--text)}
+
+footer.site-footer{text-align:center;padding:26px;color:var(--muted);font-size:13px}
+
+@media (max-width:980px){
+  .menu-toggle{display:block}
+  .navbar{border-radius:28px;flex-wrap:wrap;padding:10px 12px 10px 20px}
+  .nav-links,.btn-login{display:none;width:100%}
+  .navbar.open .nav-links{display:flex;flex-direction:column;align-items:stretch;margin:6px 0}
+  .navbar.open .btn-login{display:flex;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* ---- dotted blue hero + white page (navbar untouched) ---- */
+body{background:#fff}
+.hero-band{position:relative;overflow:hidden}
+.hero-band::before{
+  content:"";position:absolute;left:0;right:0;top:96px;bottom:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.24) 1.3px,transparent 1.6px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);
+          mask-image:linear-gradient(180deg,transparent,#000 35%);
+}
+.hero-band::after{
+  content:"";position:absolute;right:-60px;bottom:-90px;width:340px;height:340px;
+  border-radius:50%;border:2px dashed rgba(255,255,255,.22);pointer-events:none;
+}
+.hero-band .navbar{z-index:3}
+.hero-band .band-title{position:relative;z-index:1}
+.panel{position:relative;overflow:hidden;border-top:4px solid var(--blue)}
+.panel::before{
+  content:"";position:absolute;top:0;right:0;width:130px;height:90px;pointer-events:none;
+  background-image:radial-gradient(rgba(29,78,216,.16) 1.3px,transparent 1.6px);
+  background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,transparent 75%);
+          mask-image:linear-gradient(225deg,#000 0%,transparent 75%);
+}
+.panel > *{position:relative}
+</style>
+
+    <style>
+        .grid-2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+        .grid-2 .panel{margin-bottom:0}
+        .avg-card{background:linear-gradient(135deg,var(--navy),#0b6fd6);color:#fff;border:0}
+        .avg-card .lbl{color:#c7d6f5}
+        .avg-card .num small{font-size:16px;font-weight:600;opacity:.8}
+        .avg-card .ico{background:rgba(255,255,255,.16);color:#fcd34d}
+        .rate-row{display:flex;justify-content:space-between;margin:18px 0 7px;font-weight:600;font-size:14px}
+        .track{height:10px;background:#e9eef7;border-radius:999px;overflow:hidden}
+        .fill{height:100%;border-radius:999px;background:var(--star)}
+        .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+        @media (max-width:800px){.grid-2{grid-template-columns:1fr}}
+    
+        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:24px}
+        .kpi{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px 26px;box-shadow:0 6px 22px rgba(15,35,90,.06)}
+        .kpi:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+        .kpi .top{display:flex;justify-content:space-between;align-items:center}
+        .kpi .lbl{font-size:13px;color:var(--muted);font-weight:600}
+        .kpi .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+        .kpi .num{display:block;font-size:34px;font-weight:800;margin-top:10px;color:var(--c);letter-spacing:-1px}
+        .kpi .hint{font-size:12px;color:var(--muted)}
+        .row{display:grid;gap:24px;margin-bottom:24px}
+        .row.a{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+        .row.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+        .row .panel{margin-bottom:0}
+        .cwrap{position:relative;height:300px}
+        .gauge-wrap{position:relative;height:190px;margin-top:8px}
+        .gauge-center{position:absolute;left:0;right:0;bottom:6px;text-align:center}
+        .gauge-center strong{display:block;font-size:42px;font-weight:800;line-height:1;letter-spacing:-1px}
+        .gauge-center span{font-size:13px;color:var(--muted)}
+        .gstars{text-align:center;font-size:24px;letter-spacing:3px;color:#cbd5e1;margin-top:10px}
+        .gstars b{color:var(--star);font-weight:400}
+        .gnote{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+        .donut{position:relative;height:230px}
+        .donut-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+        .donut-mid strong{font-size:32px;font-weight:800;line-height:1}
+        .donut-mid span{font-size:12px;color:var(--muted)}
+        .legend{display:grid;gap:8px;margin-top:16px}
+        .legend div{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;font-size:13px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#f8faff}
+        .legend i{width:10px;height:10px;border-radius:50%;display:block}
+        .legend em{font-style:normal;color:var(--muted);min-width:44px;text-align:right}
+        .insight{display:flex;gap:14px;align-items:center;background:linear-gradient(115deg,#081c55,#1d4ed8 65%,#0ea5e9);color:#fff;border-radius:18px;padding:20px 24px;margin-bottom:24px}
+        .insight .big{font-size:34px}
+        .insight strong{display:block;font-size:16px}
+        .insight span{font-size:13px;color:#c7d6f5}
+        .cta{display:flex;gap:12px;flex-wrap:wrap}
+        @media (max-width:900px){.row.a,.row.b{grid-template-columns:1fr}}
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* ---- Maintenance page logo styling ---- */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.brand .logo {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, .30);
+    color: #fff;
+}
+.brand .logo i { font-size: 29px; line-height: 1; }
+.brand b {
+    display: block;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1;
+}
+.brand small {
+    display: block;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+.brand span:not(.logo) {
+    display: block;
+    color: #c7d6f5;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    opacity: .9;
+}
+</style>
+
+</head>
+<body>
+
+<header class="hero-band">
+      <nav class="navbar" id="mainNav" aria-label="Main navigation">
+    <a class="brand" th:href="@{/admin/dashboard}" aria-label="Smart Campus home">
+        <div class="logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+        <div>
+            <small>Smart</small>
+            <b>CAMPUS</b>
+            <span>Service &amp; Maintenance</span>
+        </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a th:href="@{/admin/dashboard}">Dashboard</a></li>
+      <li><a th:href="@{/admin/complaints}">Complaints</a></li>
+      <li><a th:href="@{/admin/technician-activity}">Technicians</a></li>
+      <li><a th:href="@{/admin/student-activity}">Students</a></li>
+      <li><a th:href="@{/admin/analytics}">Analytics</a></li>
+      <li><a th:href="@{/admin/building-maintenance}">Buildings</a></li>
+      <li><a class="active" th:href="@{/admin/feedback}">Feedback &amp; Reviews</a></li>
+      <li><a th:href="@{/admin/announcements}">Announcements</a></li>
+    </ul>
+
+    <form class="logout-form" th:action="@{/logout}" method="post">
+      <button class="btn-login" type="submit">&#10140; Logout</button>
+    </form>
+    <button class="menu-toggle" type="button" aria-label="Toggle menu"
+            onclick="document.getElementById('mainNav').classList.toggle('open')">&#9776;</button>
+  </nav>
+    <div class="band-title">
+        <h1>Feedback analytics</h1>
+        <p>Track submissions, approval progress and how students rate campus services.</p>
+    </div>
+</header>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a th:href="@{/admin/dashboard}">&#8962; Dashboard</a>
+    <a th:href="@{/admin/feedback}" th:classappend="${'analytics' == 'manage'} ? 'active'">Manage feedback</a>
+    <a th:href="@{/admin/feedback/reviews}" th:classappend="${'analytics' == 'reviews'} ? 'active'">All reviews</a>
+    <a th:href="@{/admin/feedback/analytics}" th:classappend="${'analytics' == 'analytics'} ? 'active'">Analytics</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+    <section class="kpis">
+        <div class="kpi" style="--c:#2563eb">
+            <div class="top"><span class="lbl">Total feedback</span><span class="ico">&#128172;</span></div>
+            <span class="num" th:text="${totalFeedback}">0</span><span class="hint">All submissions</span>
+        </div>
+        <div class="kpi" style="--c:#d97706">
+            <div class="top"><span class="lbl">Pending approval</span><span class="ico">&#9203;</span></div>
+            <span class="num" th:text="${pendingCount}">0</span><span class="hint">Waiting for review</span>
+        </div>
+        <div class="kpi" style="--c:#16a34a">
+            <div class="top"><span class="lbl">Approved reviews</span><span class="ico">&#10003;</span></div>
+            <span class="num" th:text="${approvedCount}">0</span><span class="hint">Visible on Common Board</span>
+        </div>
+        <div class="kpi" style="--c:#dc2626">
+            <div class="top"><span class="lbl">Rejected feedback</span><span class="ico">&#10005;</span></div>
+            <span class="num" th:text="${rejectedCount}">0</span><span class="hint">Not published</span>
+        </div>
+    </section>
+
+    <div class="insight" id="insight" style="display:none">
+        <span class="big">&#127942;</span>
+        <div><strong id="insightTitle"></strong><span id="insightText"></span></div>
+    </div>
+
+    <section class="row a">
+        <div class="panel">
+            <div class="panel-head"><div><h2>Rating distribution</h2><p>How many approved reviews each star rating received.</p></div></div>
+            <div class="cwrap"><canvas id="ratingLine"></canvas></div>
+        </div>
+        <div class="panel">
+            <div class="panel-head"><div><h2>Average rating</h2><p>Across all approved reviews.</p></div></div>
+            <div class="gauge-wrap">
+                <canvas id="gauge"></canvas>
+                <div class="gauge-center"><strong id="avgText">0.00</strong><span>out of 5</span></div>
+            </div>
+            <div class="gstars" id="gstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="gnote" id="gnote"></div>
+        </div>
+    </section>
+
+    <section class="row b">
+        <div class="panel">
+            <div class="panel-head"><div><h2>Feedback status</h2><p>Approved, pending and rejected submissions.</p></div></div>
+            <div class="donut"><canvas id="statusChart"></canvas>
+                <div class="donut-mid"><strong id="totalText">0</strong><span>Total</span></div></div>
+            <div class="legend" id="statusLegend"></div>
+        </div>
+        <div class="panel">
+            <div class="panel-head"><div><h2>Rating share</h2><p>Share of approved reviews by star rating.</p></div></div>
+            <div class="donut"><canvas id="shareChart"></canvas>
+                <div class="donut-mid"><strong id="approvedText">0</strong><span>Approved</span></div></div>
+            <div class="legend" id="shareLegend"></div>
+        </div>
+    </section>
+
+    <div class="cta">
+        <a class="btn primary" th:href="@{/admin/feedback}">Manage &amp; approve feedback</a>
+        <a class="btn dark" th:href="@{/admin/feedback/reviews}">View approved reviews</a>
+    </div>
+</main>
+
+<footer class="site-footer">Smart Campus Service &amp; Maintenance Management System</footer>
+
+<script th:inline="javascript">
+    const R = [Number(/*[[${rating1}]]*/ 0), Number(/*[[${rating2}]]*/ 0), Number(/*[[${rating3}]]*/ 0), Number(/*[[${rating4}]]*/ 0), Number(/*[[${rating5}]]*/ 0)];
+    const S = {approved: Number(/*[[${approvedCount}]]*/ 0), pending: Number(/*[[${pendingCount}]]*/ 0), rejected: Number(/*[[${rejectedCount}]]*/ 0)};
+    const AVG = Number(/*[[${averageRating}]]*/ 0) || 0;
+    const TOTAL = Number(/*[[${totalFeedback}]]*/ 0);
+
+    Chart.defaults.font.family = "'Plus Jakarta Sans', Arial, sans-serif";
+    Chart.defaults.color = '#64748b';
+    const approved = R.reduce((a, b) => a + b, 0);
+    const money = n => approved ? Math.round(n * 100 / approved) + '%' : '0%';
+
+    /* line chart */
+    const lc = document.getElementById('ratingLine').getContext('2d');
+    const grad = lc.createLinearGradient(0, 0, 0, 300);
+    grad.addColorStop(0, 'rgba(29,78,216,.35)'); grad.addColorStop(1, 'rgba(29,78,216,0)');
+    new Chart(lc, {
+        type: 'line',
+        data: {
+            labels: ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'],
+            datasets: [{label: 'Approved reviews', data: R, borderColor: '#1d4ed8', backgroundColor: grad, fill: true, tension: .4, borderWidth: 3,
+                pointRadius: 6, pointHoverRadius: 9, pointBackgroundColor: '#fff', pointBorderColor: '#1d4ed8', pointBorderWidth: 3}]
+        },
+        options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
+            plugins: {legend: {display: false}, tooltip: {padding: 12, cornerRadius: 10}},
+            scales: {y: {beginAtZero: true, ticks: {precision: 0}, grid: {color: '#eef2f9'}}, x: {grid: {display: false}}}}
+    });
+
+    /* gauge */
+    new Chart(document.getElementById('gauge'), {
+        type: 'doughnut',
+        data: {datasets: [{data: [AVG, Math.max(5 - AVG, 0)], backgroundColor: ['#f59e0b', '#e9eef7'], borderWidth: 0, borderRadius: 8}]},
+        options: {rotation: -90, circumference: 180, cutout: '74%', responsive: true, maintainAspectRatio: false,
+            plugins: {legend: {display: false}, tooltip: {enabled: false}}}
+    });
+    document.getElementById('avgText').textContent = AVG.toFixed(2);
+    const full = Math.round(AVG);
+    document.getElementById('gstars').innerHTML = '<b>' + '\u2605'.repeat(full) + '</b>' + '\u2605'.repeat(5 - full);
+    document.getElementById('gnote').textContent = approved ? 'Based on ' + approved + ' approved review' + (approved === 1 ? '' : 's') : 'No approved reviews yet';
+
+    /* helpers */
+    function donut(id, labels, data, colors) {
+        new Chart(document.getElementById(id), {
+            type: 'doughnut',
+            data: {labels: labels, datasets: [{data: data, backgroundColor: colors, borderColor: '#fff', borderWidth: 3, hoverOffset: 6}]},
+            options: {cutout: '68%', responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}}}
+        });
+    }
+    function legend(id, labels, data, colors) {
+        const sum = data.reduce((a, b) => a + b, 0), box = document.getElementById(id);
+        labels.forEach((l, i) => {
+            const row = document.createElement('div');
+            row.innerHTML = '<i style="background:' + colors[i] + '"></i><span>' + l + '</span><b>' + data[i] + '</b><em>' + (sum ? Math.round(data[i] * 100 / sum) : 0) + '%</em>';
+            box.appendChild(row);
+        });
+    }
+
+    /* status doughnut */
+    const sl = ['Approved', 'Pending', 'Rejected'], sd = [S.approved, S.pending, S.rejected], sc = ['#16a34a', '#f59e0b', '#dc2626'];
+    donut('statusChart', sl, sd, sc); legend('statusLegend', sl, sd, sc);
+    document.getElementById('totalText').textContent = TOTAL;
+
+    /* rating share doughnut */
+    const rl = ['5 stars', '4 stars', '3 stars', '2 stars', '1 star'], rd = [R[4], R[3], R[2], R[1], R[0]], rc = ['#16a34a', '#65a30d', '#f59e0b', '#ea580c', '#dc2626'];
+    donut('shareChart', rl, rd, rc); legend('shareLegend', rl, rd, rc);
+    document.getElementById('approvedText').textContent = approved;
+
+    /* insight */
+    if (approved > 0) {
+        const top = R.indexOf(Math.max.apply(null, R)) + 1;
+        document.getElementById('insightTitle').textContent = top + '-star is the most common rating';
+        document.getElementById('insightText').textContent = R[top - 1] + ' of ' + approved + ' approved reviews (' + money(R[top - 1]) + ') gave ' + top + ' star' + (top === 1 ? '' : 's') + '.';
+        document.getElementById('insight').style.display = 'flex';
+    }
+</script>
+</body>
+</html>

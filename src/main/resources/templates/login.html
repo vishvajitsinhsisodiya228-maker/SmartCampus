@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Manrope:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card" id="authCard" data-mode="login">
+
+        <!-- LOGIN FORM -->
+        <section class="panel panel-login">
+
+            <h2>Sign in</h2>
+            <p class="sub">Login to continue to your Smart Campus account</p>
+
+            <div class="message success" th:if="${param.registered}">
+                Account created successfully. Please login.
+            </div>
+
+            <div class="message error" th:if="${param.error}">
+                Invalid email or password.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <div class="input-box">
+                        <input type="email" id="email" name="username"
+                               autocomplete="username" required placeholder="Enter your email">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="label-row">
+                        <label for="password">Password</label>
+                        <a th:href="@{/forgot-password}">Forgot password?</a>
+                    </div>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" name="password"
+                               autocomplete="current-password" required placeholder="Enter your password">
+                        <button type="button" class="password-toggle"
+                                data-toggle="password" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" name="remember-me">
+                    <span>Keep me signed in</span>
+                </label>
+
+                <button type="submit" class="auth-btn">Sign in</button>
+            </form>
+
+            <p class="switch-line">
+                New to Smart Campus?
+                <a class="link-btn" th:href="@{/signup}" data-go="signup">Create an account</a>
+            </p>
+        </section>
+
+        <!-- BLADE -->
+        <div class="blade-wrap">
+            <div class="blade">
+
+                <div class="blade-copy for-login">
+                    <div class="brand"><i class="fa-solid fa-building-columns"></i> Smart Campus</div>
+                    <h3>Welcome <em>back.</em></h3>
+                    <p>Your service requests and their progress are exactly where you left them.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-bolt"></i> Report an issue in seconds</li>
+                        <li><i class="fa-solid fa-bars-progress"></i> Track every request live</li>
+                        <li><i class="fa-solid fa-screwdriver-wrench"></i> Technicians assigned fast</li>
+                    </ul>
+                </div>
+
+                <div class="blade-copy for-signup">
+                    <div class="brand"><i class="fa-solid fa-building-columns"></i> Smart Campus</div>
+                    <h3>Raise your <em>first request.</em></h3>
+                    <p>One account for students, staff and technicians across the campus.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-user-graduate"></i> Students report campus issues</li>
+                        <li><i class="fa-solid fa-clipboard-check"></i> Staff review and approve</li>
+                        <li><i class="fa-solid fa-screwdriver-wrench"></i> Technicians resolve and update</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    const card = document.getElementById("authCard");
+    const small = window.matchMedia("(max-width: 800px)").matches;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll("[data-go]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            if (small || still || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            card.dataset.mode = link.dataset.go;
+            setTimeout(function () { window.location.href = link.href; }, 950);
+        });
+    });
+
+    document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const input = document.getElementById(btn.dataset.toggle);
+            const icon = btn.querySelector("i");
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            icon.classList.toggle("fa-eye", !show);
+            icon.classList.toggle("fa-eye-slash", show);
+            btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+    });
+})();
+</script>
+
+</body>
+</html>

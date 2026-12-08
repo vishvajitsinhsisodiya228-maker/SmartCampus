@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Smart Campus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" th:href="@{/css/student-dashboard.css}">
+<style>
+  .campus-info-link { display:block; color:inherit; text-decoration:none; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; }
+  .campus-info-link:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(20,40,80,.12); }
+  .info-card-cta { display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-weight:700; color:#3157c8; }
+  .announcement-open-link { color:inherit; text-decoration:none; }
+  .announcement-open-link:hover { color:#3157c8; }
+  .announcement-view-link { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:9px 13px; border-radius:10px; background:#eef3ff; color:#3157c8; text-decoration:none; font-weight:700; font-size:.9rem; }
+  .announcement-view-link:hover { background:#dfe8ff; }
+</style>
+</head>
+<body>
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+     <div class="brand-logo"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <div><h2>Smart Campus</h2><p>Service Management</p></div>
+    </div>
+
+    <nav class="navigation">
+      <a th:href="@{/student/dashboard}" class="nav-link active"><i class="fa-solid fa-house"></i>Dashboard</a>
+      <a th:href="@{/student/complaint/new}" class="nav-link"><i class="fa-solid fa-pen-to-square"></i>Submit Request</a>
+      <a th:href="@{/student/complaints}" class="nav-link"><i class="fa-solid fa-clipboard-list"></i>My Requests</a>
+      <a th:href="@{/student/notifications}" class="nav-link notification-link">
+        <i class="fa-solid fa-bell"></i><span>Notifications</span>
+        <span class="notification-badge" th:if="${unreadNotificationCount > 0}" th:text="${unreadNotificationCount}">1</span>
+      </a>
+      <a th:href="@{/student/profile}" class="nav-link"><i class="fa-solid fa-user"></i>Profile</a>
+      <a th:href="@{/student/feedback}" class="nav-link"><i class="fa-solid fa-user"></i>Feeback</a>
+      <a href="#" class="nav-link"><i class="fa-solid fa-gear"></i>Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </form>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="tb-title">
+        <h1>Student Dashboard</h1>
+        <p>Manage your campus service requests easily.</p>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar" th:text="${#strings.substring(studentName, 0, 1)}">S</div>
+        <div>
+          <strong th:text="${studentName}">Student</strong>
+          <small>ID: <span th:text="${studentId}">1</span></small>
+        </div>
+      </div>
+    </header>
+
+    <!-- WELCOME -->
+    <section class="welcome-section rv">
+      <div>
+        <span class="pill-tag"><i class="fa-solid fa-circle-check"></i> Student Portal</span>
+        <h2>Welcome, <span th:text="${studentName}">Student</span>! 👋</h2>
+        <p>Student ID: <strong th:text="${studentId}">1</strong></p>
+        <p>Submit service requests and track their progress from one place.</p>
+      </div>
+      <a th:href="@{/student/complaint/new}" class="primary-btn"><i class="fa-solid fa-plus"></i> New Request</a>
+      <i class="fa-solid fa-building-columns wm"></i>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+      <div class="stat-card c-blue rv"><div class="stat-icon"><i class="fa-solid fa-clipboard-list"></i></div><div><h3 th:text="${totalCount}">0</h3><p>Total Requests</p></div></div>
+      <div class="stat-card c-orange rv"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><h3 th:text="${pendingCount}">0</h3><p>Pending Requests</p></div></div>
+      <div class="stat-card c-purple rv"><div class="stat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div><h3 th:text="${inProgressCount}">0</h3><p>In Progress</p></div></div>
+      <div class="stat-card c-green rv"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div><h3 th:text="${resolvedCount}">0</h3><p>Completed</p></div></div>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="section">
+      <div class="section-heading rv"><h2>Quick Actions</h2><p>Access frequently used services.</p></div>
+      <div class="quick-actions">
+        <div class="action-card rv">
+          <div class="action-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+          <h3>Submit Request</h3><p>Report a campus service issue.</p>
+          <a th:href="@{/student/complaint/new}" class="outline-btn">Create Request</a>
+        </div>
+        <div class="action-card rv">
+          <div class="action-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Track Request</h3><p>Check your request status.</p>
+          <a th:href="@{/student/complaints}" class="outline-btn">View Requests</a>
+        </div>
+        <div class="action-card rv">
+          <div class="action-icon"><i class="fa-solid fa-circle-question"></i></div>
+          <h3>Help Centre</h3><p>Get quick answers and guidance.</p>
+          <a th:href="@{/student/help-support}" class="outline-btn"><i class="fa-solid fa-life-ring"></i> Get Help</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT REQUESTS (empty state) -->
+    <section class="section">
+      <div class="section-heading request-heading rv">
+        <div><h2>Recent Requests</h2><p>Your latest service requests.</p></div>
+        <a th:href="@{/student/complaints}" class="view-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div th:if="${#lists.isEmpty(complaints)}" class="empty-state rv">
+        <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <h3>No Complaints Yet</h3>
+        <p>You have not submitted any complaints. Create your first complaint to get started.</p>
+        <a th:href="@{/student/complaint/new}" class="primary-btn">Submit Your First Complaint</a>
+      </div>
+    </section>
+
+    <!-- COMPLAINT TRACKING -->
+    <th:block th:with="active=${complaints.?[status.name() == 'IN_PROGRESS']}">
+    <section class="section" th:unless="${#lists.isEmpty(complaints)}">
+      <div class="section-heading request-heading rv">
+        <div><h2>Your Recent Complaints</h2><p>Complaints that are currently in progress.</p></div>
+        <a th:href="@{/student/complaints}" class="view-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="empty-state rv" th:if="${#lists.isEmpty(active)}">
+        <div class="empty-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>Nothing in progress right now</h3>
+        <p>Complaints that are being worked on will appear here. Use View All to see every complaint.</p>
+      </div>
+
+      <div class="complaints-list" th:unless="${#lists.isEmpty(active)}">
+        <div class="complaint-card rv" th:each="complaint : ${active}">
+
+          <div class="complaint-header">
+            <div>
+              <h3 th:text="${complaint.title}">Complaint Title</h3>
+              <small>Complaint ID: <strong th:text="${complaint.id}">1</strong></small>
+            </div>
+            <div class="complaint-status">
+              <span th:if="${complaint.status.name() == 'PENDING'}" class="status-badge pending"><i class="fa-solid fa-hourglass-half"></i> PENDING</span>
+              <span th:if="${complaint.status.name() == 'IN_PROGRESS'}" class="status-badge progress"><i class="fa-solid fa-screwdriver-wrench"></i> IN PROGRESS</span>
+              <span th:if="${complaint.status.name() == 'RESOLVED'}" class="status-badge resolved"><i class="fa-solid fa-circle-check"></i> RESOLVED</span>
+            </div>
+          </div>
+
+          <p class="complaint-description" th:text="${complaint.description}">Complaint Description</p>
+
+          <div class="complaint-details">
+            <div><span><i class="fa-solid fa-location-dot"></i> Location</span><strong th:text="${complaint.location}">Location</strong></div>
+            <div><span><i class="fa-solid fa-folder"></i> Category</span><strong th:text="${complaint.category}">ELECTRICAL</strong></div>
+            <div><span><i class="fa-solid fa-bolt"></i> Priority</span><strong th:text="${complaint.priority}">MEDIUM</strong></div>
+            <div><span><i class="fa-solid fa-calendar"></i> Submitted</span><strong th:text="${#temporals.format(complaint.createdAt, 'dd MMM yyyy, hh:mm a')}">29 Sep 2026</strong></div>
+          </div>
+
+          <div class="tracking-container" th:classappend="${'s-' + complaint.status.name()}">
+            <div class="tracking-line"><div class="fill"></div></div>
+            <div class="tracking-step"
+                 th:classappend="${complaint.status.name() == 'PENDING' or complaint.status.name() == 'IN_PROGRESS' or complaint.status.name() == 'RESOLVED'} ? ' completed' : ''">
+              <div class="tracking-circle"><i class="fa-solid fa-check"></i></div><span>Submitted</span>
+            </div>
+            <div class="tracking-step"
+                 th:classappend="${complaint.status.name() == 'IN_PROGRESS' or complaint.status.name() == 'RESOLVED'} ? ' completed' : ''">
+              <div class="tracking-circle"><i class="fa-solid fa-check"></i></div><span>In Progress</span>
+            </div>
+            <div class="tracking-step"
+                 th:classappend="${complaint.status.name() == 'RESOLVED'} ? ' completed' : ''">
+              <div class="tracking-circle"><i class="fa-solid fa-check"></i></div><span>Resolved</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    </th:block>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="section">
+      <div class="section-heading rv">
+        <div><h2>📢 Campus Announcements</h2><p>Important updates published by the campus administration.</p></div>
+      </div>
+
+      <div th:if="${announcements != null and !#lists.isEmpty(announcements)}" class="announcement-grid">
+        <div class="announcement-card rv" th:each="announcement : ${announcements}">
+          <div class="announcement-top">
+            <span class="announcement-type" th:text="${announcement.type}">Maintenance</span>
+            <span class="announcement-priority"
+                  th:classappend="${announcement.priority == 'URGENT'}
+                      ? ' urgent'
+                      : (${announcement.priority == 'IMPORTANT'}
+                      ? ' important'
+                      : ' normal')"
+                  th:text="${announcement.priority}">IMPORTANT</span>
+          </div>
+          <h3><a th:href="@{/student/notifications}" class="announcement-open-link" th:text="${announcement.title}">Computer Lab Unavailable</a></h3>
+          <div class="announcement-reason"><strong>Reason:</strong> <span th:text="${announcement.reason}">Maintenance Work</span></div>
+          <p class="announcement-description" th:text="${announcement.description}">Computer Lab 2 will not be available due to maintenance work.</p>
+          <div class="announcement-meta">
+            <span><i class="fa-solid fa-school"></i> <strong>Department:</strong>
+              <span th:text="${announcement.department != null and !announcement.department.isEmpty() ? announcement.department : 'All Departments'}">BCA</span></span>
+            <span><i class="fa-solid fa-graduation-cap"></i> <strong>Class:</strong>
+              <span th:text="${announcement.classDivision != null and !announcement.classDivision.isEmpty() ? announcement.classDivision : 'All Classes'}">Semester 4 - A</span></span>
+            <span><i class="fa-solid fa-calendar"></i> <strong>Published:</strong>
+              <span th:text="${announcement.publishDate}">01 Oct 2026</span></span>
+            <span th:if="${announcement.expiryDate != null}"><i class="fa-solid fa-clock"></i> <strong>Valid Until:</strong>
+              <span th:text="${announcement.expiryDate}">02 Oct 2026</span></span>
+          </div>
+          <a th:href="@{/student/notifications}" class="announcement-view-link">View in Notifications <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div th:if="${announcements == null or #lists.isEmpty(announcements)}" class="announcement-empty rv">
+        <div class="empty-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <strong>No new announcements</strong>
+        <span>You are all caught up. New campus updates will appear here.</span>
+      </div>
+    </section>
+
+    <!-- CAMPUS INFO -->
+    <section class="section">
+      <div class="section-heading rv"><h2>Campus Information</h2><p>Important campus services and information.</p></div>
+      <div class="info-grid">
+        <a th:href="@{/student/notifications}" class="info-card rv campus-info-link"><i class="fa-solid fa-bullhorn"></i><h3>Announcements</h3><p>View important campus announcements and open your notifications.</p><span class="info-card-cta">Open Notifications <i class="fa-solid fa-arrow-right"></i></span></a>
+        <a th:href="@{/student/facilities}" class="info-card rv campus-info-link"><i class="fa-solid fa-school"></i><h3>Facilities</h3><p>Find information about campus facilities.</p><span class="info-card-cta">Explore Facilities <i class="fa-solid fa-arrow-right"></i></span></a>
+        <a th:href="@{/student/help-support}" class="info-card rv campus-info-link"><i class="fa-solid fa-circle-question"></i><h3>Help &amp; Support</h3><p>Get help with service-related issues.</p><span class="info-card-cta">Get Support <i class="fa-solid fa-arrow-right"></i></span></a>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 Smart Campus. All rights reserved.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');
+  function t(o){sb.classList.toggle('open',o);ov.classList.toggle('show',o);}
+  document.getElementById('menuBtn').onclick=function(){t(!sb.classList.contains('open'));};
+  ov.onclick=function(){t(false);};
+
+  function count(el){
+    var txt=el.textContent.trim(),n=parseInt(txt,10);if(isNaN(n)||n<1)return;
+    var st=null;function f(ts){st=st||ts;var k=Math.min((ts-st)/1100,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else el.textContent=txt;}
+    requestAnimationFrame(f);
+  }
+  var els=document.querySelectorAll('.rv');
+  els.forEach(function(el){var sib=Array.prototype.filter.call(el.parentNode.children,function(c){return c.classList.contains('rv');});el.style.transitionDelay=(Math.max(0,sib.indexOf(el))*0.1)+'s';});
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){
+    if(!e.isIntersecting)return;var x=e.target;x.classList.add('in');
+    setTimeout(function(){x.style.transitionDelay='0s';},1200);
+    var h=x.querySelector('.stat-card h3');if(h)count(h);io.unobserve(x);
+  });},{threshold:.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script th:inline="javascript">
+(function () {
+  const heartbeatUrl = /*[[@{/activity/heartbeat}]]*/ '/activity/heartbeat';
+  function sendHeartbeat() {
+    if (document.visibilityState !== 'visible') return;
+    fetch(heartbeatUrl, { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
+      .catch(function () {});
+  }
+  sendHeartbeat();
+  setInterval(sendHeartbeat, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') sendHeartbeat();
+  });
+})();
+</script>
+
+</body>
+</html>

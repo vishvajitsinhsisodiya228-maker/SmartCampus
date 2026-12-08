@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Dashboard | Smart Campus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a7a;--navy2:#0a1f5c;--blue:#1d4ed8;--sky:#0ea5e9;--bg:#eef3fb;--ink:#14203d;--muted:#64748b;--line:#d6e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+/* SIDEBAR */
+.side{position:fixed;width:250px;top:0;bottom:0;background:linear-gradient(180deg,var(--navy2),var(--navy) 60%,#0d3194);color:#fff;padding:22px 14px;display:flex;flex-direction:column;box-shadow:8px 0 30px #0b2a7a30;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 26px}
+.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;box-shadow:0 8px 20px #0ea5e94d;color:#fff}.logo i{font-size:29px;line-height:1}
+.brand h2{font-size:17px}.brand small{color:#bfd0ff;font-size:11px}
+nav{display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:30px;color:#dbe6ff;font-size:14px;font-weight:600;transition:background .2s}
+.nav:hover{background:#ffffff1f}
+.nav.active{background:#fff;color:var(--navy)}
+.count{margin-left:auto;background:#ef4444;color:#fff;border-radius:20px;padding:2px 8px;font-size:11px}
+.sidebottom{margin-top:auto;border-top:1px solid #ffffff26;padding-top:14px}
+.admin{display:flex;gap:10px;align-items:center;padding:6px}
+.adminava{width:40px;height:40px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;font-weight:700}
+.admin strong,.admin small{display:block}.admin strong{font-size:13px}.admin small{font-size:11px;color:#bfd0ff}
+.logout{width:100%;margin-top:8px;border:0;border-radius:12px;padding:11px;background:#ffffff1f;color:#fff;cursor:pointer;font-weight:600;transition:.2s}
+.logout:hover{background:#ef4444}
+
+/* MAIN */
+.main{margin-left:250px;padding:22px 30px;max-width:1650px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;background:#fff;border:2px solid var(--line);border-radius:60px;padding:14px 24px;box-shadow:0 8px 24px #1d4ed812}
+.top h1{font-size:26px}
+.muted{font-size:13px;color:var(--muted);margin-top:2px}
+.topright{display:flex;align-items:center;gap:14px}
+.bell{position:relative;width:44px;height:44px;border:2px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;font-size:17px;transition:.2s}
+.bell:hover{background:#e8f0ff}
+.bell-dot{position:absolute;width:10px;height:10px;right:8px;top:7px;border-radius:50%;background:#ef4444;border:2px solid #fff}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--blue);color:#fff}
+.profile strong,.profile small{display:block}.profile strong{font-size:13px}.profile small{font-size:11px;color:var(--muted)}
+
+/* WELCOME */
+.welcome{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--navy2),var(--blue) 60%,var(--sky));color:#fff;border-radius:26px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px;box-shadow:0 14px 34px #1d4ed833}
+.welcome:after{content:"";position:absolute;width:240px;height:240px;right:-60px;bottom:-130px;border:38px solid #ffffff14;border-radius:50%}
+.welcome h2{font-size:28px;margin:6px 0}
+.welcome p{color:#dbe6ff;font-size:14px}
+.attention{position:relative;z-index:1;background:#ffffff24;border:1.5px solid #ffffff55;padding:16px 20px;border-radius:18px;font-size:14px}
+.attention small{display:block;opacity:.85;margin-top:5px;font-size:12px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 55%,color-mix(in srgb,var(--c) 12%,#fff));border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-top:6px solid var(--c);border-radius:20px;padding:20px 22px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 28%,transparent)}
+.card:after{content:"";position:absolute;right:-28px;bottom:-28px;width:96px;height:96px;border-radius:50%;background:var(--c);opacity:.12}
+.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px}
+.blue{background:#dbeafe}.orange{background:#fef3c7}.purple{background:#ede9fe}.green{background:#dcfce7}
+.stat h3{font-size:34px;margin-top:12px;color:var(--c)}
+.stat p{font-size:14px;font-weight:700;margin-top:2px}
+.stat small{font-size:12px;color:var(--muted)}
+
+/* SECTION HEADINGS */
+.section{margin-bottom:24px}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.heading h2{font-size:18px}
+.heading p{font-size:12px;color:var(--muted);margin-top:3px}
+.link{font-size:12px;color:var(--blue);font-weight:700;background:#e8f0ff;border:1.5px solid #bfd3fb;padding:6px 12px;border-radius:20px;white-space:nowrap;transition:.2s}
+.link:hover{background:var(--blue);color:#fff}
+
+/* QUICK */
+.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quick{background:#fff;border:2px solid var(--line);border-left:6px solid var(--blue);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;min-height:84px;box-shadow:0 8px 22px #1d4ed810;transition:transform .2s,box-shadow .2s,border-color .2s}
+.quick:hover{transform:translateY(-3px);box-shadow:0 14px 30px #1d4ed824;border-color:#8fb0f5;border-left-color:var(--blue)}
+.quick .icon{flex:0 0 46px}
+.quick strong,.quick span{display:block}.quick strong{font-size:14px}.quick span{font-size:12px;color:var(--muted);margin-top:3px}
+.arrow{margin-left:auto;color:var(--blue);font-size:20px;transition:transform .2s}
+.quick:hover .arrow{transform:translateX(5px)}
+
+/* PANELS */
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:20px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.panel{background:#fff;border:2px solid var(--line);border-top:5px solid var(--blue);border-radius:22px;padding:22px;box-shadow:0 10px 28px #1d4ed814;transition:box-shadow .2s,border-color .2s}
+.panel:hover{border-color:#a9c3f7;box-shadow:0 14px 34px #1d4ed824}
+.panel>.heading{padding-bottom:12px;border-bottom:2px dashed #e1e9f8}
+
+/* TABLE */
+.table-scroll{overflow:auto;max-height:400px;border:1px solid #e1e9f8;border-radius:14px;scrollbar-width:thin;scrollbar-color:#93b4f5 #eef3fb}
+.table-scroll::-webkit-scrollbar{width:8px;height:8px}
+.table-scroll::-webkit-scrollbar-track{background:#eef3fb;border-radius:10px}
+.table-scroll::-webkit-scrollbar-thumb{background:#93b4f5;border-radius:10px}
+.table-scroll::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+.table-scroll thead th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 #e1e9f8}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:11px;color:#94a3b8;padding:11px 12px;border-bottom:1px solid #e1e9f8;background:#f6f9ff}
+td{font-size:13px;padding:12px;border-bottom:1px solid #edf1f6}
+td strong,td small{display:block}td small{font-size:11px;color:#94a3b8;margin-top:3px}
+tbody tr{transition:.15s}tbody tr:hover{background:#f6f9ff}
+.pill{display:inline-block;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:800;border:1.5px solid transparent}
+.pending{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.progress{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.resolved{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+.urgent{background:#7f1d1d;color:#fff}
+.high{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.medium{background:#fef3c7;color:#a16207;border-color:#fde68a}
+
+/* FILTERS */
+.table-tools{display:grid;grid-template-columns:minmax(200px,1fr) 150px 150px auto;gap:8px;margin:14px 0 8px}
+.search-box{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#f8fbff}
+.search-box:focus-within{background:#fff;border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb14}
+.search-box span{color:var(--muted);font-size:18px}
+.search-box input{width:100%;border:0;outline:0;background:transparent;font-size:13px;color:var(--ink)}
+.filter-select{min-height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#f8fbff;color:#475569;font-size:12px;cursor:pointer}
+.reset-filter{min-height:40px;padding:0 16px;border:1.5px solid #bfd3fb;border-radius:12px;background:#fff;color:var(--blue);font-size:12px;font-weight:800;cursor:pointer}
+.reset-filter:hover{background:var(--blue);color:#fff}
+.filter-result{margin:0 0 8px;color:#94a3b8;font-size:12px}.filter-result strong{color:var(--blue)}
+.admin-complaint-row.filtered{display:none}
+.no-filter-results{padding:30px 15px!important;text-align:center;color:var(--muted)}
+.no-filter-results div{font-size:24px;margin-bottom:6px}.no-filter-results strong,.no-filter-results small{display:block}
+
+/* ATTENTION */
+.attlist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.att{padding:14px;border-radius:14px;background:#f6f9ff;border:1.5px solid #e1e9f8;font-size:13px;border-left:5px solid #f59e0b;transition:.2s}
+.att:nth-child(2){border-left-color:#8b5cf6}.att:nth-child(3){border-left-color:#22c55e}
+.att:hover{background:#fff;box-shadow:0 6px 16px #1d4ed814}
+.att strong,.att small{display:block}.att small{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* CHARTS */
+.cbox{position:relative;height:280px;padding:10px;border:1px solid #e6edf9;border-radius:14px;background:#fbfdff;margin-top:14px}
+.chart{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:14px;flex-wrap:wrap}
+.donut-wrap{position:relative;width:200px;height:200px}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-center strong{font-size:30px}.donut-center span{font-size:11px;color:var(--muted)}
+.legend{min-width:170px}
+.legend div{display:grid;grid-template-columns:12px 1fr auto;gap:9px;align-items:center;font-size:13px;margin:8px 0;padding:10px 12px;border:1.5px solid #e1e9f8;border-radius:12px;background:#f6f9ff}
+.dot{width:10px;height:10px;border-radius:50%}
+.preview-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.preview-kpis>div{padding:12px 14px;background:#f6f9ff;border:1.5px solid #e1e9f8;border-radius:14px}
+.preview-kpis span{display:block;color:var(--muted);font-size:12px}
+.preview-kpis strong{display:block;font-size:24px;margin-top:4px}
+.kpi-green{color:#16a34a}.kpi-orange{color:#d97706}
+.monthly-empty{text-align:center;padding:26px;color:#94a3b8;font-size:13px}
+.monthly-panel{margin-bottom:20px}
+
+/* TECHNICIANS */
+.tech{display:flex;align-items:center;gap:11px;padding:12px;margin-top:10px;border:1.5px solid #e1e9f8;border-radius:14px;background:#f6f9ff;transition:.2s}
+.tech:hover{background:#fff;box-shadow:0 6px 16px #1d4ed814}
+.techava{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#6366f1);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.techinfo{flex:1;min-width:0}.techinfo strong,.techinfo small{display:block}
+.techinfo strong{font-size:13px}.techinfo small{font-size:11px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.available{font-size:11px;font-weight:700;background:#dcfce7;color:#15803d;border:1.5px solid #bbf7d0;padding:5px 10px;border-radius:15px;white-space:nowrap}
+
+/* SMART */
+.smart{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--navy2),#1e3a8a);color:#fff;border-radius:24px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 14px 30px #0b2a7a33;margin-bottom:20px}
+.smart:after{content:"";position:absolute;width:260px;height:260px;right:-100px;top:-150px;border:45px solid #60a5fa14;border-radius:50%}
+.smart small{font-size:11px;letter-spacing:1px;color:#93c5fd;font-weight:700}
+.smart h2{font-size:20px;margin:6px 0}
+.smart p{font-size:13px;color:#cbd5e1;max-width:620px;line-height:1.7}
+.badges{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.badges span{font-size:12px;padding:9px 14px;border:1.5px solid #ffffff40;border-radius:20px;background:#ffffff14;transition:.2s}
+.badges span:hover{background:#ffffff2b}
+
+/* LOGIN MONITOR */
+.user-monitor-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.user-monitor-heading h2{font-size:22px;margin:4px 0}
+.user-monitor-heading p{color:var(--muted);font-size:13px;margin-top:4px}
+.user-monitor-eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1px}
+.monitor-live-label{background:#ecfdf5;color:#047857;border:1.5px solid #a7f3d0;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}
+.monitor-live-dot{display:inline-block;height:8px;width:8px;background:#10b981;border-radius:50%;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.monitor-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:12px}
+.monitor-card{display:block;background:#fff;border:2px solid var(--line);border-top:5px solid var(--c);border-radius:22px;padding:22px;box-shadow:0 10px 28px #1d4ed814;transition:transform .2s,box-shadow .2s}
+.monitor-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1d4ed82a}
+.monitor-card>p{font-size:13px;color:var(--muted);margin-top:14px}
+.monitor-card>strong{display:block;font-size:34px;margin:4px 0 12px}
+.monitor-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;font-size:13px;font-weight:800}
+.student-icon{color:#1d4ed8;background:#dbeafe}.technician-icon{color:#7c3aed;background:#ede9fe}
+.monitor-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px;color:var(--muted)}
+.online-text{color:#059669}
+.monitor-open-link{display:inline-block;margin-top:16px;color:var(--blue);font-size:13px;font-weight:800}
+.monitor-footnote{color:#94a3b8;font-size:12px;margin:6px 0 18px}
+.footer{text-align:center;color:#94a3b8;font-size:12px;padding:18px}
+
+/* MOBILE */
+.mobile-menu{display:none;position:fixed;top:14px;left:14px;z-index:1002;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 10px 25px #0b2a7a55;cursor:pointer;font-size:20px}
+.sidebar-overlay{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.bottom,.quickgrid{grid-template-columns:1fr}}
+@media(max-width:900px){.table-tools{grid-template-columns:1fr 1fr}.search-box{grid-column:1/-1}}
+@media(max-width:750px){
+ .mobile-menu{display:grid;place-items:center}
+ .side{transform:translateX(-100%);transition:transform .25s ease}
+ .side.mobile-open{transform:translateX(0)}
+ .sidebar-overlay.show{display:block;position:fixed;inset:0;z-index:25;background:#0f172a6b;backdrop-filter:blur(2px)}
+ .main{margin-left:0;padding:70px 14px 20px}
+ .top{border-radius:24px}.welcome,.smart{flex-direction:column;align-items:flex-start}
+ .monitor-cards{grid-template-columns:1fr}.top h1{font-size:22px}
+}
+@media(max-width:560px){.stats,.table-tools,.preview-kpis{grid-template-columns:1fr}.profile{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== PROFESSIONAL POLISH (overrides) ===== */
+:root{--line:#e3eaf6;--shadow:0 1px 2px rgba(15,35,90,.04),0 8px 24px rgba(15,35,90,.06)}
+body{font-family:'Plus Jakarta Sans',Inter,"Segoe UI",Arial,sans-serif;background:#f1f5fb;line-height:1.5}
+.nav{border-radius:14px}
+.nav.active{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.top{border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.top h1{font-size:24px;letter-spacing:-.4px}
+.bell{border:1px solid var(--line)}
+.welcome{padding:34px 38px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px),linear-gradient(115deg,#081c55,#1d4ed8 62%,#0ea5e9)}
+.welcome h2{font-size:30px;letter-spacing:-.5px}
+.card{border:1px solid var(--line);border-top:1px solid var(--line);background:#fff;box-shadow:var(--shadow);padding:22px 24px 22px 26px}
+.card:before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.card:after{opacity:.07}
+.stat h3{font-size:36px;letter-spacing:-1px}
+.heading h2{letter-spacing:-.2px}
+.panel{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.panel:hover{border-color:#cdd9ee}
+.panel>.heading{border-bottom:1px solid #edf1f8}
+.quickgrid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.quick{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.quick:hover{border-color:#a9c3f7}
+.monitor-card{position:relative;overflow:hidden;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:var(--shadow)}
+.monitor-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.tech,.legend div,.preview-kpis>div{border:1px solid #e6edf9}
+
+/* feedback panel */
+.fb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.fb-tile{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:#f8faff;transition:background .2s,border-color .2s,box-shadow .2s}
+.fb-tile:hover{background:#fff;border-color:#a9c3f7;box-shadow:0 8px 20px rgba(29,78,216,.1)}
+.fb-tile .icon{flex:0 0 46px}
+.fb-tile strong{display:block;font-size:14px}
+.fb-tile span.sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.fb-badge{margin-left:auto;background:#fef3c7;color:#92400e;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+
+<body>
+<button class="mobile-menu" type="button" aria-label="Open admin menu" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<aside class="side" id="adminSidebar">
+  <div class="brand">
+    <div class="logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+    <div><h2>Smart Campus</h2><small>Admin Panel</small></div>
+  </div>
+  <nav>
+    <a class="nav active" th:href="@{/admin/dashboard}"><span>🏠</span><span>Dashboard</span></a>
+    <a class="nav" th:href="@{/admin/complaints}"><span>📋</span><span>Complaints</span><b class="count" th:text="${pendingCount}">0</b></a>
+    <a class="nav" th:href="@{/admin/technician-activity}"><span>👨‍🔧</span><span>Technician Activity</span></a>
+    <a class="nav" th:href="@{/admin/student-activity}"><span>👨‍🎓</span><span>Student Activity</span></a>
+    <a class="nav" th:href="@{/admin/analytics}"><span>📊</span><span>Analytics</span></a>
+    <a class="nav" th:href="@{/admin/feedback}"><span>💬</span><span>Feedback &amp; Reviews</span><b class="count" th:if="${pendingFeedbackCount != null and pendingFeedbackCount > 0}" th:text="${pendingFeedbackCount}">0</b></a>
+    <a class="nav" th:href="@{/admin/building-maintenance}"><span>🏢</span><span>Building Maintenance</span></a>
+    <a class="nav" th:href="@{/admin/announcements}"><span>📢</span><span>Announcements</span></a>
+   
+  </nav>
+  <div class="sidebottom">
+    <div class="admin">
+      <div class="adminava">A</div>
+      <div><strong>Administrator</strong><small>System Admin</small></div>
+    </div>
+    <form th:action="@{/logout}" method="post">
+      <button class="logout" type="submit">🚪 Logout</button>
+    </form>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="top">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Monitor complaints, campus services and daily operations.</p>
+  </div>
+  <div class="topright">
+    <button class="bell" type="button" title="Notifications" onclick="window.location.href='/admin/complaints'">🔔<span class="bell-dot"></span></button>
+    <div class="profile">
+      <div class="avatar">A</div>
+      <div><strong>Administrator</strong><small>System Admin</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="welcome">
+  <div>
+    <span id="greeting">Good afternoon 👋</span>
+    <h2>Welcome back, Administrator</h2>
+    <p>Here is today's overview of campus service activity.</p>
+  </div>
+  <div class="attention">
+    ⚠️ <strong><span th:text="${pendingCount}">0</span> complaints need attention</strong>
+    <small>Review pending and urgent requests.</small>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="card stat" style="--c:#2563eb"><div class="icon blue">📋</div><h3 th:text="${totalCount}">0</h3><p>Total Complaints</p><small>All submitted requests</small></div>
+  <div class="card stat" style="--c:#d97706"><div class="icon orange">⏳</div><h3 th:text="${pendingCount}">0</h3><p>Pending</p><small>Waiting for action</small></div>
+  <div class="card stat" style="--c:#7c3aed"><div class="icon purple">🔧</div><h3 th:text="${inProgressCount}">0</h3><p>In Progress</p><small>Currently being handled</small></div>
+  <div class="card stat" style="--c:#16a34a"><div class="icon green">✓</div><h3 th:text="${resolvedCount}">0</h3><p>Resolved</p><small>Successfully completed</small></div>
+</section>
+
+<section class="section">
+  <div class="heading"><div><h2>Quick Actions</h2><p>Frequently used administration tasks.</p></div></div>
+  <div class="quickgrid">
+    <a class="quick" th:href="@{/admin/complaints}">
+      <div class="icon blue">📋</div>
+      <div><strong>Manage Complaints</strong><span>Review, filter and assign complaints</span></div>
+      <b class="arrow">→</b>
+    </a>
+    <a class="quick" th:href="@{/admin/complaints}" style="border-left-color:#7c3aed">
+      <div class="icon purple">👨‍🔧</div>
+      <div><strong>Assign Technician</strong><span>Distribute pending service requests</span></div>
+      <b class="arrow">→</b>
+    </a>
+    <a class="quick" th:href="@{/admin/announcements}" style="border-left-color:#16a34a">
+      <div class="icon green">📢</div>
+      <div><strong>New Announcement</strong><span>Publish an update for students</span></div>
+      <b class="arrow">→</b>
+    </a>
+    <a class="quick" th:href="@{/admin/feedback}" style="border-left-color:#d97706">
+      <div class="icon orange">💬</div>
+      <div><strong>Feedback &amp; Reviews</strong><span>Approve, reject or delete student feedback</span></div>
+      <b class="arrow">→</b>
+    </a>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="panel">
+    <div class="heading">
+      <div><h2>Recent Complaints</h2><p>Latest service requests from students.</p></div>
+      <a class="link" th:href="@{/admin/complaints}">View all →</a>
+    </div>
+
+    <div class="table-tools">
+      <div class="search-box"><span>⌕</span><input id="adminComplaintSearch" type="search" placeholder="Search complaints, location or category..." autocomplete="off"></div>
+      <select id="adminStatusFilter" class="filter-select"><option value="ALL">All Status</option><option value="PENDING">Pending</option><option value="IN_PROGRESS">In Progress</option><option value="RESOLVED">Resolved</option></select>
+      <select id="adminPriorityFilter" class="filter-select"><option value="ALL">All Priority</option><option value="URGENT">Urgent</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option></select>
+      <button class="reset-filter" type="button" onclick="resetAdminFilters()">Reset</button>
+    </div>
+    <div class="filter-result">Showing <strong id="adminResultCount">0</strong> complaint(s)</div>
+
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Complaint</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr th:each="complaint : ${complaints}" class="admin-complaint-row" th:attr="data-title=${complaint.title},data-location=${complaint.location},data-category=${complaint.category},data-status=${complaint.status.name()},data-priority=${complaint.priority.name()}">
+          <td><strong th:text="${complaint.title}">Complaint Title</strong><small><span th:text="${complaint.location}">Location</span></small></td>
+          <td th:text="${complaint.category}">Electrical</td>
+          <td><span class="pill"
+                th:classappend="${complaint.priority.name() == 'URGENT'} ? ' urgent' : (${complaint.priority.name() == 'HIGH'} ? ' high' : (${complaint.priority.name() == 'MEDIUM'} ? ' medium' : ''))"
+                th:text="${complaint.priority}">MEDIUM</span></td>
+          <td><span class="pill"
+                th:classappend="${complaint.status.name() == 'PENDING'} ? ' pending' : (${complaint.status.name() == 'IN_PROGRESS'} ? ' progress' : (${complaint.status.name() == 'RESOLVED'} ? ' resolved' : ''))"
+                th:text="${complaint.status.name() == 'IN_PROGRESS' ? 'In Progress' : complaint.status}">Pending</span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(complaints)}"><td colspan="4" style="text-align:center;padding:25px;color:#94a3b8">No complaints found.</td></tr>
+        <tr id="adminNoFilterResults" style="display:none"><td colspan="4" class="no-filter-results"><div>🔎</div><strong>No matching complaints</strong><small>Try changing the search text or filters.</small></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="heading"><div><h2>Needs Attention</h2><p>Items that may require quick action.</p></div></div>
+    <div class="attlist">
+      <div class="att">🚨 <strong><span th:text="${pendingCount}">0</span> Pending Complaints</strong><small>Requires admin review</small></div>
+      <div class="att">⏱️ <strong>Complaint Response</strong><small>Check pending requests</small></div>
+      <div class="att">👨‍🔧 <strong>Technician Assignment</strong><small>Assign pending service requests</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel monthly-panel">
+  <div class="heading">
+    <div>
+      <h2>📈 Monthly Report Analytics</h2>
+      <p>Complaints and resolutions for <strong th:text="${selectedReportYear}">2026</strong> (latest 4 months).</p>
+    </div>
+    <a class="link" th:href="@{/admin/analytics(year=${selectedReportYear})}">View all analytics →</a>
+  </div>
+  <div class="preview-kpis">
+    <div><span>Total complaints</span><strong th:text="${selectedYearTotal}">0</strong></div>
+    <div><span>Resolved</span><strong class="kpi-green" th:text="${selectedYearResolved}">0</strong></div>
+    <div><span>Pending</span><strong class="kpi-orange" th:text="${selectedYearPending}">0</strong></div>
+  </div>
+  <div class="cbox" th:if="${selectedYearTotal > 0}"><canvas id="monthlyChart"></canvas></div>
+  <div class="monthly-empty" th:if="${selectedYearTotal == 0}">No complaints recorded for this year yet.</div>
+</section>
+
+<section class="bottom">
+  <div class="panel">
+    <div class="heading">
+      <div><h2>Complaint Overview</h2><p>Current distribution by status.</p></div>
+      <a class="link" th:href="@{/admin/complaints}">Manage →</a>
+    </div>
+    <div class="chart">
+      <div class="donut-wrap">
+        <canvas id="statusChart"></canvas>
+        <div class="donut-center"><strong th:text="${totalCount}">0</strong><span>Total</span></div>
+      </div>
+      <div class="legend">
+        <div><i class="dot" style="background:#f59e0b"></i><span>Pending</span><b th:text="${pendingCount}">0</b></div>
+        <div><i class="dot" style="background:#8b5cf6"></i><span>In Progress</span><b th:text="${inProgressCount}">0</b></div>
+        <div><i class="dot" style="background:#22c55e"></i><span>Resolved</span><b th:text="${resolvedCount}">0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="heading">
+      <div><h2>Technician Overview</h2><p>Current team availability.</p></div>
+      <a class="link" th:href="@{/admin/complaints}">Manage →</a>
+    </div>
+    <div class="tech" th:each="technician : ${technicians}">
+      <div class="techava" th:text="${#strings.toUpperCase(#strings.substring(technician.fullName, 0, 1))}">T</div>
+      <div class="techinfo">
+        <strong th:text="${technician.fullName}">Technician Name</strong>
+        <small>Technician • <span th:text="${technician.email}">technician@email.com</span></small>
+      </div>
+      <span class="available" th:if="${technicianActiveCounts[technician.id] == 0}">Available</span>
+      <span class="available" th:if="${technicianActiveCounts[technician.id] > 0}" style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe">
+        <span th:text="${technicianActiveCounts[technician.id]}">0</span> Active
+      </span>
+    </div>
+    <div th:if="${#lists.isEmpty(technicians)}" style="text-align:center;padding:18px;color:#94a3b8;font-size:13px">No technicians found.</div>
+  </div>
+</section>
+
+<section class="panel" style="margin-bottom:20px">
+  <div class="heading">
+    <div><h2>💬 Student Feedback &amp; Reviews</h2><p>Approve feedback for the Common Board, review ratings and remove unwanted reviews.</p></div>
+    <a class="link" th:href="@{/admin/feedback}">Open feedback →</a>
+  </div>
+  <div class="fb-grid">
+    <a class="fb-tile" th:href="@{/admin/feedback}">
+      <div class="icon orange">⏳</div>
+      <div><strong>Manage feedback</strong><span class="sub">Approve or reject new submissions</span></div>
+      <b class="fb-badge" th:if="${pendingFeedbackCount != null and pendingFeedbackCount > 0}"><span th:text="${pendingFeedbackCount}">0</span> pending</b>
+    </a>
+    <a class="fb-tile" th:href="@{/admin/feedback/reviews}">
+      <div class="icon green">⭐</div>
+      <div><strong>All reviews</strong><span class="sub">Search, filter and delete approved reviews</span></div>
+    </a>
+    <a class="fb-tile" th:href="@{/admin/feedback/analytics}">
+      <div class="icon blue">📊</div>
+      <div><strong>Feedback analytics</strong><span class="sub">Ratings and approval statistics</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="smart">
+  <div>
+    <small>SMART CAMPUS • FUTURE READY</small>
+    <h2>Smart Maintenance Insights</h2>
+    <p>Future modules can connect predictive maintenance, QR asset tracking, campus heatmaps and smart technician recommendations.</p>
+  </div>
+  <div class="badges">
+    <span>🤖 AI Assistant</span><span>🔮 Predictive Maintenance</span><span>🗺️ Campus Heatmap</span><span>📱 QR Assets</span>
+  </div>
+</section>
+
+<section class="user-monitor-section">
+  <div class="user-monitor-heading">
+    <div><span class="user-monitor-eyebrow">SYSTEM ACTIVITY</span><h2>Login Activity Monitor</h2><p>Open a dedicated page to view complete login history for each user role.</p></div>
+    <span class="monitor-live-label"><span class="monitor-live-dot"></span>Activity Monitor</span>
+  </div>
+  <div class="monitor-cards">
+    <a class="monitor-card" style="--c:#2563eb" th:href="@{/admin/student-activity}">
+      <span class="monitor-icon student-icon">ST</span><p>Student Login Activity</p>
+      <strong th:text="${registeredStudentCount}">0</strong>
+      <div class="monitor-meta"><span class="online-text">Online: <b th:text="${onlineStudentCount}">0</b></span><span>Offline: <b th:text="${offlineStudentCount}">0</b></span></div>
+      <div class="monitor-meta">Total logins: <b th:text="${studentTotalLogins}">0</b></div>
+      <span class="monitor-open-link">View Student Details →</span>
+    </a>
+    <a class="monitor-card" style="--c:#7c3aed" th:href="@{/admin/technician-activity}">
+      <span class="monitor-icon technician-icon">TC</span><p>Technician Login Activity</p>
+      <strong th:text="${registeredTechnicianCount}">0</strong>
+      <div class="monitor-meta"><span class="online-text">Online: <b th:text="${onlineTechnicianCount}">0</b></span><span>Offline: <b th:text="${offlineTechnicianCount}">0</b></span></div>
+      <div class="monitor-meta">Total logins: <b th:text="${technicianTotalLogins}">0</b></div>
+      <span class="monitor-open-link">View Technician Details →</span>
+    </a>
+  </div>
+  <p class="monitor-footnote">Online means activity was recorded within the last 2 minutes. Login history begins after this feature is installed.</p>
+</section>
+
+<footer class="footer">© 2026 Smart Campus. Admin Management System.</footer>
+</main>
+
+<script>
+(function(){const s=document.getElementById('adminComplaintSearch'),st=document.getElementById('adminStatusFilter'),p=document.getElementById('adminPriorityFilter'),rows=[...document.querySelectorAll('.admin-complaint-row')],count=document.getElementById('adminResultCount'),none=document.getElementById('adminNoFilterResults');function filter(){let q=(s?.value||'').toLowerCase().trim(),a=st?.value||'ALL',b=p?.value||'ALL',n=0;rows.forEach(r=>{let text=((r.dataset.title||'')+' '+(r.dataset.location||'')+' '+(r.dataset.category||'')).toLowerCase(),ok=(!q||text.includes(q))&&(a==='ALL'||r.dataset.status===a)&&(b==='ALL'||r.dataset.priority===b);r.classList.toggle('filtered',!ok);if(ok)n++});if(count)count.textContent=n;if(none)none.style.display=rows.length&&n===0?'table-row':'none'}window.resetAdminFilters=function(){if(s)s.value='';if(st)st.value='ALL';if(p)p.value='ALL';filter()};[s,st,p].forEach(e=>e&&e.addEventListener(e.tagName==='INPUT'?'input':'change',filter));filter();window.toggleSidebar=function(){let side=document.getElementById('adminSidebar'),ov=document.querySelector('.sidebar-overlay');side?.classList.toggle('mobile-open');ov?.classList.toggle('show',side?.classList.contains('mobile-open'))};document.querySelectorAll('.side .nav').forEach(x=>x.addEventListener('click',()=>{if(innerWidth<=750){document.getElementById('adminSidebar')?.classList.remove('mobile-open');document.querySelector('.sidebar-overlay')?.classList.remove('show')}}))})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script th:inline="javascript">
+/*<![CDATA[*/
+const monthly = /*[[${monthlyReports}]]*/ [];
+const counts = {
+  pending:    /*[[${pendingCount}]]*/ 0,
+  inProgress: /*[[${inProgressCount}]]*/ 0,
+  resolved:   /*[[${resolvedCount}]]*/ 0
+};
+/*]]>*/
+if (window.Chart) {
+  Chart.defaults.font.family = 'Inter,"Segoe UI",Arial,sans-serif';
+  Chart.defaults.color = '#64748b';
+  const base = {responsive:true,maintainAspectRatio:false};
+  const mc = document.getElementById('monthlyChart');
+  if (mc) {
+    let last = -1;
+    monthly.forEach((m,i)=>{ if (m.total > 0) last = i; });
+    const end = last < 0 ? Math.min(4, monthly.length) : last + 1;
+    const recent = monthly.slice(Math.max(0, end - 4), end);
+    const line = (label,key,color) => ({label:label,data:recent.map(m=>m[key]),borderColor:color,backgroundColor:color+'26',fill:true,tension:.4,borderWidth:3,pointRadius:6,pointHoverRadius:8,pointBackgroundColor:'#fff',pointBorderColor:color,pointBorderWidth:3});
+    new Chart(mc,{type:'line',
+      data:{labels:recent.map(m=>m.monthLabel),datasets:[line('Total','total','#3b82f6'),line('Resolved','resolved','#22c55e'),line('Pending','pending','#f59e0b')]},
+      options:Object.assign({interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{usePointStyle:true}}},scales:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:'#edf1f7'}},x:{grid:{display:false}}}},base)});
+  }
+  const sc = document.getElementById('statusChart');
+  if (sc) new Chart(sc,{type:'doughnut',
+    data:{labels:['Pending','In Progress','Resolved'],datasets:[{data:[counts.pending,counts.inProgress,counts.resolved],backgroundColor:['#f59e0b','#8b5cf6','#22c55e'],borderWidth:3,borderColor:'#fff'}]},
+    options:Object.assign({cutout:'70%',plugins:{legend:{display:false}}},base)});
+}
+</script>
+
+<script th:inline="javascript">
+(function () {
+  const heartbeatUrl = /*[[@{/activity/heartbeat}]]*/ '/activity/heartbeat';
+  function sendHeartbeat() {
+    if (document.visibilityState !== 'visible') return;
+    fetch(heartbeatUrl, { method: 'GET', credentials: 'same-origin', cache: 'no-store' }).catch(function () {});
+  }
+  sendHeartbeat();
+  setInterval(sendHeartbeat, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') sendHeartbeat();
+  });
+})();
+</script>
+<script>
+(function(){var h=new Date().getHours(),g=h<12?'Good morning':(h<17?'Good afternoon':'Good evening'),e=document.getElementById('greeting');if(e)e.textContent=g+' 👋';})();
+</script>
+</body>
+</html>

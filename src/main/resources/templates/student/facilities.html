@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Facilities | Smart Campus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--navy:#0b2260;--blue:#2563eb;--sky:#159be8;--bg:#f3f6fd;--text:#14203b;--muted:#5d6b85;--border:#e1e8f5;--white:#fff;--soft:#eef4ff;--r:20px;--shadow:0 18px 45px -18px rgba(30,64,175,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 380px at 8% -5%,#dbe8ff,transparent 70%),radial-gradient(520px 340px at 100% 25%,#e3f3ff,transparent 70%)}
+
+/* navbar (same as homepage) */
+.navbar{position:fixed;top:14px;left:6%;right:6%;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 26px;border-radius:60px;background:#0d2f7a;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(10,30,90,.35);transition:.3s}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;flex:0 0 auto}
+.logo>i{font-size:30px}
+.logo span{display:flex;flex-direction:column;line-height:1;font-size:20px;font-weight:600}
+.logo b{font-size:22px;letter-spacing:.5px}
+.logo small{font-size:8px;letter-spacing:1px;font-weight:500;margin-top:3px;text-transform:uppercase}
+.navbar nav{display:flex;gap:6px}
+.navbar nav a{color:#fff;font-weight:500;font-size:15px;padding:9px 18px;border-radius:30px;white-space:nowrap;transition:.2s}
+.navbar nav a:hover{background:rgba(255,255,255,.22)}
+.navbar nav a.on{background:#fff;color:#0d2f7a;font-weight:600}
+.btn-nav{display:inline-flex;align-items:center;gap:8px;background:#1a56db;color:#fff;padding:12px 24px;border-radius:14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px rgba(10,30,90,.35);transition:.2s}
+.btn-nav:hover{background:#2f6df0;transform:translateY(-2px)}
+
+main{max-width:1180px;margin:auto;padding:112px 20px 60px}
+.breadcrumb{color:var(--muted);font-size:13px;margin:6px 4px 18px}.breadcrumb a{color:var(--blue);font-weight:600}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:54px 46px 46px;color:#fff;background:linear-gradient(125deg,#0b2260,#1d4ed8 60%,#159be8);box-shadow:var(--shadow)}
+.blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.35;animation:float 9s ease-in-out infinite}
+.b1{width:260px;height:260px;right:-60px;top:-80px;background:#60a5fa}.b2{width:180px;height:180px;right:22%;bottom:-90px;background:#22d3ee;animation-delay:-4s}
+@keyframes float{50%{transform:translate(-18px,16px) scale(1.07)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase;background:#ffffff1f;border:1px solid #ffffff33;padding:6px 12px;border-radius:999px;position:relative}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade80aa;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #4ade8000}}
+.hero h1{position:relative;font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:16px 0 12px;letter-spacing:-1px;max-width:700px}
+.hero h1 span{background:linear-gradient(90deg,#a5f3fc,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;max-width:640px;color:#dbe7ff;margin:0}
+.search{position:relative;display:flex;align-items:center;max-width:720px;gap:6px;background:#fff;padding:7px;border-radius:16px;margin-top:26px;box-shadow:0 16px 40px -14px #0008}
+.search .ico{padding:0 8px 0 12px;font-size:18px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px 4px;color:var(--text)}
+.kbd{font-size:11px;font-weight:800;color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:7px;padding:2px 8px;background:#f8fafc}
+.search button{border:0;border-radius:11px;padding:12px 22px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;cursor:pointer}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center;font-size:12px;color:#c7d8ff}
+.chips button{background:#ffffff1a;border:1px solid #ffffff3a;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;transition:.2s}
+.chips button:hover{background:#fff;color:var(--navy)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-26px 22px 0;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 12px 30px -16px #1e40af55;transition:.25s}
+.stat:hover{transform:translateY(-4px)}
+.stat .si{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--soft)}
+.stat b{display:block;font-size:24px;line-height:1;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.stat:nth-child(2) .si{background:#ecfdf5}.stat:nth-child(3) .si{background:#fff7ed}.stat:nth-child(4) .si{background:#faf5ff}
+
+.section{margin-top:46px}
+.label{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.section-head h2{margin:2px 0 4px;font-size:clamp(22px,3vw,30px);letter-spacing:-.6px}.section-head p{margin:0;color:var(--muted)}
+
+/* filters */
+.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{border:1px solid var(--border);background:#fff;padding:9px 15px;border-radius:999px;color:#475569;cursor:pointer;font-size:13px;font-weight:700;display:flex;gap:7px;align-items:center;transition:.2s}
+.filter em{font-style:normal;background:var(--soft);color:var(--blue);border-radius:99px;padding:0 8px;font-size:11px}
+.filter:hover{border-color:#93c5fd}
+.filter.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 8px 18px -8px var(--navy)}
+.filter.active em{background:#ffffff26;color:#fff}
+.view{display:flex;background:#fff;border:1px solid var(--border);border-radius:999px;padding:3px}
+.view button{border:0;background:none;border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:700;font-size:12px;color:var(--muted)}
+.view button.on{background:var(--soft);color:var(--blue)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid.list{grid-template-columns:1fr}
+.card{position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden;cursor:pointer;text-align:left}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--c1,#2563eb),var(--c2,#22d3ee));transform:scaleX(0);transform-origin:left;transition:.35s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd2fb}.card:hover:before{transform:scaleX(1)}
+.card[data-category=amenities]{--c1:#10b981;--c2:#34d399}.card[data-category=technology]{--c1:#8b5cf6;--c2:#c084fc}.card[data-category=support]{--c1:#f59e0b;--c2:#fb7185}
+.card-icon{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:27px;margin-bottom:16px;transition:.3s}
+.card:hover .card-icon{transform:rotate(-8deg) scale(1.1)}
+.card[data-category=amenities] .card-icon{background:#ecfdf5}.card[data-category=technology] .card-icon{background:#f5f3ff}.card[data-category=support] .card-icon{background:#fff7ed}
+.card h3{font-size:17px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-size:11px;font-weight:700;background:#f4f7fc;color:#51607d;border-radius:7px;padding:3px 9px}
+.card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.category{background:var(--soft);color:#1d4ed8;border-radius:7px;padding:4px 9px;font-size:10.5px;font-weight:800;letter-spacing:.6px}
+.card[data-category=amenities] .category{background:#d1fae5;color:#047857}.card[data-category=technology] .category{background:#ede9fe;color:#6d28d9}.card[data-category=support] .category{background:#ffedd5;color:#c2410c}
+.more{font-size:13px;font-weight:800;color:var(--blue);transition:.2s}.card:hover .more{letter-spacing:.3px}
+.grid.list .card{flex-direction:row;align-items:center;gap:18px;padding:16px 22px}
+.grid.list .card-icon{margin:0;flex-shrink:0}.grid.list .card p,.grid.list .tags{display:none}.grid.list .card-foot{margin:0 0 0 auto;gap:16px}.grid.list .card h3{margin:0}
+.empty{display:none;text-align:center;background:#fff;border:2px dashed var(--border);padding:40px 20px;border-radius:var(--r);color:var(--muted)}
+.empty b{display:block;font-size:34px}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:26px;width:min(560px,92vw);box-shadow:0 40px 90px -20px #0b226088;overflow:hidden}
+dialog::backdrop{background:rgba(11,34,96,.5);backdrop-filter:blur(5px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}}
+.d-head{padding:26px 28px 20px;background:linear-gradient(125deg,#0b2260,#2563eb);color:#fff;position:relative}
+.d-head .big{font-size:38px}.d-head h3{margin:6px 0 2px;font-size:22px}.d-head small{color:#bfdbfe;font-weight:700;letter-spacing:1px}
+.d-close{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:18px;cursor:pointer}
+.d-close:hover{background:#ffffff40}
+.d-body{padding:22px 28px 26px;max-height:58vh;overflow:auto}
+.d-body h4{margin:16px 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}.d-body h4:first-child{margin-top:0}
+.d-body p{margin:0;color:var(--muted);font-size:14px}.d-body ul{margin:0;padding:0;list-style:none}
+.d-body li{padding:7px 0 7px 28px;position:relative;font-size:13.5px;color:#34415c;border-bottom:1px dashed var(--border)}
+.d-body li:before{content:"✓";position:absolute;left:0;top:7px;width:19px;height:19px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:11px;display:grid;place-items:center;font-weight:900}
+.d-foot{display:flex;gap:10px;padding:0 28px 26px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:12px;font-weight:800;font-size:13px;border:0;cursor:pointer;transition:.2s}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{box-shadow:0 10px 20px -8px #2563eb}.btn.g{background:var(--soft);color:var(--blue)}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:250px 1fr;gap:18px}
+.tab-list{display:grid;gap:8px;align-content:start}
+.tab{display:flex;gap:11px;align-items:center;text-align:left;border:1px solid var(--border);background:#fff;border-radius:16px;padding:13px 15px;cursor:pointer;font-weight:800;font-size:13.5px;color:#41506e;transition:.2s}
+.tab span{font-size:20px}.tab:hover{border-color:#93c5fd}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateX(4px)}
+.tab-panel{display:none;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px;animation:fade .35s}
+.tab-panel.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.tab-panel h3{margin:0 0 8px;font-size:21px}.tab-panel>p{color:var(--muted);margin:0 0 16px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tip{background:#f7faff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13px;color:#3b4a66}.tip b{display:block;color:var(--navy);margin-bottom:2px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;position:relative}
+.steps:before{content:"";position:absolute;left:12%;right:12%;top:30px;height:3px;background:repeating-linear-gradient(90deg,#bcd2fb 0 8px,transparent 8px 16px)}
+.step{position:relative;text-align:center;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:56px 18px 22px;transition:.25s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-1px;left:50%;transform:translate(-50%,-30%);width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#159be8);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;border:5px solid var(--bg)}
+.step h4{margin:0 0 6px}.step p{margin:0;font-size:13px;color:var(--muted)}
+
+/* do/dont */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.box h3{margin:0 0 10px}.box ul{margin:0;padding:0;list-style:none}.box li{padding:7px 0 7px 30px;position:relative;font-size:13.5px;color:#3b4a66}
+.box.do{border-top:4px solid #22c55e}.box.dont{border-top:4px solid #ef4444}
+.do li:before,.dont li:before{position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
+.do li:before{content:"✓";background:#dcfce7;color:#15803d}.dont li:before{content:"✕";background:#fee2e2;color:#b91c1c}
+
+.notice{display:flex;gap:14px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:16px;padding:18px 20px;margin-top:22px;font-size:13.5px}
+.notice .i{font-size:24px}
+
+.cta{position:relative;overflow:hidden;margin-top:46px;border-radius:28px;padding:38px 40px;color:#fff;background:linear-gradient(125deg,#0b2260,#2563eb);display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.cta:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ffffff14;right:-50px;top:-90px}
+.cta h2{margin:0 0 5px;font-size:26px;position:relative}.cta p{margin:0;color:#dbeafe;position:relative}
+.cta a{position:relative;background:#fff;color:var(--navy);padding:14px 22px;border-radius:14px;font-weight:800;font-size:14px;transition:.2s}.cta a:hover{transform:translateY(-2px) scale(1.03)}
+footer{border-top:1px solid var(--border);margin-top:46px;padding-top:24px;text-align:center;color:var(--muted);font-size:12.5px}footer p{margin:3px 0}
+.top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 10px 24px -8px #0b2260;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s}
+.top.show{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+mark{background:#fde68a;border-radius:3px;padding:0 2px}
+
+/* ===== UX refresh ===== */
+.section-head h2:after{content:"";display:block;width:54px;height:4px;border-radius:9px;margin-top:9px;background:linear-gradient(90deg,var(--blue),#22d3ee)}
+.card,.stat,.step,.box,.tab-panel{border-width:1.5px}
+.card[data-category=academic] .card-icon{background:linear-gradient(135deg,#e0ecff,#c7dbff)}
+.card[data-category=amenities] .card-icon{background:linear-gradient(135deg,#e1f7ef,#bdeed8)}
+.card[data-category=technology] .card-icon{background:linear-gradient(135deg,#f1e8ff,#decbff)}
+.card[data-category=support] .card-icon{background:linear-gradient(135deg,#fff1de,#ffdcae)}
+.card:before{transform:scaleX(1);height:3px;opacity:.55}.card:hover:before{opacity:1;height:4px}
+.stat{border-top:4px solid #3b82f6}.stat:nth-child(2){border-top-color:#10b981}.stat:nth-child(3){border-top-color:#f97316}.stat:nth-child(4){border-top-color:#8b5cf6}
+.clear{display:none;border:0;background:#eef2fb;color:var(--muted);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:12px}
+.clear.show{display:block}
+.search-meta{position:relative;margin-top:10px;font-size:12.5px;color:#dbe7ff;min-height:18px}
+.tab-panel,.box{box-shadow:0 12px 30px -20px rgba(30,64,175,.35)}
+
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr);margin:-20px 10px 0}.steps{grid-template-columns:repeat(2,1fr);row-gap:44px}.steps:before{display:none}.tabs{grid-template-columns:1fr}.tab-list{grid-template-columns:repeat(2,1fr)}.tab.on{transform:none}}
+@media(max-width:1100px){.navbar{left:3%;right:3%;padding:10px 16px}.logo small{display:none}.navbar nav a{padding:8px 12px;font-size:14px}}
+@media(max-width:850px){.navbar{flex-wrap:wrap;border-radius:26px;row-gap:8px}.navbar nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.navbar nav::-webkit-scrollbar{display:none}main{padding-top:140px}}
+@media(max-width:620px){.grid,.two,.tips{grid-template-columns:1fr}.hero{padding:34px 22px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:12px}.kbd{display:none}.search button{padding:12px 14px}.cta{padding:28px 22px}.grid.list .card{flex-wrap:wrap}.steps{grid-template-columns:1fr}.toolbar{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Smart Campus logo — matched to the Maintenance page */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    flex: 0 0 auto;
+}
+.brand-logo {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, .30);
+}
+.brand-logo i {
+    font-size: 28px;
+    line-height: 1;
+}
+.brand-copy {
+    display: block;
+    line-height: 1;
+    color: #fff;
+}
+.brand-copy small {
+    display: block;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+.brand-copy strong {
+    display: block;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1;
+}
+.brand-copy > span {
+    display: block;
+    color: #c7d6f5;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    opacity: .95;
+}
+
+</style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <a class="brand" th:href="@{/student/dashboard}" aria-label="Smart Campus home">
+    <span class="brand-logo">
+        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+    </span>
+    <span class="brand-copy">
+        <small>Smart</small>
+        <strong>CAMPUS</strong>
+        <span>Service &amp; Maintenance</span>
+    </span>
+</a>
+  <nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/student/dashboard}">Dashboard</a>
+    <a th:href="@{/student/complaints}">My Requests</a>
+    <a class="on" th:href="@{/student/facilities}">Facilities</a>
+    <a th:href="@{/student/notifications}">Notifications</a>
+    <a th:href="@{/student/help-support}">Help</a>
+  </nav>
+  <a class="btn-nav" th:href="@{/student/complaint/new}"><i class="fa-solid fa-plus"></i> New Request</a>
+</header>
+
+<main>
+  <div class="breadcrumb"><a th:href="@{/student/dashboard}">Dashboard</a> &nbsp;/&nbsp; Campus Services &nbsp;/&nbsp; <b>Facilities</b></div>
+
+  <section class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <span class="eyebrow"><i></i> Campus information directory</span>
+    <h1>Everything on campus, <span>one search away.</span></h1>
+    <p>Discover academic resources, student amenities, technology services and support — with practical tips and a quick way to report problems.</p>
+    <form class="search" id="facilitySearch" autocomplete="off">
+      <span class="ico">🔍</span>
+      <input id="searchInput" type="search" placeholder="Search library, Wi-Fi, labs, parking..." aria-label="Search campus facilities">
+      <button type="button" class="clear" id="clearSearch" aria-label="Clear search">✕</button><span class="kbd">/</span>
+      <button type="submit">Search</button>
+    </form>
+    <div class="chips"><span>Popular:</span>
+      <button type="button" data-q="library">📚 Library</button>
+      <button type="button" data-q="wi-fi">📶 Wi-Fi</button>
+      <button type="button" data-q="lab">💻 Labs</button>
+      <button type="button" data-q="maintenance">🛠️ Maintenance</button>
+      <button type="button" data-q="safety">🛡️ Safety</button>
+    </div>
+    <div class="search-meta" id="searchMeta" aria-live="polite"></div>
+  </section>
+
+  <section class="stats reveal">
+    <article class="stat"><div class="si">🏫</div><div><b data-count="total">0</b><span>Facilities &amp; services</span></div></article>
+    <article class="stat"><div class="si">📚</div><div><b data-count="academic">0</b><span>Academic spaces</span></div></article>
+    <article class="stat"><div class="si">🖥️</div><div><b data-count="technology">0</b><span>Tech services</span></div></article>
+    <article class="stat"><div class="si">🛟</div><div><b data-count="support">0</b><span>Support services</span></div></article>
+  </section>
+
+  <section class="section" id="directory">
+    <div class="section-head reveal">
+      <div><div class="label">Explore directory</div><h2>Campus Facilities &amp; Services</h2><p>Tap any card for details, tips and how to report an issue.</p></div>
+    </div>
+
+    <div class="toolbar reveal">
+      <div class="filters" role="tablist" aria-label="Facility category filters">
+        <button class="filter active" data-category="all">All <em>0</em></button>
+        <button class="filter" data-category="academic">📚 Academic <em>0</em></button>
+        <button class="filter" data-category="amenities">🍽️ Amenities <em>0</em></button>
+        <button class="filter" data-category="technology">📶 Technology <em>0</em></button>
+        <button class="filter" data-category="support">🛟 Support <em>0</em></button>
+      </div>
+      <div class="view" aria-label="Layout"><button class="on" data-view="grid">▦ Grid</button><button data-view="list">☰ List</button></div>
+    </div>
+
+    <div class="grid" id="facilityGrid">
+      <button class="card reveal" data-id="library" data-category="academic"><div class="card-icon">📚</div><h3>Library &amp; Reading Areas</h3><p>Library resources, reading spaces, reference materials and study support.</p><div class="tags"><span>Study</span><span>Books</span><span>Quiet zone</span></div><div class="card-foot"><span class="category">ACADEMIC</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="labs" data-category="academic"><div class="card-icon">💻</div><h3>Computer Laboratories</h3><p>Computer labs, practical sessions, lab equipment and reporting technical problems.</p><div class="tags"><span>Practicals</span><span>Software</span><span>Equipment</span></div><div class="card-foot"><span class="category">ACADEMIC</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="classrooms" data-category="academic"><div class="card-icon">🧑‍🏫</div><h3>Classrooms &amp; Seminar Halls</h3><p>Learning spaces, classroom equipment and reporting room-related issues.</p><div class="tags"><span>Projector</span><span>Seating</span><span>Seminars</span></div><div class="card-foot"><span class="category">ACADEMIC</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="cafeteria" data-category="amenities"><div class="card-icon">🍽️</div><h3>Cafeteria &amp; Dining</h3><p>Campus dining, refreshment facilities and guidance for reporting cleanliness concerns.</p><div class="tags"><span>Food</span><span>Hygiene</span><span>Seating</span></div><div class="card-foot"><span class="category">AMENITIES</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="parking" data-category="amenities"><div class="card-icon">🚗</div><h3>Parking &amp; Transport</h3><p>Campus parking arrangements and where to direct transport-related queries.</p><div class="tags"><span>Vehicles</span><span>Access</span><span>Transport</span></div><div class="card-foot"><span class="category">AMENITIES</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="water" data-category="amenities"><div class="card-icon">🚰</div><h3>Water &amp; Washrooms</h3><p>Locating campus amenities and reporting cleanliness or maintenance issues.</p><div class="tags"><span>Drinking water</span><span>Cleanliness</span><span>Plumbing</span></div><div class="card-foot"><span class="category">AMENITIES</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="wifi" data-category="technology"><div class="card-icon">📶</div><h3>Campus Wi-Fi &amp; Internet</h3><p>Basic connectivity troubleshooting and guidance for reporting network access problems.</p><div class="tags"><span>Network</span><span>Login</span><span>Speed</span></div><div class="card-foot"><span class="category">TECHNOLOGY</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="it" data-category="technology"><div class="card-icon">🖥️</div><h3>IT &amp; Technical Equipment</h3><p>Reporting problems with computers, projectors, displays and other equipment.</p><div class="tags"><span>Computers</span><span>Projectors</span><span>Displays</span></div><div class="card-foot"><span class="category">TECHNOLOGY</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="maintenance" data-category="support"><div class="card-icon">🛠️</div><h3>Maintenance Services</h3><p>Report electrical, plumbing, furniture, cleaning or other facility-related problems.</p><div class="tags"><span>Electrical</span><span>Plumbing</span><span>Furniture</span></div><div class="card-foot"><span class="category">SUPPORT</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="access" data-category="support"><div class="card-icon">♿</div><h3>Accessibility &amp; Assistance</h3><p>Guidance about requesting assistance with access to campus spaces and services.</p><div class="tags"><span>Routes</span><span>Entrances</span><span>Assistance</span></div><div class="card-foot"><span class="category">SUPPORT</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="safety" data-category="support"><div class="card-icon">🛡️</div><h3>Safety &amp; Security</h3><p>Follow campus safety procedures and contact the appropriate campus team for safety concerns.</p><div class="tags"><span>Security</span><span>Procedures</span><span>Awareness</span></div><div class="card-foot"><span class="category">SUPPORT</span><span class="more">Details →</span></div></button>
+      <button class="card reveal" data-id="info" data-category="support"><div class="card-icon">📢</div><h3>Student Information</h3><p>Campus announcements, service updates and other student information on your dashboard.</p><div class="tags"><span>Notices</span><span>Updates</span><span>Dashboard</span></div><div class="card-foot"><span class="category">SUPPORT</span><span class="more">Details →</span></div></button>
+    </div>
+
+    <div class="empty" id="noResults"><b>🔎</b>No matching facilities found.<br>Try another search or category.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal"><div><div class="label">Quick guide</div><h2>Report a Facility Issue in 4 Steps</h2><p>Faster reports get faster attention.</p></div></div>
+    <div class="steps">
+      <article class="step reveal"><h4>Spot it</h4><p>Note what is wrong — broken, dirty, unsafe or not working.</p></article>
+      <article class="step reveal"><h4>Locate it</h4><p>Mention the building, floor and room or area where it is.</p></article>
+      <article class="step reveal"><h4>Submit it</h4><p>Open the request form, pick a category and priority, add details.</p></article>
+      <article class="step reveal"><h4>Track it</h4><p>Follow the status from My Requests and check notifications.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal"><div><div class="label">Useful information</div><h2>Before Using Campus Services</h2><p>Helpful guidance for accessing facilities responsibly.</p></div></div>
+    <div class="tabs reveal">
+      <div class="tab-list" role="tablist">
+        <button class="tab on" data-tab="t1"><span>📌</span>Locations &amp; Hours</button>
+        <button class="tab" data-tab="t2"><span>🧹</span>Safe &amp; Clean Use</button>
+        <button class="tab" data-tab="t3"><span>📶</span>Connectivity Help</button>
+        <button class="tab" data-tab="t4"><span>♿</span>Inclusive Access</button>
+      </div>
+      <div>
+        <div class="tab-panel on" id="t1"><h3>📌 Locations &amp; Opening Hours</h3><p>Facility locations, operating hours, access rules and availability can vary by campus and academic schedule. Check official notices or contact the department before visiting.</p>
+          <div class="tips"><div class="tip"><b>Confirm first</b>Check opening hours before travelling, especially during exams or holidays.</div><div class="tip"><b>Follow access rules</b>Some spaces need ID cards, bookings or staff permission.</div><div class="tip"><b>Watch notices</b>Temporary closures are announced on your dashboard.</div><div class="tip"><b>Respect staff</b>Follow guidance from facility staff and signage.</div></div></div>
+        <div class="tab-panel" id="t2"><h3>🧹 Keep Campus Facilities Safe</h3><p>A clean, accessible and comfortable campus is a shared responsibility of students, faculty and staff.</p>
+          <div class="tips"><div class="tip"><b>Use responsibly</b>Handle equipment and shared spaces with care.</div><div class="tip"><b>Report early</b>Damage or unsafe conditions get fixed faster when reported promptly.</div><div class="tip"><b>Leave it clean</b>Dispose of waste properly and tidy shared areas.</div><div class="tip"><b>Stay alert</b>Avoid blocking exits, corridors and accessible paths.</div></div></div>
+        <div class="tab-panel" id="t3"><h3>📶 Connectivity Troubleshooting</h3><p>If campus internet or a technical facility is not working, first check your device and connection.</p>
+          <div class="tips"><div class="tip"><b>1 · Check settings</b>Confirm Wi-Fi is on and you chose the right network.</div><div class="tip"><b>2 · Reconnect</b>Forget the network, reconnect and try again.</div><div class="tip"><b>3 · Restart</b>Restart your device or browser to clear temporary issues.</div><div class="tip"><b>4 · Report</b>If it persists, report it with the exact location and time.</div></div></div>
+        <div class="tab-panel" id="t4"><h3>♿ Accessibility &amp; Inclusive Use</h3><p>If you need assistance accessing a campus service, contact the designated campus team to ask about available arrangements.</p>
+          <div class="tips"><div class="tip"><b>Ask early</b>Enquire about accessible routes and entrances before you visit.</div><div class="tip"><b>Report obstacles</b>Tell us about anything that prevents safe access.</div><div class="tip"><b>Respect spaces</b>Keep accessible seats, ramps and lifts available for those who need them.</div><div class="tip"><b>Be inclusive</b>Offer help politely and respect people's choices.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal"><div><div class="label">Campus etiquette</div><h2>Be a Great Campus Citizen</h2></div></div>
+    <div class="two">
+      <article class="box do reveal"><h3>👍 Please do</h3><ul><li>Carry your ID card where required.</li><li>Keep noise low in study areas.</li><li>Switch off lights, fans and equipment after use.</li><li>Report broken or unsafe items promptly.</li></ul></article>
+      <article class="box dont reveal"><h3>🚫 Please avoid</h3><ul><li>Blocking exits, stairways or accessible routes.</li><li>Tampering with lab or IT equipment.</li><li>Wasting water or electricity.</li><li>Sharing login details or access cards.</li></ul></article>
+    </div>
+    <div class="notice reveal"><span class="i">ℹ️</span><div><strong>Campus-specific information:</strong> The descriptions above are general guidance. Verified room numbers, building locations, contact details, opening hours and availability should be added by the institution. Do not rely on this page for unverified emergency contacts.</div></div>
+  </section>
+
+  <section class="cta reveal">
+    <div><h2>Something on campus needs attention?</h2><p>Submit a maintenance or service request through the student portal.</p></div>
+    <a th:href="@{/student/complaint/new}">Report an Issue →</a>
+  </section>
+
+  <footer><strong>Smart Campus Service Management</strong><p>Campus Facilities &amp; Information Directory</p><p>© 2026 Smart Campus. All rights reserved.</p></footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="d-head"><button class="d-close" id="dClose" aria-label="Close">✕</button><div class="big" id="dIcon"></div><h3 id="dTitle"></h3><small id="dCat"></small></div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot"><a class="btn p" th:href="@{/student/complaint/new}">Report an issue</a><a class="btn g" th:href="@{/student/dashboard}">Go to Dashboard</a></div>
+</dialog>
+<button class="top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const input=$("#searchInput"),cards=$$(".card[data-category]"),filters=$$(".filter"),noRes=$("#noResults"),grid=$("#facilityGrid");
+let cat="all";
+
+/* counts */
+const count=c=>c==="all"?cards.length:cards.filter(x=>x.dataset.category===c).length;
+filters.forEach(f=>f.querySelector("em").textContent=count(f.dataset.category));
+$$("[data-count]").forEach(el=>{const t=el.dataset.count==="total"?cards.length:count(el.dataset.count);let n=0;const step=()=>{n++;el.textContent=n;if(n<t)setTimeout(step,70)};step()});
+
+/* filter + search */
+function apply(){
+  const q=input.value.trim().toLowerCase();let v=0;
+  cards.forEach(c=>{const ok=(cat==="all"||c.dataset.category===cat)&&c.innerText.toLowerCase().includes(q);c.style.display=ok?"":"none";if(ok)v++});
+  noRes.style.display=v?"none":"block";
+  $("#clearSearch").classList.toggle("show",!!q);
+  $("#searchMeta").textContent=(q||cat!=="all")?(v?v+" of "+cards.length+" facilities shown":"No facilities match your search"):"";
+}
+$("#clearSearch").addEventListener("click",()=>{input.value="";apply();input.focus()});
+const nb=$("#navbar");addEventListener("scroll",()=>nb.style.boxShadow=scrollY>40?"0 14px 34px rgba(10,30,90,.45)":"0 10px 30px rgba(10,30,90,.35)");
+filters.forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.category;filters.forEach(i=>i.classList.toggle("active",i===b));apply()}));
+input.addEventListener("input",apply);
+$("#facilitySearch").addEventListener("submit",e=>{e.preventDefault();apply();$("#directory").scrollIntoView({behavior:"smooth"})});
+$$(".chips button").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.q;cat="all";filters.forEach((i,k)=>i.classList.toggle("active",k===0));apply();$("#directory").scrollIntoView({behavior:"smooth"})}));
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==input){e.preventDefault();input.focus()}});
+
+/* view toggle */
+$$(".view button").forEach(b=>b.addEventListener("click",()=>{$$(".view button").forEach(i=>i.classList.toggle("on",i===b));grid.classList.toggle("list",b.dataset.view==="list")}));
+
+/* details dialog */
+const D={
+library:{a:"A calm space for reading, research and group study, with reference material to support your coursework.",t:["Look for quiet and discussion zones before settling in","Carry your ID card for entry and borrowing","Ask library staff for help finding reference material","Return or renew borrowed items before the due date"]},
+labs:{a:"Computer labs support practical sessions, assignments and project work using shared systems and software.",t:["Follow your lab timetable and instructor guidance","Save work to your own storage and log out when done","Never change system settings or install unapproved software","Report faulty keyboards, monitors or PCs with the system number"]},
+classrooms:{a:"Classrooms and seminar halls host lectures, workshops and presentations with shared teaching equipment.",t:["Report a broken projector, fan, light or seat right away","Mention the room name and floor in your request","Keep the room tidy for the next class","Avoid moving fixed equipment on your own"]},
+cafeteria:{a:"Dining areas offer food and refreshments for students and staff throughout the day.",t:["Dispose of waste in the right bins","Report spills, pests or hygiene concerns immediately","Be considerate and clear tables after eating","Check official notices for menu or timing changes"]},
+parking:{a:"Information about campus parking arrangements and where to take transport-related questions.",t:["Park only in designated areas","Keep entrances, exits and emergency lanes clear","Follow security staff directions","Ask the administration about transport queries"]},
+water:{a:"Drinking water points and washrooms are essential shared amenities that need everyone's care.",t:["Report leaks, blocked drains or broken taps promptly","Do not waste water","Leave washrooms clean for the next person","Raise a Maintenance request for repairs"]},
+wifi:{a:"Campus internet helps you reach learning resources, the student portal and online services.",t:["Check that Wi-Fi is on and you selected the campus network","Forget and reconnect to the network if it fails","Never share your login credentials","Report persistent issues with location, time and device type"]},
+it:{a:"Shared technical equipment such as computers, projectors and displays supports teaching and practical work.",t:["Handle equipment gently and switch it off after use","Note the asset or room details when reporting a fault","Do not attempt your own repairs","Report missing cables or damaged parts"]},
+maintenance:{a:"Maintenance covers electrical, plumbing, furniture, cleaning and other facility-related problems.",t:["Choose the correct category in the request form","Describe the problem and its exact location clearly","Pick a priority that honestly reflects the impact","Track progress from My Requests"]},
+access:{a:"Guidance on requesting assistance so that every student can reach campus spaces and services.",t:["Ask about accessible routes and entrances in advance","Report ramps, lifts or doors that are blocked or broken","Keep accessible spaces free for those who need them","Contact the designated campus team for arrangements"]},
+safety:{a:"Safety and security procedures keep students, staff and property protected on campus.",t:["Follow official safety instructions and signage","Report suspicious activity to campus security","Know your nearest exits","In an emergency, use official emergency procedures — not a routine request"]},
+info:{a:"Your dashboard is the place for campus announcements, service updates and other student information.",t:["Check notifications regularly","Read notices about closures and schedule changes","Keep your profile details up to date","Visit the Help Centre for common questions"]}};
+const dlg=$("#dlg");
+function open(c){const d=D[c.dataset.id];if(!d)return;
+ $("#dIcon").textContent=c.querySelector(".card-icon").textContent;$("#dTitle").textContent=c.querySelector("h3").textContent;$("#dCat").textContent=c.querySelector(".category").textContent+" · CAMPUS GUIDE";
+ $("#dBody").innerHTML="<h4>About</h4><p>"+d.a+"</p><h4>Good to know</h4><ul>"+d.t.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+ dlg.showModal()}
+cards.forEach(c=>c.addEventListener("click",()=>open(c)));
+$("#dClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* tabs */
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{$$(".tab").forEach(i=>i.classList.toggle("on",i===t));$$(".tab-panel").forEach(p=>p.classList.toggle("on",p.id===t.dataset.tab))}));
+
+/* reveal + back to top */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+const top=$("#toTop");addEventListener("scroll",()=>top.classList.toggle("show",scrollY>500));
+top.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+});
+</script>
+</body>
+</html>

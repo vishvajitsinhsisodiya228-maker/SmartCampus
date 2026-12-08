@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Complaints | Smart Campus</title>
+<style>
+:root{--navy:#0b2a7a;--navy2:#0a1f5c;--blue:#1d4ed8;--sky:#0ea5e9;--bg:#eef3fb;--ink:#14203d;--muted:#64748b;--line:#d6e2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.shell{max-width:1500px;margin:0 auto;padding:18px 26px 26px}
+
+/* NAVBAR */
+.nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;border-radius:60px;padding:10px 14px 10px 24px;box-shadow:0 10px 30px #0b2a7a40;border:1px solid #ffffff22}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;font-weight:900}
+.logo i{font-size:23px;line-height:1;color:#fff}
+.brand b{display:block;font-size:18px;line-height:1.1}
+.brand small{font-size:9px;letter-spacing:1px;color:#bfd0ff}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{padding:10px 18px;border-radius:30px;font-size:14px;font-weight:600;color:#e6edff;transition:background .2s}
+.links a:hover{background:#ffffff1f}
+.links a.active{background:#fff;color:var(--navy)}
+.links .badge-count{background:#ef4444;color:#fff;border-radius:20px;padding:1px 7px;font-size:11px;margin-left:6px}
+.cta{background:var(--blue);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cta:hover{background:#2563eb}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;margin:22px 0;border-radius:26px;padding:28px 34px;color:#fff;background:linear-gradient(120deg,var(--navy2),var(--blue) 60%,var(--sky));box-shadow:0 14px 34px #1d4ed82e}
+.hero:after{content:"";position:absolute;width:240px;height:240px;right:-60px;bottom:-130px;border:38px solid #ffffff14;border-radius:50%}
+.hero h1{font-size:28px;margin-bottom:6px}
+.hero p{font-size:14px;color:#e6edff}
+
+/* ALERTS */
+.alert{margin-bottom:18px;padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600;border:2px solid}
+.alert-success{background:#dcfce7;color:#166534;border-color:#86efac}
+.alert-error{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 55%,color-mix(in srgb,var(--c) 12%,#fff));border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-top:6px solid var(--c);border-radius:20px;padding:20px 22px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 28%,transparent)}
+.stat:after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.12}
+.stat-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:10px;background:color-mix(in srgb,var(--c) 16%,#fff)}
+.stat h2{font-size:34px;color:var(--c)}
+.stat p{font-size:14px;color:var(--muted);font-weight:700;margin-top:2px}
+
+/* PANEL */
+.panel{background:#fff;border:2px solid var(--line);border-top:5px solid var(--blue);border-radius:22px;padding:22px;box-shadow:0 10px 28px #1d4ed814}
+.panel-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px dashed #e1e9f8;margin-bottom:16px}
+.panel-header h2{font-size:19px}
+.panel-header p{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{background:#e8f0ff;color:var(--blue);border:1.5px solid #bfd3fb;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+
+/* FILTERS */
+.tools{display:grid;grid-template-columns:minmax(220px,1fr) 160px 160px auto;gap:10px;margin-bottom:14px}
+.search-box{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#f8fbff}
+.search-box:focus-within{background:#fff;border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb14}
+.search-box span{color:var(--muted);font-size:18px}
+.search-box input{width:100%;border:0;outline:0;background:transparent;font-size:13px;color:var(--ink)}
+.filter-select{height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#f8fbff;color:#475569;font-size:13px;cursor:pointer}
+.reset-filter{height:44px;padding:0 18px;border:1.5px solid #bfd3fb;border-radius:12px;background:#fff;color:var(--blue);font-size:13px;font-weight:800;cursor:pointer}
+.reset-filter:hover{background:var(--blue);color:#fff}
+.filter-result{margin-bottom:10px;color:#94a3b8;font-size:12px}.filter-result strong{color:var(--blue)}
+
+/* TABLE (scrollable, sticky header) */
+.table-container{overflow:auto;max-height:560px;border:1px solid #e1e9f8;border-radius:14px;scrollbar-width:thin;scrollbar-color:#93b4f5 #eef3fb}
+.table-container::-webkit-scrollbar{width:8px;height:8px}
+.table-container::-webkit-scrollbar-track{background:#eef3fb;border-radius:10px}
+.table-container::-webkit-scrollbar-thumb{background:#93b4f5;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:1050px}
+th{position:sticky;top:0;z-index:2;text-align:left;background:#f1f6ff;color:#64748b;font-size:11px;padding:14px 14px;white-space:nowrap;box-shadow:0 1px 0 #e1e9f8}
+td{padding:14px;border-bottom:1px solid #edf1f6;font-size:13px;vertical-align:middle}
+tbody tr{transition:.15s}
+tbody tr:hover td{background:#f6f9ff}
+tbody tr td:first-child{border-left:5px solid var(--rc,#cbd5e1)}
+tr[data-status="PENDING"]{--rc:#f59e0b}
+tr[data-status="IN_PROGRESS"]{--rc:#8b5cf6}
+tr[data-status="RESOLVED"]{--rc:#22c55e}
+.complaint-title{font-weight:800;color:var(--ink)}
+.description{display:block;color:#94a3b8;font-size:12px;margin-top:4px;max-width:260px;overflow-wrap:anywhere}
+.location{color:var(--muted);font-size:13px}
+.cat{display:inline-block;background:#eef2ff;color:#4338ca;border:1.5px solid #c7d2fe;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700}
+.id-chip{display:inline-block;min-width:34px;text-align:center;background:#e8f0ff;color:var(--blue);border-radius:10px;padding:5px 8px;font-weight:800}
+.admin-complaint-row.filtered{display:none}
+
+/* BADGES */
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;border:1.5px solid transparent}
+.priority-low{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.priority-medium{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.priority-high{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.priority-urgent{background:#7f1d1d;color:#fff}
+
+/* SELECTS */
+.status-select,.technician-select{border:1.5px solid #cbd5e1;background:#fff;color:#334155;padding:9px 12px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer;outline:none;transition:.2s}
+.status-select{min-width:140px}
+.technician-select{min-width:170px}
+.status-select:hover,.technician-select:hover{border-color:var(--blue)}
+.status-select:focus,.technician-select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb1a}
+.sel-pending{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.sel-progress{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+.sel-resolved{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;border:2px dashed #d6e2fb;border-radius:16px;background:#fbfdff}
+.empty-icon{font-size:44px;margin-bottom:12px}
+.empty h3{font-size:19px;margin-bottom:5px}
+.empty p{color:var(--muted);font-size:13px}
+.no-filter-results{padding:34px 15px!important;text-align:center;color:var(--muted)}
+.no-filter-results div{font-size:24px;margin-bottom:6px}.no-filter-results strong,.no-filter-results small{display:block}
+
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.links{display:none}.nav{border-radius:24px}.tools{grid-template-columns:1fr 1fr}.search-box{grid-column:1/-1}}
+@media(max-width:600px){.shell{padding:12px}.stats,.tools{grid-template-columns:1fr}.hero h1{font-size:22px}.hero{padding:22px}.panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="shell">
+
+<nav class="nav">
+  <div class="brand">
+    <div class="logo" aria-label="Smart Campus tools logo"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+    <div><b>Smart Campus</b><small>Admin Control Panel</small></div>
+  </div>
+  <div class="links">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a class="active" th:href="@{/admin/complaints}">Complaints<span class="badge-count" th:text="${pendingCount}">0</span></a>
+    <a th:href="@{/admin/technician-activity}">Technician Activity</a>
+    <a th:href="@{/admin/student-activity}">Student Activity</a>
+    <a th:href="@{/admin/analytics}">Analytics</a>
+  </div>
+  <a class="cta" th:href="@{/admin/dashboard}">&larr; Back to Dashboard</a>
+</nav>
+
+<section class="hero">
+  <h1>Complaint Management</h1>
+  <p>Review and monitor all campus service complaints.</p>
+</section>
+
+<div th:if="${success}" class="alert alert-success" th:text="${success}">Complaint updated successfully!</div>
+<div th:if="${error}" class="alert alert-error" th:text="${error}">Unable to update complaint.</div>
+
+<section class="stats">
+  <div class="stat" style="--c:#2563eb"><div class="stat-icon">📋</div><h2 th:text="${totalCount}">0</h2><p>Total Complaints</p></div>
+  <div class="stat" style="--c:#d97706"><div class="stat-icon">⏳</div><h2 th:text="${pendingCount}">0</h2><p>Pending</p></div>
+  <div class="stat" style="--c:#7c3aed"><div class="stat-icon">🔧</div><h2 th:text="${inProgressCount}">0</h2><p>In Progress</p></div>
+  <div class="stat" style="--c:#16a34a"><div class="stat-icon">✓</div><h2 th:text="${resolvedCount}">0</h2><p>Resolved</p></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div><h2>All Complaints</h2><p>Complaints submitted by students.</p></div>
+    <span class="pill"><b th:text="${totalCount}">0</b> total</span>
+  </div>
+
+  <div class="tools" th:if="${not #lists.isEmpty(complaints)}">
+    <div class="search-box"><span>⌕</span><input id="complaintSearch" type="search" placeholder="Search title, student, category or location..." autocomplete="off"></div>
+    <select id="statusFilter" class="filter-select"><option value="ALL">All Status</option><option value="PENDING">Pending</option><option value="IN_PROGRESS">In Progress</option><option value="RESOLVED">Resolved</option></select>
+    <select id="priorityFilter" class="filter-select"><option value="ALL">All Priority</option><option value="URGENT">Urgent</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option></select>
+    <button class="reset-filter" type="button" onclick="resetFilters()">Reset</button>
+  </div>
+  <div class="filter-result" th:if="${not #lists.isEmpty(complaints)}">Showing <strong id="resultCount">0</strong> complaint(s)</div>
+
+  <div class="table-container" th:if="${not #lists.isEmpty(complaints)}">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Complaint</th><th>Student</th><th>Category</th>
+          <th>Location</th><th>Priority</th><th>Status</th><th>Technician</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="admin-complaint-row" th:each="complaint : ${complaints}"
+            th:attr="data-status=${complaint.status.name()},data-priority=${complaint.priority.name()},data-search=${#strings.toLowerCase(complaint.title + ' ' + complaint.student.fullName + ' ' + complaint.category + ' ' + complaint.location)}">
+
+          <td><span class="id-chip" th:text="${complaint.id}">1</span></td>
+
+          <td>
+            <span class="complaint-title" th:text="${complaint.title}">Complaint Title</span>
+            <span class="description" th:text="${complaint.description}">Complaint description</span>
+          </td>
+
+          <td>
+            <strong th:text="${complaint.student.fullName}">Student Name</strong>
+            <span class="description" th:text="${complaint.student.email}">student@email.com</span>
+          </td>
+
+          <td><span class="cat" th:text="${complaint.category}">ELECTRICAL</span></td>
+
+          <td><span class="location" th:text="${complaint.location}">Block A</span></td>
+
+          <td>
+            <span class="badge"
+                  th:classappend="${complaint.priority.name() == 'LOW'} ? ' priority-low' :
+                                  (${complaint.priority.name() == 'MEDIUM'} ? ' priority-medium' :
+                                  (${complaint.priority.name() == 'HIGH'} ? ' priority-high' : ' priority-urgent'))"
+                  th:text="${complaint.priority}">HIGH</span>
+          </td>
+
+          <td>
+            <form th:action="@{/admin/complaints/{id}/status(id=${complaint.id})}" method="post" style="display:flex;align-items:center;gap:8px;">
+              <select name="status" class="status-select"
+                      th:classappend="${complaint.status.name() == 'PENDING'} ? ' sel-pending' :
+                                      (${complaint.status.name() == 'IN_PROGRESS'} ? ' sel-progress' : ' sel-resolved')"
+                      onchange="this.form.submit()">
+                <option value="PENDING" th:selected="${complaint.status.name() == 'PENDING'}">Pending</option>
+                <option value="IN_PROGRESS" th:selected="${complaint.status.name() == 'IN_PROGRESS'}">In Progress</option>
+                <option value="RESOLVED" th:selected="${complaint.status.name() == 'RESOLVED'}">Resolved</option>
+              </select>
+            </form>
+          </td>
+
+          <td>
+            <form th:action="@{/admin/complaints/{id}/assign-technician(id=${complaint.id})}" method="post" style="display:flex;align-items:center;gap:8px;">
+              <select name="technicianId" class="technician-select" onchange="this.form.submit()">
+                <option value="" disabled th:selected="${complaint.technician == null}">Assign Technician</option>
+                <option th:each="technician : ${technicians}"
+                        th:value="${technician.id}"
+                        th:text="${technician.fullName}"
+                        th:selected="${complaint.technician != null and complaint.technician.id == technician.id}"></option>
+              </select>
+            </form>
+          </td>
+        </tr>
+
+        <tr id="noFilterResults" style="display:none"><td colspan="8" class="no-filter-results"><div>🔎</div><strong>No matching complaints</strong><small>Try changing the search text or filters.</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="empty" th:if="${#lists.isEmpty(complaints)}">
+    <div class="empty-icon">📂</div>
+    <h3>No Complaints Found</h3>
+    <p>There are currently no complaints submitted by students.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  const s=document.getElementById('complaintSearch'),st=document.getElementById('statusFilter'),p=document.getElementById('priorityFilter'),
+        rows=[...document.querySelectorAll('.admin-complaint-row')],count=document.getElementById('resultCount'),none=document.getElementById('noFilterResults');
+  function filter(){
+    const q=(s?.value||'').toLowerCase().trim(),a=st?.value||'ALL',b=p?.value||'ALL';let n=0;
+    rows.forEach(r=>{
+      const ok=(!q||(r.dataset.search||'').includes(q))&&(a==='ALL'||r.dataset.status===a)&&(b==='ALL'||r.dataset.priority===b);
+      r.classList.toggle('filtered',!ok);if(ok)n++;
+    });
+    if(count)count.textContent=n;
+    if(none)none.style.display=rows.length&&n===0?'table-row':'none';
+  }
+  window.resetFilters=function(){if(s)s.value='';if(st)st.value='ALL';if(p)p.value='ALL';filter()};
+  [s,st,p].forEach(e=>e&&e.addEventListener(e.tagName==='INPUT'?'input':'change',filter));
+  filter();
+})();
+</script>
+</body>
+</html>
